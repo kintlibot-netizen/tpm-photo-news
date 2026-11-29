@@ -320,3 +320,4 @@ time,type,outcome,details,who
 2026-11-29T17:23:56+08:00,alert,sent,OFFICIAL: One source claims Sony will announce some kind of new “software” related news on December 2,
 2026-11-29T17:23:56+08:00,check,ok,"Live check: 276 articles read, 153 in the time window, 13 passed the free rules, 1 alerts sent, 25 rumors waiting for a 2nd source, 0 feeds failed",
 2026-11-29T17:23:57+08:00,carousel,waiting for a carousel,"Story 89, One source claims Sony will announce some kind of new “software” related news on December 2: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
+2026-11-29T21:15:13+08:00,check,ok,"Live check: 276 articles read, 151 in the time window, 10 passed the free rules, 0 alerts sent, 25 rumors waiting for a 2nd source, 0 feeds failed",
