@@ -317,3 +317,6 @@ time,type,outcome,details,who
 2026-11-29T09:35:09+08:00,check,ok,"Live check: 276 articles read, 156 in the time window, 13 passed the free rules, 0 alerts sent, 24 rumors waiting for a 2nd source, 0 feeds failed",
 2026-11-29T11:41:36+08:00,check,ok,"Live check: 276 articles read, 156 in the time window, 14 passed the free rules, 0 alerts sent, 25 rumors waiting for a 2nd source, 0 feeds failed",
 2026-11-29T14:03:43+08:00,check,ok,"Live check: 276 articles read, 154 in the time window, 12 passed the free rules, 0 alerts sent, 25 rumors waiting for a 2nd source, 0 feeds failed",
+2026-11-29T17:23:56+08:00,alert,sent,OFFICIAL: One source claims Sony will announce some kind of new “software” related news on December 2,
+2026-11-29T17:23:56+08:00,check,ok,"Live check: 276 articles read, 153 in the time window, 13 passed the free rules, 1 alerts sent, 25 rumors waiting for a 2nd source, 0 feeds failed",
+2026-11-29T17:23:57+08:00,carousel,waiting for a carousel,"Story 89, One source claims Sony will announce some kind of new “software” related news on December 2: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
