@@ -334,3 +334,4 @@ time,type,outcome,details,who
 2026-11-30T23:03:36+08:00,carousel,waiting for a carousel,"Story 92, Now available: SG-image 7.5mm f/2.8 APS-C lens for Nikon Z-mount: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
 2026-11-30T23:03:36+08:00,check,ok,"Live check: 276 articles read, 144 in the time window, 10 passed the free rules, 2 alerts sent, 26 rumors waiting for a 2nd source, 0 feeds failed",
 2026-11-30T23:15:19+08:00,check,ok,"Live check: 276 articles read, 145 in the time window, 10 passed the free rules, 0 alerts sent, 26 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-01T01:03:31+08:00,check,ok,"Live check: 276 articles read, 147 in the time window, 10 passed the free rules, 0 alerts sent, 26 rumors waiting for a 2nd source, 0 feeds failed",
