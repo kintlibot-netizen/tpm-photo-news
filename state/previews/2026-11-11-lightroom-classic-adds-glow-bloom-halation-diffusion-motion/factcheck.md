@@ -15,7 +15,7 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 6 | slide1 body | Light spreads outward from the highlights and bright light sources. | CONFIRMED | spreading light outward from the highlights and bright light sources |
 | 7 | slide2 headline | OPEN EFFECTS | CONFIRMED | expand Effects from the Edit panel |
 | 8 | slide2 accent | DEVELOP MODULE, EDIT PANEL | CONFIRMED | select the Develop module, and then expand Effects from the Edit panel |
-| 9 | slide2 body | Open the photo, select Develop, then expand Effects from the Edit panel. | CONFIRMED | Open the photo and select the Develop module, and then expand Effects from the Edit panel |
+| 9 | slide2 body | Select the Develop module, then expand Effects from the Edit panel. | CONFIRMED | Open the photo and select the Develop module, and then expand Effects from the Edit panel |
 | 10 | slide3 headline | AMOUNT, THEN STYLE | CONFIRMED | drag the Amount slider |
 | 11 | slide3 accent | PICK FROM THE STYLE MENU | CONFIRMED | Select any style of glow you want to add from the Style dropdown menu |
 | 12 | slide3 body | In the Glow section, drag Amount for a soft, dreamy glow. | CONFIRMED | In the Glow section, drag the Amount slider to add a soft, dreamy glow effect |
@@ -38,7 +38,4 @@ Confirmed: 26. Removed (not confirmed): 0.
 
 ## Design check
 
-| Level | Rule | Where | Finding |
-|---|---|---|---|
-| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 62% or more |
-| WARN | image size | slide 06 | the image covers 61% of the slide; aim for 62% or more |
+Passed. No findings.

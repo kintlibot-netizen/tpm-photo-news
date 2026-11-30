@@ -10,8 +10,8 @@ What is here:
   candidates.md      the candidate images that were found
   images\            the product images on the slides
 
-Slides: 5
-Facts confirmed: 20. Removed as not confirmed: 0.
+Slides: 8
+Facts confirmed: 29. Removed as not confirmed: 0.
 Missing images (placeholder shown): none
 Design check: Design check: 0 fail, 1 warn.
 

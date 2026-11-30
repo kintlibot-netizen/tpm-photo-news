@@ -31,8 +31,26 @@
         "quote": "Create directional light streaks"
       },
       "body": {
-        "text": "Motion extends highlights in one direction, while Streak extends them in opposite directions.",
+        "text": "Motion extends highlights in one direction, Streak in opposite ones.",
         "quote": "with Motion extending highlights in one direction and Streak extending them in opposite directions"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "HOW TO",
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/tone-and-color/vignette-grain-effects-camera-raw.html",
+      "headline": {
+        "text": "EDIT, THEN EFFECTS",
+        "quote": "Select Edit > Effects"
+      },
+      "accent": {
+        "text": "DRAG GLOW TO THE RIGHT",
+        "quote": "Drag the Glow slider to the right to increase the effect"
+      },
+      "body": {
+        "text": "Pick a Style from the dropdown menu, then fine tune with the sliders.",
+        "quote": "From the Style dropdown menu, select one of the following"
       },
       "specs": []
     },
@@ -48,8 +66,26 @@
         "quote": "apply Generative Remove to all the selected photos in one go"
       },
       "body": {
-        "text": "Mark unwanted areas across multiple images, then remove them all in one go.",
+        "text": "Mark unwanted areas across images, then remove them all in one go.",
         "quote": "Mark unwanted areas across multiple images, then apply Generative Remove to all the selected photos in one go"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "HOW TO",
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/ai-and-generative-features/mark-areas-for-removal-in-camera-raw.html",
+      "headline": {
+        "text": "HOLD ALT, MARK TO REMOVE",
+        "quote": "Press and hold Alt (Windows) or Option (macOS). The Remove button changes to Mark to Remove"
+      },
+      "accent": {
+        "text": "BRUSH OVER THE AREA",
+        "quote": "Brush over the area you want to remove"
+      },
+      "body": {
+        "text": "Then right click the photos and select Update AI Settings.",
+        "quote": "Right-click the selected photos and select Update AI Settings"
       },
       "specs": []
     },
@@ -65,8 +101,26 @@
         "quote": "Auto-Stack by Capture Metadata"
       },
       "body": {
-        "text": "Group related photos under a single cover thumbnail to reduce workspace clutter.",
+        "text": "Related photos sit under a single cover thumbnail to reduce clutter.",
         "quote": "Group related photos into stacks, automatically or manually, under a single cover thumbnail to reduce workspace clutter"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "HOW TO",
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/group-photos-into-stacks.html",
+      "headline": {
+        "text": "GROUP INTO STACK",
+        "quote": "Right-click the selection and select Stacking > Group into Stack"
+      },
+      "accent": {
+        "text": "CTRL OR COMMAND + G",
+        "quote": "Press Ctrl + G (Windows) or Command + G (macOS) to group selected photos into a stack"
+      },
+      "body": {
+        "text": "Right click the selection and choose Stacking, Group into Stack.",
+        "quote": "Right-click the selection and select Stacking > Group into Stack"
       },
       "specs": []
     }

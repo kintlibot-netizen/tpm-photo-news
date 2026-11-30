@@ -38,6 +38,24 @@
     },
     {
       "template": "left_body",
+      "label": "HOW TO",
+      "source_url": "https://helpx.adobe.com/lightroom/desktop/edit-photos/edit-photos.html",
+      "headline": {
+        "text": "DRAG GLOW, PICK A STYLE",
+        "quote": "Glow Drag the slider to add a soft, luminous glow that spreads from the highlights for a dreamy, cinematic look, and then expand to use more controls. Use the Style dropdown menu"
+      },
+      "accent": {
+        "text": "IN THE EFFECTS PANEL",
+        "quote": "Use the sliders in the Effects panel to add texture, clarity, a vignette, grain, or glow to your photo"
+      },
+      "body": {
+        "text": "Then fine tune it with Range, Spread and Warmth.",
+        "quote": "Range : Set which tones glow. Lower values keep the glow in the brightest highlights; higher values spread it to more tones. Spread : Control how far the glow reaches from bright areas. Higher values make it wider and softer. Warmth : Make the glow cooler or warmer"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
       "label": "NEW",
       "headline": {
         "text": "TETHER CAPTURE",
@@ -55,6 +73,24 @@
     },
     {
       "template": "left_body",
+      "label": "HOW TO",
+      "source_url": "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/capture-photos-in-lightroom-with-tethered-capture.html",
+      "headline": {
+        "text": "START TETHERED CAPTURE",
+        "quote": "In the Connected camera dialog, select Tethered capture"
+      },
+      "accent": {
+        "text": "CONNECT BY USB CABLE",
+        "quote": "connect a compatible camera to your computer using a USB cable"
+      },
+      "body": {
+        "text": "Set the session options, then confirm the settings and select Start.",
+        "quote": "Confirm the settings and select Start"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
       "label": "NEW",
       "headline": {
         "text": "DEPTH BASED MASKS",
@@ -67,6 +103,24 @@
       "body": {
         "text": "Pick the foreground, middle ground or background of any photo.",
         "quote": "Pick the foreground, middle ground, or background, even if your photo has no depth info"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "HOW TO",
+      "source_url": "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
+      "headline": {
+        "text": "SELECT DEPTH RANGE",
+        "quote": "select Range > Depth Range to create a mask"
+      },
+      "accent": {
+        "text": "MASKING, THEN RANGE",
+        "quote": "Select the Masking panel, and do the following: In the Create New Mask section, select Range > Depth Range"
+      },
+      "body": {
+        "text": "Then adjust the Depth Range handles to refine the selected range.",
+        "quote": "Adjust the handles on the Depth Range control to refine the selected range"
       },
       "specs": []
     }

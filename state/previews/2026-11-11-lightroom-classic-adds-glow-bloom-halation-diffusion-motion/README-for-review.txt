@@ -13,7 +13,7 @@ What is here:
 Slides: 7
 Facts confirmed: 26. Removed as not confirmed: 0.
 Missing images (placeholder shown): none
-Design check: Design check: 0 fail, 2 warn.
+Design check: Design check: passed, no findings.
 
 To approve:  .venv\Scripts\python.exe src\review.py --approve <this folder> --by "Name"
 To reject:   .venv\Scripts\python.exe src\review.py --reject <this folder> --reason "..."
