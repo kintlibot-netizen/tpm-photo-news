@@ -69,13 +69,15 @@ def test_hands_on_question_is_skipped_not_held(rules, now, source_type):
     assert result["ready"] == [] and result["held"] == []
 
 
-def test_question_about_an_unreleased_product_is_still_rumor(rules, now):
+def test_question_about_an_unreleased_product_is_a_rumor_and_now_skipped(rules, now):
+    # Dec 1 2026 (Kint: "please do not provide wrong ones"): a question headline is speculation, not news. It is still
+    # read as a rumor, and it is skipped instead of held.
     unreleased = "Is the Canon R7 III coming?"
     assert item_label({"title": unreleased}, rules) == RUMOR
-    assert is_candidate(make_item(unreleased, source_type="rumor"), rules)
+    assert not is_candidate(make_item(unreleased, source_type="rumor"), rules)
     store = Store()
     result = run.process([make_item(unreleased, source="Canon Rumors", source_type="rumor")], store, rules, False, now)
-    assert result["ready"] == [] and len(result["held"]) == 1
+    assert result["ready"] == [] and result["held"] == []
 
 
 def test_question_mark_does_not_hold_a_clear_release(rules, now):

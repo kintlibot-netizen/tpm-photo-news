@@ -224,6 +224,7 @@ rumor_site_release_words:
   - available
   - announced
   - released
+  - releases
   - launches
 
 rumor_site_block_words:
@@ -240,6 +241,21 @@ rumor_site_block_words:
   - may
   - expected
   - reportedly
+  # Watcher fix (Dec 1 2026, Kint: "please do not provide wrong ones"): a rumor site's claim is never official.
+  - claims
+  - claim
+  - claimed
+  - source
+  - sources
+  - will announce
+  - to announce
+  - might
+  - teases
+  - teaser
+  - hints
+  - allegedly
+  - said to
+  - patent
 
 skip_words:
   - deal
@@ -347,7 +363,17 @@ photo_relevance:
   # ("Mitakon 45mm f/1.4 for Fujifilm GFX"). Makers in "brands" that are not in big_brands count too.
   third_party_makers: [mitakon, zhongyi, zhong yi, zy optics, vistilen, owlkrown, calumet, mandler, cosina,
                        viltrox, yongnuo, brightin star, astrhori, kipon, smallrig, tilta, ulanzi, neewer, pergear,
-                       artra lab, light lens lab, funleader, dulens, nisi, kase, haida]
+                       artra lab, light lens lab, funleader, dulens, nisi, kase, haida,
+                       # Dec 1 2026: this week's wrong alerts, and other makers of lenses or accessories for big
+                       # brand mounts (precision first: their products are never a big brand's news)
+                       sg-image, sg image, 3 legged thing, thypoch, ttartisan, 7artisans, laowa, meike, sirui,
+                       samyang, rokinon, irix, venus optics, ttartisan, pergear, sainsonic, kamlan, lensbaby,
+                       chinese lens, chinese lenses, billingham, peak design, joby, manfrotto, gitzo, benro,
+                       leofoto, really right stuff, rrs, spider holster, hoya, b+w, freewell, polarpro]
+  # An accessory is not a camera, lens or software release (in the headline).
+  accessory_words: [camera bag, camera bags, bag, bags, backpack, sling, strap, straps, l-bracket, bracket,
+                    brackets, tripod, tripods, ball head, case, cases, half case, screen protector,
+                    battery grip, charger, cage, hood, lens cap, cleaning kit]
   # Not a photography product, in the headline or the excerpt.
   off_topic_words: [robot vacuum, robot vacuums, robotic vacuum, vacuum cleaner, robovac, robot mower, lawn mower,
                     power station, e-bike, ebike, projector, binoculars, toy drone, toy drones]
@@ -355,9 +381,20 @@ photo_relevance:
   off_topic_headline_words: [revenue, revenues, earnings, profit, profits, money, billion, financial results,
                              quarterly, fiscal, shares, stock price, investors, merger, acquisition, acquires,
                              lawsuit, sues, layoffs, ceo, president, tariff, tariffs, data leak, breach, auction,
-                             bestseller, market share, vibe coded, vibe coding, custom firmware, hacked]
+                             bestseller, market share, vibe coded, vibe coding, custom firmware, hacked,
+                             # Dec 1 2026: sales and market stories are not product news
+                             bestsellers, best-selling, best selling, sales, sales ranking, ranking, rankings,
+                             beating out]
   # Minor bug fix updates, in the headline.
-  minor_update_words: [bug, bugs, bug fix, bug fixes, fixes, stability improvements, minor update]
+  minor_update_words: [bug, bugs, bug fix, bug fixes, bug-fix, bug-fixes, fixes, stability improvements,
+                       minor update, minor firmware]
+  # Minor bug fix updates, in the excerpt (stricter: only clear wording).
+  minor_update_excerpt_words: [bug fix, bug fixes, bug-fix, bug-fixes, minor update, minor firmware update,
+                               stability improvements, improves stability, minor bug]
+  # Opinion pieces, explainers and reviews are not news (in the headline). A headline that is a question is one too.
+  opinion_headline_starts: [is, are, does, did, should, could, can, why, how, which, would, where, who]
+  opinion_headline_words: [what to expect, explained, how to, review, hands-on, hands on, first look, tested,
+                           still relevant, worth it, opinion, editorial, i think, we think, vs, versus]
   # Brands that also make things that are not for photographers (vacuums, phones, toys): their stories need a photo
   # word in the headline or the excerpt.
   needs_photo_word: [DJI, Apple, Google, GoPro, Insta360]

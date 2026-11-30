@@ -2,7 +2,11 @@
 
 The message is sent when either:
   - every feed failed in the last 2 runs in a row, or
-  - the last run where any feed worked finished more than 6 hours ago.
+  - the last run where any feed worked finished more than 6 hours ago, and that was not the last run (the feeds
+    failed since), or
+  - no watcher run at all for more than 12 hours (GitHub skipped the schedule; the feeds were fine last time).
+A gap of a few hours with no run is normal (GitHub often skips scheduled runs) and sends nothing (Dec 1 2026: four
+"no feed has worked" messages were really only gaps between runs).
 It is checked when the watcher next runs (the check happens at the start of a live run). Each message
 sent is saved in the health_alerts table, so no more than one is sent in 24 hours. The webhook is never logged.
 """
@@ -20,6 +24,7 @@ import runlog
 
 log = logging.getLogger("watcher")
 STALE_AFTER = timedelta(hours=6)
+NO_RUN_AFTER = timedelta(hours=12)  # no run at all for this long is worth one message
 FAILED_RUNS_IN_A_ROW = 2
 ONE_PER_DAY = timedelta(hours=24)
 TABLE = """
@@ -47,8 +52,9 @@ def reason_for(db_path: Path, now: datetime) -> str | None:
         if len(recent) == FAILED_RUNS_IN_A_ROW and all(ok == 0 and failed > 0 for ok, failed in recent):
             return f"every feed failed in the last {FAILED_RUNS_IN_A_ROW} runs in a row"
         last_good = db.execute(
-            "SELECT finished_at FROM runs WHERE feeds_ok > 0 ORDER BY id DESC LIMIT 1"
+            "SELECT finished_at, id FROM runs WHERE feeds_ok > 0 ORDER BY id DESC LIMIT 1"
         ).fetchone()
+        last_run = db.execute("SELECT id FROM runs ORDER BY id DESC LIMIT 1").fetchone()
     finally:
         db.close()
     if last_good is None:
@@ -58,6 +64,12 @@ def reason_for(db_path: Path, now: datetime) -> str | None:
         return None
     if finished.tzinfo is None:
         finished = finished.replace(tzinfo=now.tzinfo)
+    if last_run is not None and last_run[0] == last_good[1]:
+        # The feeds worked at the last run: only the runs are missing.
+        if now - finished > NO_RUN_AFTER:
+            return (f"the cloud watcher has not run since {finished:%Y-%m-%d %H:%M} UTC (GitHub skipped its "
+                    "schedule; the feeds worked at the last run)")
+        return None
     if now - finished > STALE_AFTER:
         return f"no feed has worked since {finished:%Y-%m-%d %H:%M} UTC"
     return None
@@ -83,7 +95,8 @@ def run_if_needed(db_path: Path, now: datetime, url: str, send=alert.send_to_sla
             return None
         text = alert.escape(
             "Photo news watcher health check: " + reason + ". "
-            "Check data\\watcher.log, and the System page on the dashboard."
+            "Check the Actions tab of the tpm-photo-news repository on GitHub, and the System page on the "
+            "dashboard."
         )
         try:
             send(text, url)

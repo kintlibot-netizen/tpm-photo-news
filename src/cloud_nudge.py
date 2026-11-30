@@ -4,7 +4,7 @@
 never prints a token or an environment value, and always exits 0. Every subprocess call has a timeout.
 
 It asks GitHub (through the gh command line tool, already signed in on the laptop) for the last watch.yml runs.
-If one is queued or running, or the newest started less than 90 minutes ago, it does nothing. Otherwise it starts one
+If one is queued or running, or the newest started less than 50 minutes ago, it does nothing. Otherwise it starts one
 run with `gh workflow run watch.yml` and writes a "cloud, nudged" row to the activity log.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ import activity
 log = logging.getLogger("watcher")
 
 WORKFLOW = "watch.yml"
-QUIET_MINUTES = 90  # a run this recent means the cloud is alive
+QUIET_MINUTES = 50  # a run this recent means the cloud is alive (the laptop task checks every 30 minutes)
 TIMEOUT = 60  # seconds, for every subprocess call
 GH_FALLBACK = r"C:\Program Files\GitHub CLI\gh.exe"
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}

@@ -71,9 +71,28 @@ def test_one_failed_run_alone_is_not_enough(tmp_path):
 def test_no_feed_working_for_more_than_six_hours_sends_a_message(tmp_path):
     db = tmp_path / "seen.sqlite"
     seed(db, NOW - timedelta(hours=7), 2, 0)
+    seed(db, NOW - timedelta(hours=1), 0, 3)  # runs happened since, but every feed failed
     sent, send = collector()
     reason = health.run_if_needed(db, NOW, SECRET_URL, send=send)
     assert reason and "no feed has worked since" in reason
+    assert len(sent) == 1
+    assert "Actions tab" in sent[0][0] and "watcher.log" not in sent[0][0]
+
+
+def test_a_gap_between_runs_is_not_a_feed_failure(tmp_path):
+    # Dec 1 2026: four "no feed has worked" messages were only GitHub skipping the schedule.
+    db = tmp_path / "seen.sqlite"
+    seed(db, NOW - timedelta(hours=7), 2, 0)  # the feeds worked at the last run, 7 hours ago
+    sent, send = collector()
+    assert health.run_if_needed(db, NOW, SECRET_URL, send=send) is None and sent == []
+
+
+def test_no_run_at_all_for_more_than_twelve_hours_says_so(tmp_path):
+    db = tmp_path / "seen.sqlite"
+    seed(db, NOW - timedelta(hours=13), 2, 0)
+    sent, send = collector()
+    reason = health.run_if_needed(db, NOW, SECRET_URL, send=send)
+    assert reason and "has not run since" in reason and "feeds worked" in reason
     assert len(sent) == 1
 
 

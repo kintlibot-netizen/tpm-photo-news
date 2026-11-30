@@ -14,10 +14,13 @@ name: TPM photo news watcher
 
 on:
   schedule:
-    # GitHub often skips scheduled runs, so the hourly check is asked for twice an hour (the laptop also nudges it,
-    # see src/cloud_nudge.py). Runs never overlap and an alert is never sent twice.
+    # GitHub often skips scheduled runs (about 9 in 10 in the week to Dec 1 2026), so the hourly check is asked for
+    # four times an hour (the laptop also nudges it every 30 minutes, see src/cloud_nudge.py). Runs never overlap and
+    # an alert is never sent twice.
     - cron: "7 * * * *"
+    - cron: "22 * * * *"
     - cron: "37 * * * *"
+    - cron: "52 * * * *"
   workflow_dispatch:
 
 # Two runs never overlap: a new run waits until the one before it has finished.
@@ -75,10 +78,13 @@ jobs:
             echo "State unchanged, nothing to commit."
           else
             git commit -m "Update watcher state [skip ci]"
+            # Up to 6 tries, waiting longer each time: the laptop and other pushes can land in between (one run
+            # failed here on Nov 28 2026). A failed rebase is undone before the next try.
             pushed=0
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5 6; do
               if git pull --rebase && git push; then pushed=1; break; fi
-              sleep 10
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 15))
             done
             [ "$pushed" = 1 ] || { echo "The state could not be pushed."; exit 1; }
           fi

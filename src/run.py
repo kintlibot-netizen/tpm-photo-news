@@ -15,7 +15,7 @@ import logging
 import sqlite3
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -58,11 +58,15 @@ def refresh_stored(store: dedupe.Store, rules: dict, now: datetime) -> None:
     rules decide again. Rejections are kept, so nothing that was rejected is reopened. Nothing
     here posts to Slack.
     """
-    for story in store.recent_stories(rules["same_story_window_days"], now):
+    sent_before: list = []
+    for story in sorted(store.recent_stories(rules["same_story_window_days"], now), key=lambda s: s.id or 0):
         brand = dedupe.brand_from_sources(story.sources, rules["brands"])
         if brand and brand != story.brand:
             store.set_brand(story, brand)
         if story.last_alert_label:
+            withdraw_if_wrong(store, story, rules, now, sent_before)
+            if not story.dismissed:
+                sent_before.append(story)
             continue
         reason = classify.story_skip_reason(story.sources, rules)
         if reason:
@@ -74,6 +78,81 @@ def refresh_stored(store: dedupe.Store, rules: dict, now: datetime) -> None:
             store.reset_claude_label(story)
 
 
+WITHDRAWN = "withdrawn"  # a carousel_builds status: the story no longer counts for a carousel
+
+
+def _waiting(store: dedupe.Store, story_id: int) -> bool:
+    """True when the story is on "Waiting for a carousel" (a needs_kint row) and has no carousel made yet."""
+    try:
+        rows = {r[0] for r in store.db.execute("SELECT status FROM carousel_builds WHERE story_id=?", (story_id,))}
+    except sqlite3.OperationalError:
+        return False  # no carousel_builds table yet
+    return "needs_kint" in rows and "ok" not in rows
+
+
+WITHDRAW_DAYS = 7
+MANILA = timezone(timedelta(hours=8))  # Kint reads the dashboard in Manila time
+
+
+def _sent_recently_without_carousel(store: dedupe.Store, story, now: datetime) -> bool:
+    """Sent, no carousel made, and its newest source is from the last 7 days (the OM leak was first seen on Nov 19
+    but only sent on Nov 26, when a second headline joined it)."""
+    if not story.last_alert_label:
+        return False
+    dates = [story.first_seen] if story.first_seen else []
+    for source in story.sources or []:
+        try:
+            dates.append(datetime.fromisoformat(source.get("published") or ""))
+        except (TypeError, ValueError):
+            continue
+    dates = [d if d.tzinfo else d.replace(tzinfo=timezone.utc) for d in dates]
+    if not dates or now - max(dates) > timedelta(days=WITHDRAW_DAYS):
+        return False
+    try:
+        made = store.db.execute("SELECT 1 FROM carousel_builds WHERE story_id=? AND status='ok'", (story.id,)).fetchone()
+    except sqlite3.OperationalError:
+        return False  # no carousel_builds table: nothing was ever listed, so nothing is changed
+    return made is None
+
+
+def withdraw_if_wrong(store: dedupe.Store, story, rules: dict, now: datetime,
+                      earlier: list | None = None) -> str | None:
+    """A story on "Waiting for a carousel" that the current rules would not have sent (Dec 1 2026, Kint: "please do
+    not provide wrong ones") leaves that list. Skipped by the rules: it is dismissed. Sent as official but now a rumor:
+    it is kept as a rumor, so it only comes back once it is reported as official. A repeat of an earlier sent story
+    (the same update, told twice): it is dismissed. Nothing is sent to Slack and nothing is deleted. A story with a
+    carousel already made is never touched. Returns the reason, or None when the story still stands."""
+    if story.dismissed or story.id is None:
+        return None
+    reason = classify.story_skip_reason(story.sources, rules)
+    if not _waiting(store, story.id):
+        # A story sent this week with no carousel (like the OM member-data leak, sent as a rumor) that the rules now
+        # skip is dismissed too, so it leaves the dashboard's sent list. Nothing else changes for older stories.
+        if not (reason and _sent_recently_without_carousel(store, story, now)):
+            return None
+    repeat = next((other for other in (earlier or []) if dedupe.same_story(
+        other, story, rules["title_similarity"], dedupe.brand_words(rules["brands"]),
+        rules.get("software_words") or [], story.first_seen)), None)
+    if reason:
+        store.mark_dismissed(story, classify.RULES_VERSION)
+        if story.skipped != reason:
+            store.mark_skipped(story, reason)
+    elif repeat is not None:
+        reason = f"a repeat of story {repeat.id} ({repeat.title})"
+        store.mark_dismissed(story, classify.RULES_VERSION)
+    elif story.last_alert_label == classify.OFFICIAL and classify.story_label(story, rules) == classify.RUMOR:
+        reason = "now read as a rumor (a rumor site's claim, not an official release)"
+        store.mark_alerted(story, classify.RUMOR)
+    else:
+        return None
+    with store.db:
+        store.db.execute(
+            "UPDATE carousel_builds SET status=?, message=? WHERE story_id=? AND status='needs_kint'",
+            (WITHDRAWN, f"Withdrawn on {now.astimezone(MANILA):%Y-%m-%d}: {reason}"[:500], story.id))
+    log.info("Story %s left Waiting for a carousel: %s", story.id, reason)
+    return reason
+
+
 def process(
     items: list[fetch.Item], store: dedupe.Store, rules: dict, use_claude: bool,
     now: datetime, model: str = "haiku", asker=classify.ask_claude,
@@ -83,7 +162,7 @@ def process(
     candidates = [i for i in fresh if classify.is_candidate(i, rules)]
     dedupe.group_into_stories(
         candidates, store, rules["same_story_window_days"],
-        rules["title_similarity"], rules["brands"], now,
+        rules["title_similarity"], rules["brands"], now, products=rules.get("software_words") or [],
     )
     refresh_stored(store, rules, now)
     to_alert, held, judged = [], [], []

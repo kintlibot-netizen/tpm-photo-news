@@ -219,6 +219,18 @@ def story_from_outcome(row: dict, stored: dict | None, sources: list[dict], rule
     }
 
 
+def withdrawn_by_rules(story: dict, stored: dict) -> None:
+    """A sent story the watcher later withdrew (Dec 1 2026, run.withdraw_if_wrong) shows as withdrawn, not as an
+    official story waiting for a carousel: dismissed shows as rejected, and one now read as a rumor shows as a rumor."""
+    if story["status"] != runlog.ALERTED:
+        return
+    if stored.get("dismissed"):
+        story["status"] = runlog.REJECTED
+        story["reason"] = "Withdrawn: " + (stored.get("skipped") or "not accurate under the current rules.")
+    elif stored.get("last_alert_label") == classify.RUMOR:
+        story["label"] = classify.RUMOR
+
+
 def story_from_row(row: dict, sources: list[dict], rules: dict | None) -> dict:
     """A stored story with no run outcome yet. Its status is worked out from the stored flags and
     the current rules, the same way the next run would."""
@@ -280,6 +292,7 @@ def build_stories(data: dict, rules: dict | None) -> list[dict]:
         sources = data["sources"].get(row["id"], [])
         if row["id"] in latest_real:
             story = story_from_outcome(latest_real[row["id"]], row, sources, rules)
+            withdrawn_by_rules(story, row)
         else:
             story = story_from_row(row, sources, rules)
         story["sent_at"] = sent_at.get(row["id"])

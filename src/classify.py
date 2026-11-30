@@ -20,7 +20,7 @@ OFFICIAL = "OFFICIAL"
 RUMOR = "RUMOR"
 # Stored with each Claude label or rejection. Bump it when the rules change, so stored
 # stories are judged again under the new rules (see run.refresh_stored).
-RULES_VERSION = "2026-11-func-round"
+RULES_VERSION = "2026-12-precision"
 CATEGORIES = {
     "camera", "lens", "firmware", "photoshop", "lightroom", "camera-raw",
     "capture-one", "luminar", "dxo", "affinity", "topaz", "other-software",
@@ -35,7 +35,8 @@ WORD_LIST_KEYS = (
 # Kint's photographer gate (rules.yaml photo_relevance). Every list is optional.
 RELEVANCE_KEYS = (
     "third_party_makers", "off_topic_words", "off_topic_headline_words", "minor_update_words",
-    "needs_photo_word", "photo_words",
+    "needs_photo_word", "photo_words", "accessory_words", "minor_update_excerpt_words",
+    "opinion_headline_starts", "opinion_headline_words",
 )
 # Read when present. A rules file from before these were added still loads.
 OPTIONAL_WORD_LIST_KEYS = ("rumor_site_release_words", "rumor_site_block_words", "firefly_photo_words")
@@ -157,7 +158,8 @@ def official_headline(title: str, rules: dict) -> bool:
     """A rumor-site headline that reads as a release: a release word and no rumor word.
     The excerpt is not checked, so a rumor site's confirmed-sounding headline counts as official."""
     return (has_word(title, rules.get("rumor_site_release_words", []))
-            and not has_word(title, rules.get("rumor_site_block_words", [])))
+            and not has_word(title, rules.get("rumor_site_block_words", []))
+            and "?" not in title)  # "(new X-T6 & XF 50-140mm II?)" is a guess, not a release
 
 
 def third_party_maker(title: str, rules: dict) -> str | None:
@@ -172,7 +174,28 @@ def third_party_maker(title: str, rules: dict) -> str | None:
             if re.search(rf"\b{re.escape(alias)}\b", title, re.I) and guard_ok(alias, title, guards):
                 return brand
     word = first_match(title, (rules.get("photo_relevance") or {}).get("third_party_makers", []))
-    return word.title() if word else None
+    if word:
+        return word.title()
+    return mount_maker(title, rules)
+
+
+def mount_maker(title: str, rules: dict) -> str | None:
+    """'... lens for Nikon Z-mount' or '... for Leica M-mount' with no big brand named before 'for': a product made by
+    someone else for a big brand's mount, so not that brand's news. 'Sigma ... for Canon RF mount' is Sigma's (a big
+    brand named first), so it stays."""
+    allowed = {name.lower() for name in rules.get("big_brands") or []}
+    brands = rules.get("brands") or {}
+    aliases = [alias for brand, names in brands.items() if brand.lower() in allowed for alias in names]
+    if not aliases:
+        return None
+    names = "|".join(re.escape(alias) for alias in sorted(aliases, key=len, reverse=True))
+    match = re.search(rf"\bfor\s+(?:the\s+)?(?:{names})\b[^,.;:!?]{{0,30}}?\bmount\b", title, re.I)
+    if not match:
+        return None
+    before = title[:match.start()]
+    if any(re.search(rf"\b{re.escape(alias)}\b", before, re.I) for alias in aliases):
+        return None
+    return "another maker (a lens or accessory for a big brand's mount)"
 
 
 def gate_problem(title: str, excerpt: str, brand: str | None, rules: dict) -> str | None:
@@ -204,10 +227,36 @@ def gate_problem(title: str, excerpt: str, brand: str | None, rules: dict) -> st
     word = first_match(title, relevance.get("minor_update_words", []))
     if word:
         return f'Hidden: a minor bug fix update ("{word}").'
+    word = first_match(excerpt or "", relevance.get("minor_update_excerpt_words", []))
+    if word:
+        return f'Hidden: a minor bug fix update ("{word}" in the article text).'
+    word = first_match(title, relevance.get("accessory_words", []))
+    if word:
+        return f'Hidden: an accessory, not a camera, lens or software release ("{word}").'
+    if opinion_headline(title, dict(relevance, _launch_words=rules.get("launch_words", []))):
+        return "Hidden: an opinion piece, explainer or review, not news."
     needs = {name.lower() for name in relevance.get("needs_photo_word", [])}
     if brand and brand.lower() in needs and not has_word(text, relevance.get("photo_words", [])):
         return f"Hidden: a {brand} story with no camera or photo angle."
     return None
+
+
+def opinion_headline(title: str, relevance: dict) -> bool:
+    """A question ('Is the D700 still relevant?'), a headline that starts like one, or an explainer or review."""
+    text = title.strip()
+    starts = [w.lower() for w in relevance.get("opinion_headline_starts", [])]
+    if not starts and not relevance.get("opinion_headline_words"):
+        return False
+    if has_word(text, relevance.get("opinion_headline_words", [])):
+        return True
+    # A question at the start, or after a colon, dash or ellipsis ("1985 body, modern tech... Does Canon's R8 ...?").
+    if starts:
+        pattern = "|".join(re.escape(w) for w in starts)
+        if re.search(rf"(?:^|[:\u2013\u2014\u2026-]\s*)(?:{pattern})\b", text, re.I):
+            return True
+    # A headline ending in a question with no launch word ("...did they succeed?"). "Canon Announces R6 III: what's
+    # new?" is a launch, so it stays.
+    return text.endswith("?") and not has_word(text, relevance.get("_launch_words", []))
 
 
 def story_gate_problem(sources: list[dict], brand: str | None, title: str, rules: dict) -> str | None:
@@ -228,7 +277,9 @@ def story_gate_problem(sources: list[dict], brand: str | None, title: str, rules
         if not found and brand and (not from_sources or has_word(head, rules["brands"].get(brand, []))):
             found = brand
         problems.append(gate_problem(head, excerpt, found, rules))
-    return problems[0] if all(problems) else None
+    # Precision (Dec 1 2026): the story's own headline (its first source) must pass. A second, unrelated headline
+    # grouped into it no longer lets a skipped story through.
+    return problems[0]
 
 
 def candidate_problem(item: Item, rules: dict) -> str | None:
@@ -273,8 +324,8 @@ def story_skip_reason(sources: list[dict], rules: dict) -> str | None:
     ]
     if not items:
         return None
-    problems = [candidate_problem(item, rules) for item in items]
-    return problems[0] if all(problems) else None
+    # Precision (Dec 1 2026): the story's own headline (its first source) must pass the free rules.
+    return candidate_problem(items[0], rules)
 
 
 def item_label(source: dict, rules: dict) -> str:
@@ -282,8 +333,9 @@ def item_label(source: dict, rules: dict) -> str:
     if source.get("source_type") == "rumor":
         if official_headline(source["title"], rules):
             return OFFICIAL
-        if has_word(source["title"], rules.get("rumor_site_block_words", [])):
-            return RUMOR  # a rumor site's headline with could, may, expected, leak... is never official
+        # A rumor site's headline is a rumor unless it reads as a release (Dec 1 2026: "One source claims Sony
+        # will announce..." was sent as official).
+        return RUMOR
     excerpt = source.get("summary") or ""
     return RUMOR if rumor_signal(source["title"], excerpt, rules) else OFFICIAL
 
@@ -293,8 +345,20 @@ def stricter(rule_label: str, claude_label: str | None) -> str:
     return RUMOR if RUMOR in (rule_label, claude_label) else OFFICIAL
 
 
+def passing_sources(story: Story, rules: dict) -> list[dict]:
+    """The story's sources whose own headline passes the free rules (a failing one is not a source for it)."""
+    kept = []
+    for src in story.sources:
+        item = Item(source=src.get("source") or "", source_type=src.get("source_type") or "news",
+                    title=src.get("title") or "", url=src.get("url") or src.get("link") or "",
+                    summary=src.get("summary") or "", published=None)
+        if candidate_problem(item, rules) is None:
+            kept.append(src)
+    return kept
+
+
 def story_label(story: Story, rules: dict) -> str:
-    labels = [item_label(s, rules) for s in story.sources]
+    labels = [item_label(s, rules) for s in (passing_sources(story, rules) or story.sources)]
     label = OFFICIAL if OFFICIAL in labels else RUMOR
     return stricter(label, story.claude_label)
 
@@ -318,7 +382,7 @@ def alert_decision(story: Story, rules: dict) -> tuple[bool, str, str]:
         return False, label, "skipped by the free rules"
     if label == OFFICIAL:
         return True, label, "new"
-    if len(independent_sites(story)) >= int(rules["rumor_min_sources"]):
+    if len({s["source"] for s in passing_sources(story, rules)}) >= int(rules["rumor_min_sources"]):
         return True, label, "rumor reached the source minimum"
     return False, label, "rumor held, only one source so far"
 

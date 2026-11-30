@@ -21,4 +21,4 @@ def test_re_register_replaces_the_task_instead_of_failing():
 
 
 def test_the_task_still_runs_the_watcher_hourly():
-    assert "src\\run.py" in SCRIPT and "-RepetitionInterval (New-TimeSpan -Hours 1)" in SCRIPT
+    assert "src\\run.py" in SCRIPT and "-RepetitionInterval (New-TimeSpan -Minutes 30)" in SCRIPT

@@ -194,14 +194,53 @@ class Story:
     review_version: str | None = None  # the rules version Claude's label or rejection was made under
 
 
-def same_story(a: Story, b: Story, threshold: float) -> bool:
+UPDATE_WORDS = re.compile(r"\b(update|updates|updated|upgrade|upgraded|release|released)\b", re.I)
+UPDATE_MERGE_DAYS = 14  # two update stories about one product are the same news only within this many days
+
+
+def brand_words(brands: dict[str, list[str]] | None) -> frozenset[str]:
+    """Brand names written as one word ('insta360', 'om'): never a model token, so two different Insta360 or OM
+    System stories are not matched just because both name the brand."""
+    words: set[str] = set()
+    for brand, aliases in (brands or {}).items():
+        for name in [brand, *aliases]:
+            for part in re.findall(r"[a-z0-9]+", name.lower()):
+                words.add(part)
+    return frozenset(words)
+
+
+def same_update(a: Story, b: Story, products: list[str], now: datetime | None = None) -> bool:
+    """Two headlines about one software update ('Skylum Luminar has been updated' and 'The Luminar Fall Update Adds
+    Intelligent Masking'): same brand, no model number in either, both about an update, the same product name, and
+    seen within UPDATE_MERGE_DAYS of each other."""
+    if not (a.brand and a.brand == b.brand) or a.tokens or b.tokens:
+        return False
+    if not (UPDATE_WORDS.search(a.title) and UPDATE_WORDS.search(b.title)):
+        return False
+    if now is not None and a.first_seen is not None and now - a.first_seen > timedelta(days=UPDATE_MERGE_DAYS):
+        return False
+    for name in products:
+        pattern = rf"\b{re.escape(name)}\b"
+        if re.search(pattern, a.title, re.I) and re.search(pattern, b.title, re.I):
+            return True
+    return False
+
+
+def same_story(a: Story, b: Story, threshold: float, ignore: frozenset[str] = frozenset(),
+               products: list[str] | None = None, now: datetime | None = None) -> bool:
     if story_claim(a.title) != story_claim(b.title):
         # Two different claims about one camera (a delay vs. a spec rumor) are not two sources for each other.
         return False
-    if a.brand and a.brand == b.brand and a.kind == b.kind and a.tokens and b.tokens:
-        return a.tokens <= b.tokens or b.tokens <= a.tokens
-    if a.tokens and b.tokens and a.brand and b.brand:
+    a_tokens, b_tokens = a.tokens - ignore, b.tokens - ignore
+    if a.brand and a.brand == b.brand and a.kind == b.kind and a_tokens and b_tokens:
+        return a_tokens <= b_tokens or b_tokens <= a_tokens
+    if a_tokens and b_tokens and a.brand and b.brand:
         return False
+    if products and same_update(Story(title=a.title, brand=a.brand, kind=a.kind, tokens=a_tokens,
+                                      first_seen=a.first_seen),
+                                Story(title=b.title, brand=b.brand, kind=b.kind, tokens=b_tokens),
+                                products, now):
+        return True
     return title_similarity(a.title, b.title) >= threshold
 
 
@@ -330,14 +369,16 @@ class Store:
 
 def group_into_stories(
     items: list[Item], store: Store, window_days: int, threshold: float,
-    brands: dict[str, list[str]], now: datetime | None = None,
+    brands: dict[str, list[str]], now: datetime | None = None, products: list[str] | None = None,
 ) -> list[Story]:
-    """Attaches new articles to known stories, or starts new ones.
+    """Attaches new articles to known stories, or starts new ones. products (the software names) lets two headlines
+    about one update be matched (same_update).
 
     Returns the stories that gained at least one new article in this run.
     """
     now = now or datetime.now(timezone.utc)
     stories = store.recent_stories(window_days, now)
+    ignore = brand_words(brands)
     urls_this_run: set[str] = set()
     changed: list[Story] = []
     for item in items:
@@ -349,7 +390,7 @@ def group_into_stories(
             title=item.title, brand=find_story_brand(item.title, item.summary, brands),
             kind=story_kind(item.title), tokens=model_tokens(item.title),
         )
-        story = next((s for s in stories if same_story(s, candidate, threshold)), None)
+        story = next((s for s in stories if same_story(s, candidate, threshold, ignore, products, now)), None)
         if story is None:
             story = candidate
             stories.append(story)
