@@ -275,3 +275,11 @@ Kint: "can you make a step by step procedure in doing this please" and "make sur
   the full width; a short headline (22 characters or fewer) stays on one line and a one-line body (70 characters or
   fewer) leaves more room. The design check warns under 65 percent of the slide and fails under 60 percent. A crop is
   at least 540px on its long side (never shown more than twice its pixels).
+
+### How-to step slides without a usable screenshot (round 17, Kint)
+
+A STEP / HOW TO slide must show the real controls of that step (an official Adobe screenshot of the exact UI) with
+numbered callouts using the real control names, numbered in the order Adobe gives them (up to 5 callouts). When no
+official screenshot shows the step's controls legibly, leave the slide out of `images`: it is then built as text only
+(text-led layout) and sources.md says "no official Adobe screenshot shows this step's controls legibly". Never use a
+photo that does not show the procedure. Feature slides still need their own official image.

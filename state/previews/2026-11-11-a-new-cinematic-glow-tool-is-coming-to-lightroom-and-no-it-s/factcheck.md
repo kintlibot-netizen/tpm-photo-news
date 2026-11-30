@@ -21,13 +21,13 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 12 | slide3 body | Preview in Live View, use overlays and work with multiple cameras. | CONFIRMED | Preview in Live View and use overlays |
 | 13 | slide4 headline | START TETHERED CAPTURE | CONFIRMED | In the Connected camera dialog, select Tethered capture |
 | 14 | slide4 accent | CONNECT BY USB CABLE | CONFIRMED | connect a compatible camera to your computer using a USB cable |
-| 15 | slide4 body | Set the session options, then confirm the settings and select Start. | CONFIRMED | Confirm the settings and select Start |
+| 15 | slide4 body | In the Connected camera dialog, select Tethered capture, then confirm the settings and select Start. | CONFIRMED | Confirm the settings and select Start |
 | 16 | slide5 headline | DEPTH BASED MASKS | CONFIRMED | Depth-based masks |
 | 17 | slide5 accent | NO DEPTH INFO NEEDED | CONFIRMED | even if your photo has no depth info |
 | 18 | slide5 body | Pick the foreground, middle ground or background of any photo. | CONFIRMED | Pick the foreground, middle ground, or background, even if your photo has no depth info |
 | 19 | slide6 headline | SELECT DEPTH RANGE | CONFIRMED | select Range > Depth Range to create a mask |
 | 20 | slide6 accent | MASKING, THEN RANGE | CONFIRMED | Select the Masking panel, and do the following: In the Create New Mask section, select Range > Depth Range |
-| 21 | slide6 body | Then adjust the Depth Range handles to refine the selected range. | CONFIRMED | Adjust the handles on the Depth Range control to refine the selected range |
+| 21 | slide6 body | In Create New Mask, select Range, then Depth Range, and adjust the handles to refine the range. | CONFIRMED | Adjust the handles on the Depth Range control to refine the selected range |
 | 22 | captions david hook | I have wanted a tool like Glow for ages. | NOT A FACT | - |
 | 23 | captions david fact1 | Pick from six styles, including Bloom, Halation and Diffusion. | CONFIRMED | Pick from six styles, including Bloom, Halation, and Diffusion |
 | 24 | captions david fact2 | Now I can plug in a supported camera and shoot right into Lightroom. | CONFIRMED | Plug in a supported camera and shoot right into Lightroom |
@@ -41,6 +41,4 @@ Confirmed: 29. Removed (not confirmed): 0.
 
 ## Design check
 
-| Level | Rule | Where | Finding |
-|---|---|---|---|
-| WARN | image size | slide 07 | the image covers 60% of the slide; aim for 65% or more |
+Passed. No findings.

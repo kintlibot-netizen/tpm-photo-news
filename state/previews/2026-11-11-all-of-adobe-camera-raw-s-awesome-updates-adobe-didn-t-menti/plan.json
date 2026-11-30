@@ -76,15 +76,15 @@
       "label": "HOW TO",
       "source_url": "https://helpx.adobe.com/camera-raw/desktop/ai-and-generative-features/mark-areas-for-removal-in-camera-raw.html",
       "headline": {
-        "text": "HOLD ALT, MARK TO REMOVE",
-        "quote": "Press and hold Alt (Windows) or Option (macOS). The Remove button changes to Mark to Remove"
-      },
-      "accent": {
-        "text": "BRUSH OVER THE AREA",
+        "text": "BRUSH, THEN MARK TO REMOVE",
         "quote": "Brush over the area you want to remove"
       },
+      "accent": {
+        "text": "HOLD ALT (WIN) OR OPTION (MAC)",
+        "quote": "Press and hold Alt (Windows) or Option (macOS). The Remove button changes to Mark to Remove"
+      },
       "body": {
-        "text": "Then right click the photos and select Update AI Settings.",
+        "text": "Then select the marked photos, right click and select Update AI Settings.",
         "quote": "Right-click the selected photos and select Update AI Settings"
       },
       "specs": []
@@ -119,7 +119,7 @@
         "quote": "Press Ctrl + G (Windows) or Command + G (macOS) to group selected photos into a stack"
       },
       "body": {
-        "text": "Right click the selection and choose Stacking, Group into Stack.",
+        "text": "Select the photos, right click and choose Stacking, then Group into Stack.",
         "quote": "Right-click the selection and select Stacking > Group into Stack"
       },
       "specs": []

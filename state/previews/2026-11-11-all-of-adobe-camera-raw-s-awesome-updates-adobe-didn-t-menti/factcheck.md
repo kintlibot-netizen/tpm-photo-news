@@ -19,15 +19,15 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 10 | slide3 headline | MARK TO REMOVE | CONFIRMED | Batch cleanups with Mark to Remove |
 | 11 | slide3 accent | GENERATIVE REMOVE IN ONE GO | CONFIRMED | apply Generative Remove to all the selected photos in one go |
 | 12 | slide3 body | Mark unwanted areas across images, then remove them all in one go. | CONFIRMED | Mark unwanted areas across multiple images, then apply Generative Remove to all the selected photos in one go |
-| 13 | slide4 headline | HOLD ALT, MARK TO REMOVE | CONFIRMED | Press and hold Alt (Windows) or Option (macOS). The Remove button changes to Mark to Remove |
-| 14 | slide4 accent | BRUSH OVER THE AREA | CONFIRMED | Brush over the area you want to remove |
-| 15 | slide4 body | Then right click the photos and select Update AI Settings. | CONFIRMED | Right-click the selected photos and select Update AI Settings |
+| 13 | slide4 headline | BRUSH, THEN MARK TO REMOVE | CONFIRMED | Brush over the area you want to remove |
+| 14 | slide4 accent | HOLD ALT (WIN) OR OPTION (MAC) | CONFIRMED | Press and hold Alt (Windows) or Option (macOS). The Remove button changes to Mark to Remove |
+| 15 | slide4 body | Then select the marked photos, right click and select Update AI Settings. | CONFIRMED | Right-click the selected photos and select Update AI Settings |
 | 16 | slide5 headline | STACKS | CONFIRMED | Group related photos into stacks |
 | 17 | slide5 accent | AUTO-STACK BY CAPTURE METADATA | CONFIRMED | Auto-Stack by Capture Metadata |
 | 18 | slide5 body | Related photos sit under a single cover thumbnail to reduce clutter. | CONFIRMED | Group related photos into stacks, automatically or manually, under a single cover thumbnail to reduce workspace clutter |
 | 19 | slide6 headline | GROUP INTO STACK | CONFIRMED | Right-click the selection and select Stacking > Group into Stack |
 | 20 | slide6 accent | CTRL OR COMMAND + G | CONFIRMED | Press Ctrl + G (Windows) or Command + G (macOS) to group selected photos into a stack |
-| 21 | slide6 body | Right click the selection and choose Stacking, Group into Stack. | CONFIRMED | Right-click the selection and select Stacking > Group into Stack |
+| 21 | slide6 body | Select the photos, right click and choose Stacking, then Group into Stack. | CONFIRMED | Right-click the selection and select Stacking > Group into Stack |
 | 22 | captions david hook | My favorite part is the new Glow styles. | NOT A FACT | - |
 | 23 | captions david fact1 | Motion stretches highlights in one direction and Streak in opposite directions. | CONFIRMED | with Motion extending highlights in one direction and Streak extending them in opposite directions |
 | 24 | captions david fact2 | Mark to Remove saves my selections even after I close the app. | CONFIRMED | The new Mark to Remove feature saves your selections even after you close the app |

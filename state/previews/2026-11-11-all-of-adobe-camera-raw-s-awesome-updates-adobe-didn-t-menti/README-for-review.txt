@@ -12,7 +12,7 @@ What is here:
 
 Slides: 8
 Facts confirmed: 29. Removed as not confirmed: 0.
-Missing images (placeholder shown): none
+Missing images (placeholder shown): 03.jpg, 05.jpg, 07.jpg
 Design check: Design check: passed, no findings.
 
 To approve:  .venv\Scripts\python.exe src\review.py --approve <this folder> --by "Name"

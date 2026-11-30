@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 PANELS_PATH = ROOT / "assets" / "official" / "abstract-panels.json"
 CROP_MIN_LONG, CROP_MIN_SHORT = 540, 400  # sharp on a 1080px slide: never shown more than 2x (design_check.MAX_UPSCALE)
-CALLOUT_MAX = 4
+CALLOUT_MAX = 5  # a how-to slide may number up to 5 controls in order (Glow, Style, Range, Spread, Warmth)
 LABEL_MAX = 24
 UI_FILE = "ui.json"  # images/ui.json: {slot: {"crop", "callouts", "panel"}} read by the renderer
 ABSTRACT_REASON = "shows an unlabeled mock settings panel (no control names)"

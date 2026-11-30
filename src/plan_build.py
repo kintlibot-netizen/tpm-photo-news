@@ -212,12 +212,23 @@ def feature_slots(views: list[dict]) -> dict[str, str]:
             if view.get("type") == "feature"}
 
 
+def step_notes(placed: dict, views: list[dict]) -> list[str]:
+    """One line for sources.md per how-to step slide shown without an image (text-led layout)."""
+    return [f"slide {number:02d} ({' '.join(str(view.get('headline', '')).split())}): how-to step shown as text only "
+            "(text-led layout): no official Adobe screenshot shows this step's controls legibly, so no photo is shown"
+            for number, view in enumerate(views, 1)
+            if view.get("step") and view.get("type") == "feature" and f"{number:02d}" not in placed]
+
+
 def require_feature_images(placed: dict, views: list[dict]) -> None:
     """Every feature slide must show its own checked official image. A slide with none stops the build: find a real
     official image of that feature, or leave the feature out. The cover may be a collage of the feature images, and
-    the YOUR TAKE closing slide states no product fact."""
+    the YOUR TAKE closing slide states no product fact. A how-to STEP slide is the one exception (Kint): when no
+    official screenshot shows that step's controls legibly, it has no image and uses the text-led layout, because a
+    photo that does not show the procedure would be misleading (step_notes says so in sources.md)."""
+    steps = {f"{number:02d}" for number, view in enumerate(views, 1) if view.get("step")}
     bare = [f"slide {slot} ({' '.join(str(head).split())})" for slot, head in feature_slots(views).items()
-            if slot not in placed]
+            if slot not in placed and slot not in steps]
     if bare:
         raise PlanInputError(
             f"{len(bare)} feature slide(s) have no official image: {', '.join(bare)}. Every feature slide needs its "
@@ -517,6 +528,7 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
             placed, image_log, candidates_md = placer(meta.get("images") or {}, checks, views, out_dir, domains)
         if config.get("require_feature_images", True):
             require_feature_images(placed or {}, views)
+        image_log = list(image_log or []) + step_notes(placed or {}, views)
         author = meta.get("author") or DEFAULT_AUTHOR
         extra = [f"made without Claude: the plan was written by {author} from the official page and checked by code "
                  "(quotes word for word, official images, lint, design check)"]
