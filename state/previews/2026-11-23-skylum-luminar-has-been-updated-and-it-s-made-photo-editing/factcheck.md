@@ -1,7 +1,7 @@
 # Fact-check: Skylum Luminar has been updated, and it’s made photo editing so much easier than before!
 
 Official source: https://skylum.com/newsroom/luminar-upgrades-its-tools-to-deliver-photographs-worth-printing-in-its-biggest-update-so-far-
-Checked on: 2026-11-28
+Checked on: 2026-12-01
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -39,4 +39,8 @@ Confirmed: 27. Removed (not confirmed): 0.
 
 ## Design check
 
-Passed. No findings.
+| Level | Rule | Where | Finding |
+|---|---|---|---|
+| WARN | image size | slide 04 | the image covers 61% of the slide; aim for 62% or more |
+| WARN | image size | slide 05 | the image covers 61% of the slide; aim for 62% or more |
+| WARN | image size | slide 06 | the image covers 61% of the slide; aim for 62% or more |

@@ -1,7 +1,7 @@
 # Fact-check: Sigma fp2 demand outstrips supply in Japan ahead of 11 November launch
 
 Official source: https://www.sigma-global.com/en/cameras/fp2/
-Checked on: 2026-11-28
+Checked on: 2026-12-01
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -38,4 +38,6 @@ Confirmed: 26. Removed (not confirmed): 0.
 
 ## Design check
 
-Passed. No findings.
+| Level | Rule | Where | Finding |
+|---|---|---|---|
+| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 62% or more |

@@ -1,7 +1,7 @@
 # Fact-check: Leica announced M-A and M11-P Hammertone Special Edition cameras
 
 Official source: https://leica-camera.com/en-int/press/leica-m-hammertone-and-leica-m11-p-hammertone
-Checked on: 2026-11-28
+Checked on: 2026-12-01
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -39,4 +39,7 @@ Confirmed: 27. Removed (not confirmed): 0.
 
 ## Design check
 
-Passed. No findings.
+| Level | Rule | Where | Finding |
+|---|---|---|---|
+| WARN | image size | slide 02 | the image covers 61% of the slide; aim for 62% or more |
+| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 62% or more |
