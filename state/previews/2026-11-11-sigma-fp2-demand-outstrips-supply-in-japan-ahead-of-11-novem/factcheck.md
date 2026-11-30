@@ -15,7 +15,7 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 6 | slide1 body | Its fast readout greatly reduces rolling shutter distortion. | CONFIRMED | significantly reduces rolling shutter distortion |
 | 7 | slide2 headline | 13 COLOR MODES | CONFIRMED | Thirteen color modes, selectable with the dedicated |
 | 8 | slide2 accent | ONE DEDICATED BUTTON | CONFIRMED | selectable with the dedicated |
-| 9 | slide2 body | Includes Teal and Orange, Sunset Red, Forest Green and Monochrome looks. | CONFIRMED | Teal and Orange |
+| 9 | slide2 body | Includes Teal and Orange, Sunset Red, Forest Green and Monochrome. | CONFIRMED | Teal and Orange |
 | 10 | slide3 headline | TILTING LCD | CONFIRMED | Tilting LCD for broader perspectives |
 | 11 | slide3 accent | LOW ANGLES TO HIGH ANGLES | CONFIRMED | low angles to high angles |
 | 12 | slide3 body | Shoot from new angles while keeping the body compact. | CONFIRMED | keeping its compact body |
@@ -38,6 +38,4 @@ Confirmed: 26. Removed (not confirmed): 0.
 
 ## Design check
 
-| Level | Rule | Where | Finding |
-|---|---|---|---|
-| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 62% or more |
+Passed. No findings.

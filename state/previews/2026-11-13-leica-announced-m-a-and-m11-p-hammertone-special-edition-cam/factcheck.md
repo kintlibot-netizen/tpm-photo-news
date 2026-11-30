@@ -12,10 +12,10 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 3 | cover subline | EACH CAMERA IS UNIQUE | CONFIRMED | Each camera is unique due to its distinct surface finish |
 | 4 | slide1 headline | HAMMERTONE FINISH | CONFIRMED | their striking hammertone finish |
 | 5 | slide1 accent | EACH ONE IS UNIQUE | CONFIRMED | Each camera is unique due to its distinct surface finish |
-| 6 | slide1 body | Formed as it dries, when metal pigments create subtle variations in surface tension. | CONFIRMED | formed during the drying process when metal pigments and special additives create subtle variations in surface tension |
+| 6 | slide1 body | Formed while drying, when metal pigments vary the surface tension. | CONFIRMED | formed during the drying process when metal pigments and special additives create subtle variations in surface tension |
 | 7 | slide2 headline | TRIPLE RESOLUTION | CONFIRMED | Triple Resolution Technology offering |
 | 8 | slide2 accent | 60, 36 OR 18 MEGAPIXELS | CONFIRMED | Triple Resolution Technology offering 60, 36 or 18 megapixels |
-| 9 | slide2 body | Same specifications as the standard model, with 256 GB of internal memory. | CONFIRMED | 256 GB of internal memory |
+| 9 | slide2 body | Same specifications as the standard model, with 256 GB of memory. | CONFIRMED | 256 GB of internal memory |
 | 10 | slide3 headline | CONTENT CREDENTIALS | CONFIRMED | Leica Content Credentials |
 | 11 | slide3 accent | VERIFIABLE PROOF OF AUTHORSHIP | CONFIRMED | provides images with verifiable proof of authorship |
 | 12 | slide3 body | Images can carry verifiable proof of who made them. | CONFIRMED | provides images with verifiable proof of authorship |
@@ -39,7 +39,4 @@ Confirmed: 27. Removed (not confirmed): 0.
 
 ## Design check
 
-| Level | Rule | Where | Finding |
-|---|---|---|---|
-| WARN | image size | slide 02 | the image covers 61% of the slide; aim for 62% or more |
-| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 62% or more |
+Passed. No findings.

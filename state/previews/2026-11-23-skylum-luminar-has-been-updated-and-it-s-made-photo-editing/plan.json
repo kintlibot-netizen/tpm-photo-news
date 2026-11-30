@@ -31,7 +31,7 @@
         "quote": "evaluates each image across eight different situations"
       },
       "body": {
-        "text": "Adapts its processing to each shot, with protection for highlights, color, skies and skin.",
+        "text": "Adapts to each shot, protecting highlights, color, skies and skin.",
         "quote": "adapts its processing to that specific shot, with protection for highlights, color, skies, and skin"
       },
       "specs": []
@@ -48,7 +48,7 @@
         "quote": "built as real 3D volumetric fog"
       },
       "body": {
-        "text": "Fog settles along the ground, thins with height and warms toward the sun.",
+        "text": "Fog settles low, thins with height and warms toward the sun.",
         "quote": "fog settles along the ground, thins with height, warms toward the sun"
       },
       "specs": []
@@ -65,7 +65,7 @@
         "quote": "tests many crops against classic principles"
       },
       "body": {
-        "text": "Reads the main subject, faces and gaze direction, and what draws the eye.",
+        "text": "Reads the subject, faces, gaze and what draws the eye.",
         "quote": "the main subject, faces and gaze direction, what draws the eye"
       },
       "specs": []
@@ -82,7 +82,7 @@
         "quote": "describe the desired final result in a few words"
       },
       "body": {
-        "text": "Suggests what to adjust and where to stop, keeping the original idea intact.",
+        "text": "Suggests what to adjust and where to stop, keeping the idea intact.",
         "quote": "suggests what to adjust and where to stop, keeping the original idea intact"
       },
       "specs": []
@@ -99,8 +99,8 @@
         "quote": "by building printing directly into Luminar"
       },
       "body": {
-        "text": "Add your signature and send finished work to the wall, a shelf or a mailbox.",
-        "quote": "bring their finished work to the wall, shelf, or someone’s mailbox"
+        "text": "Add your signature, then bring it to the wall, a shelf or a mailbox.",
+        "quote": "they can add their signature and bring their finished work to the wall, shelf, or someone’s mailbox"
       },
       "specs": []
     }
