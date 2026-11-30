@@ -71,8 +71,9 @@ def test_a_step_quote_must_be_on_its_own_source_page():
     with pytest.raises(carousel_plan.PlanError, match="slide4.headline"):
         plan_build.strict_check(plan, FIXTURE["official_text"], {})  # the official page alone does not have it
     moved = plan_with_steps(1, source_url=HELP, quote="new tools to relight an image")
-    with pytest.raises(carousel_plan.PlanError, match="slide4.headline"):
-        plan_build.strict_check(moved, FIXTURE["official_text"], {}, texts)  # a real quote, but not on its page
+    # Round 17: a slide with its own help page may also quote the official page (a feature slide that carries its
+    # how-to steps quotes both); a quote on neither page still fails (above).
+    plan_build.strict_check(moved, FIXTURE["official_text"], {}, texts)
     leak = copy.deepcopy(plan)
     leak["slides"][0]["body"]["quote"] = "drag the Light position slider"  # a feature slide quoting the help page
     with pytest.raises(carousel_plan.PlanError, match="slide1.body"):

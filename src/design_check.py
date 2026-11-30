@@ -112,7 +112,10 @@ def check_slides(views: list[dict], measure_log: list | None = None) -> list[dic
                                      "this feature slide has no cyan benefit line (its accent was not confirmed)"))
         body = view.get("body")
         if body:
-            if len(_sentences(body)) > BODY_SENTENCES_MAX or len(body) > carousel_plan.BODY_MAX:
+            steps = carousel_plan.numbered_steps(body)  # a numbered how-to list: one short sentence per step
+            too_many = (any(len(_sentences(step)) > 1 for step in steps) if steps
+                        else len(_sentences(body)) > BODY_SENTENCES_MAX)
+            if too_many or len(body) > carousel_plan.BODY_MAX:
                 findings.append(_finding("FAIL", number, "body copy",
                                          f"body is more than one short sentence: {body!r}"))
         if measure_log and number - 1 < len(measure_log):

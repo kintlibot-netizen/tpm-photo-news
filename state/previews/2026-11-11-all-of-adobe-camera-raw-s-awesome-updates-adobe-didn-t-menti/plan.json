@@ -21,7 +21,7 @@
   "slides": [
     {
       "template": "left_body",
-      "label": "NEW STYLES",
+      "label": "NEW + HOW TO",
       "headline": {
         "text": "MOTION AND STREAK GLOW",
         "quote": "New Motion and Streak Glow styles"
@@ -31,32 +31,15 @@
         "quote": "Create directional light streaks"
       },
       "body": {
-        "text": "Motion extends highlights in one direction, Streak in opposite ones.",
-        "quote": "with Motion extending highlights in one direction and Streak extending them in opposite directions"
-      },
-      "specs": []
-    },
-    {
-      "template": "left_body",
-      "label": "HOW TO",
-      "source_url": "https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/tone-and-color/vignette-grain-effects-camera-raw.html",
-      "headline": {
-        "text": "EDIT, THEN EFFECTS",
-        "quote": "Select Edit > Effects"
-      },
-      "accent": {
-        "text": "DRAG GLOW TO THE RIGHT",
+        "text": "1. Select Edit, then Effects. 2. Drag the Glow slider to the right. 3. Pick Motion or Streak from the Style menu.",
         "quote": "Drag the Glow slider to the right to increase the effect"
       },
-      "body": {
-        "text": "Pick a Style from the dropdown menu, then fine tune with the sliders.",
-        "quote": "From the Style dropdown menu, select one of the following"
-      },
-      "specs": []
+      "specs": [],
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/tone-and-color/vignette-grain-effects-camera-raw.html"
     },
     {
       "template": "left_body",
-      "label": "BATCH CLEANUP",
+      "label": "NEW + HOW TO",
       "headline": {
         "text": "MARK TO REMOVE",
         "quote": "Batch cleanups with Mark to Remove"
@@ -66,32 +49,15 @@
         "quote": "apply Generative Remove to all the selected photos in one go"
       },
       "body": {
-        "text": "Mark unwanted areas across images, then remove them all in one go.",
-        "quote": "Mark unwanted areas across multiple images, then apply Generative Remove to all the selected photos in one go"
-      },
-      "specs": []
-    },
-    {
-      "template": "left_body",
-      "label": "HOW TO",
-      "source_url": "https://helpx.adobe.com/camera-raw/desktop/ai-and-generative-features/mark-areas-for-removal-in-camera-raw.html",
-      "headline": {
-        "text": "BRUSH, THEN MARK TO REMOVE",
+        "text": "1. Select Remove, brush over the area. 2. Hold Alt or Option, select Mark to Remove. 3. Right click the photos, select Update AI Settings.",
         "quote": "Brush over the area you want to remove"
       },
-      "accent": {
-        "text": "HOLD ALT (WIN) OR OPTION (MAC)",
-        "quote": "Press and hold Alt (Windows) or Option (macOS). The Remove button changes to Mark to Remove"
-      },
-      "body": {
-        "text": "Then select the marked photos, right click and select Update AI Settings.",
-        "quote": "Right-click the selected photos and select Update AI Settings"
-      },
-      "specs": []
+      "specs": [],
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/ai-and-generative-features/mark-areas-for-removal-in-camera-raw.html"
     },
     {
       "template": "left_body",
-      "label": "ORGANIZE",
+      "label": "NEW + HOW TO",
       "headline": {
         "text": "STACKS",
         "quote": "Group related photos into stacks"
@@ -101,28 +67,11 @@
         "quote": "Auto-Stack by Capture Metadata"
       },
       "body": {
-        "text": "Related photos sit under a single cover thumbnail to reduce clutter.",
-        "quote": "Group related photos into stacks, automatically or manually, under a single cover thumbnail to reduce workspace clutter"
-      },
-      "specs": []
-    },
-    {
-      "template": "left_body",
-      "label": "HOW TO",
-      "source_url": "https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/group-photos-into-stacks.html",
-      "headline": {
-        "text": "GROUP INTO STACK",
+        "text": "1. Select the photos. 2. Right click, then select Stacking, Group into Stack. 3. Or press Ctrl or Command + G.",
         "quote": "Right-click the selection and select Stacking > Group into Stack"
       },
-      "accent": {
-        "text": "CTRL OR COMMAND + G",
-        "quote": "Press Ctrl + G (Windows) or Command + G (macOS) to group selected photos into a stack"
-      },
-      "body": {
-        "text": "Select the photos, right click and choose Stacking, then Group into Stack.",
-        "quote": "Right-click the selection and select Stacking > Group into Stack"
-      },
-      "specs": []
+      "specs": [],
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/group-photos-into-stacks.html"
     }
   ],
   "comparison": null,

@@ -1,6 +1,9 @@
-"""Round 17 (Kint): a how-to step slide shows the real controls with numbered callouts, or, when no official
-screenshot shows that step's controls legibly, it is text only (never an unrelated photo)."""
+"""Round 17 (Kint): every slide has a real official graphic. A how-to step slide shows the real controls with
+numbered callouts; steps that no official screenshot shows go on the matching feature slide as a short numbered
+list (1. ... 2. ... 3. ...) under that feature's official image. A slide with no official image fails the build."""
 import pytest
+import carousel_plan
+import design_check
 import plan_build
 import ui_panels
 
@@ -10,17 +13,29 @@ def _views():
             {"type": "feature", "headline": "START TETHERED CAPTURE", "step": True}, {"type": "closing"}]
 
 
-def test_a_step_slide_may_have_no_image_but_a_feature_slide_may_not():
-    plan_build.require_feature_images({"02": {}}, _views())  # the step slide 03 is text only
-    with pytest.raises(plan_build.PlanInputError):
-        plan_build.require_feature_images({"03": {}}, _views())
+def test_a_step_slide_with_no_image_fails_like_any_feature_slide():
+    with pytest.raises(plan_build.PlanInputError) as err:
+        plan_build.require_feature_images({"02": {}}, _views())
+    assert "slide 03 (START TETHERED CAPTURE)" in str(err.value)
+    plan_build.require_feature_images({"02": {}, "03": {}}, _views())
 
 
-def test_sources_note_names_each_text_only_step():
-    notes = plan_build.step_notes({"02": {}}, _views())
-    assert len(notes) == 1 and "slide 03 (START TETHERED CAPTURE)" in notes[0]
-    assert "no official Adobe screenshot" in notes[0]
-    assert plan_build.step_notes({"02": {}, "03": {}}, _views()) == []
+def test_numbered_steps_in_a_body():
+    text = "1. Select Edit, then Effects. 2. Drag the Glow slider to the right. 3. Pick Motion or Streak from the Style menu."
+    assert carousel_plan.numbered_steps(text) == ["Select Edit, then Effects.", "Drag the Glow slider to the right.",
+                                                  "Pick Motion or Streak from the Style menu."]
+    assert carousel_plan.numbered_steps("Apply it to the whole photo. Then mask it.") == []
+    assert carousel_plan.numbered_steps("1. One. 3. Three.") == []  # out of order
+    assert carousel_plan.numbered_steps("1. A. 2. B. 3. C. 4. D.") == []  # at most 3 steps
+
+
+def test_a_numbered_step_body_passes_the_copy_rules_but_two_sentences_in_a_step_do_not():
+    ok = {"text": "1. Select the photos. 2. Right click, then select Stacking, Group into Stack. 3. Or press Ctrl or Command + G."}
+    carousel_plan._body_check(ok, None, "slide1.body", hyphens=False)
+    with pytest.raises(carousel_plan.PlanError):
+        carousel_plan._body_check({"text": "Select the photos. Then right click them."}, None, "slide1.body", hyphens=False)
+    with pytest.raises(carousel_plan.PlanError):
+        carousel_plan._body_check({"text": "1. Select the photos. Then group. 2. Done."}, None, "slide1.body", hyphens=False)
 
 
 def test_five_numbered_callouts_are_allowed():

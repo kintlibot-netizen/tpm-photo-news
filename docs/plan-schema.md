@@ -276,10 +276,12 @@ Kint: "can you make a step by step procedure in doing this please" and "make sur
   fewer) leaves more room. The design check warns under 65 percent of the slide and fails under 60 percent. A crop is
   at least 540px on its long side (never shown more than twice its pixels).
 
-### How-to step slides without a usable screenshot (round 17, Kint)
+### How-to steps (round 17, Kint)
 
-A STEP / HOW TO slide must show the real controls of that step (an official Adobe screenshot of the exact UI) with
-numbered callouts using the real control names, numbered in the order Adobe gives them (up to 5 callouts). When no
-official screenshot shows the step's controls legibly, leave the slide out of `images`: it is then built as text only
-(text-led layout) and sources.md says "no official Adobe screenshot shows this step's controls legibly". Never use a
-photo that does not show the procedure. Feature slides still need their own official image.
+Every slide has a real official graphic: a slide with no official image fails the build, how-to slides included.
+A STEP / HOW TO slide shows an official Adobe screenshot of that step's exact controls, with numbered callouts using
+the real control names in the order Adobe gives them (up to 5 callouts). When no official screenshot shows a step's
+controls legibly, there is no separate step slide: the steps go on the matching feature slide as a short numbered
+body ("1. ... 2. ... 3. ...", 2 or 3 steps, one short sentence each, 140 characters in all) under that feature's
+official image, labelled e.g. "NEW + HOW TO" (still a feature slide: it is on the cover list and the closing slide).
+Give that slide the help page as `source_url`: its quotes must be on that page or on the official page.

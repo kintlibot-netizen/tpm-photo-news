@@ -212,23 +212,13 @@ def feature_slots(views: list[dict]) -> dict[str, str]:
             if view.get("type") == "feature"}
 
 
-def step_notes(placed: dict, views: list[dict]) -> list[str]:
-    """One line for sources.md per how-to step slide shown without an image (text-led layout)."""
-    return [f"slide {number:02d} ({' '.join(str(view.get('headline', '')).split())}): how-to step shown as text only "
-            "(text-led layout): no official Adobe screenshot shows this step's controls legibly, so no photo is shown"
-            for number, view in enumerate(views, 1)
-            if view.get("step") and view.get("type") == "feature" and f"{number:02d}" not in placed]
-
-
 def require_feature_images(placed: dict, views: list[dict]) -> None:
     """Every feature slide must show its own checked official image. A slide with none stops the build: find a real
     official image of that feature, or leave the feature out. The cover may be a collage of the feature images, and
-    the YOUR TAKE closing slide states no product fact. A how-to STEP slide is the one exception (Kint): when no
-    official screenshot shows that step's controls legibly, it has no image and uses the text-led layout, because a
-    photo that does not show the procedure would be misleading (step_notes says so in sources.md)."""
-    steps = {f"{number:02d}" for number, view in enumerate(views, 1) if view.get("step")}
+    the YOUR TAKE closing slide states no product fact. How-to STEP slides are no exception (Kint): every slide has a
+    real official graphic. Steps whose controls no official screenshot shows go on the matching feature slide."""
     bare = [f"slide {slot} ({' '.join(str(head).split())})" for slot, head in feature_slots(views).items()
-            if slot not in placed and slot not in steps]
+            if slot not in placed]
     if bare:
         raise PlanInputError(
             f"{len(bare)} feature slide(s) have no official image: {', '.join(bare)}. Every feature slide needs its "
@@ -421,7 +411,8 @@ def strict_check(plan_data: dict, official_text: str, verdicts: dict,
                  slide_texts: dict[int, str] | None = None) -> None:
     """Every claim must match the official page word for word, or the build stops with the list to fix.
     slide_texts ({slide number: page text}) holds the slides that carry their own source_url: each of their quotes
-    must be on that page, and every other quote (cover, other slides, captions) on the official page itself."""
+    must be on that page or on the official page (a feature slide that also carries its how-to steps quotes both),
+    and every other quote (cover, other slides, captions) on the official page itself."""
     plan = carousel_plan.load_plan(plan_data)
     report = carousel_plan.verify(plan, merged_text(official_text, slide_texts), verdicts)
     if slide_texts:
@@ -430,7 +421,11 @@ def strict_check(plan_data: dict, official_text: str, verdicts: dict,
             fact = facts.get(line["id"])
             if line["verdict"] != "CONFIRMED" or not fact or not fact.get("matched"):
                 continue
-            own = slide_texts.get(_slide_number(line["id"]), official_text)
+            own = slide_texts.get(_slide_number(line["id"]))
+            if own is None:
+                own = official_text
+            elif carousel_plan.quote_found(fact["matched"], official_text):
+                continue  # a feature slide with its how-to steps: its feature facts quote the official page itself
             if not carousel_plan.quote_found(fact["matched"], own):
                 line["verdict"] = "NOT CONFIRMED"  # the quote is real, but not on the page this slide names
     bad = [r for r in report if r["verdict"] == "NOT CONFIRMED"]
@@ -528,7 +523,6 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
             placed, image_log, candidates_md = placer(meta.get("images") or {}, checks, views, out_dir, domains)
         if config.get("require_feature_images", True):
             require_feature_images(placed or {}, views)
-        image_log = list(image_log or []) + step_notes(placed or {}, views)
         author = meta.get("author") or DEFAULT_AUTHOR
         extra = [f"made without Claude: the plan was written by {author} from the official page and checked by code "
                  "(quotes word for word, official images, lint, design check)"]

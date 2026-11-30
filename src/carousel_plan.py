@@ -100,6 +100,21 @@ def _headline_check(fact: dict | None, path: str) -> None:
         raise PlanError(f"{path}: headline is longer than {HEADLINE_MAX} characters. Shorten it.")
 
 
+STEPS_IN_BODY_MAX = 3
+
+
+def numbered_steps(text: str) -> list[str]:
+    """The steps of a body written as a numbered how-to list ("1. Select Edit, then Effects. 2. Drag ... 3. ..."),
+    numbered 1, 2, 3 in order (2 or 3 steps). Any other body gives []. Kint: steps that no official screenshot shows go
+    on the feature slide, under that feature's official image."""
+    found = re.findall(r"(?:^|\s)(\d)\.\s", text or "")
+    if len(found) < 2 or len(found) > STEPS_IN_BODY_MAX or found != [str(n) for n in range(1, len(found) + 1)]:
+        return []
+    if not re.match(r"^1\.\s", text):
+        return []
+    return [part.strip() for part in re.split(r"(?:^|\s)\d\.\s", text) if part.strip()]
+
+
 def _body_check(fact: dict | None, product: str | None, path: str, hyphens: bool = True) -> None:
     """Copy rules for one body sentence. hyphens=False skips the hyphenated word rule: it is for slide bodies, where a
     hyphen breaks a word across two lines, and not for the price quick take (an official term such as in-body)."""
@@ -108,8 +123,10 @@ def _body_check(fact: dict | None, product: str | None, path: str, hyphens: bool
     text = fact["text"]
     if len(text) > BODY_MAX:
         raise PlanError(f"{path}: body is longer than {BODY_MAX} characters. Use one short sentence.")
-    sentences = [s for s in re.split(r"[.!?]+(?=\s|$)", text) if s.strip()]  # 7.8 cm is one sentence
-    if len(sentences) > 1:
+    steps = numbered_steps(text)
+    parts = steps if steps else [text]  # a numbered how-to list (1. ... 2. ... 3. ...) is one sentence per step
+    sentences = [s for part in parts for s in re.split(r"[.!?]+(?=\s|$)", part) if s.strip()]  # 7.8 cm is one sentence
+    if len(sentences) > len(parts):
         raise PlanError(f"{path}: body must be one sentence")
     if product and product.lower() in text.lower():
         raise PlanError(f"{path}: do not repeat the product name in the body")

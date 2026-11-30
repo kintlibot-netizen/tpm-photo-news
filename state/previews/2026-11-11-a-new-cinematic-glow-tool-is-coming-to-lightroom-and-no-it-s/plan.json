@@ -56,7 +56,7 @@
     },
     {
       "template": "left_body",
-      "label": "NEW",
+      "label": "NEW + HOW TO",
       "headline": {
         "text": "TETHER CAPTURE",
         "quote": "shoot right into Lightroom"
@@ -66,32 +66,15 @@
         "quote": "Plug in a supported camera and shoot right into Lightroom"
       },
       "body": {
-        "text": "Preview in Live View, use overlays and work with multiple cameras.",
-        "quote": "Preview in Live View and use overlays"
-      },
-      "specs": []
-    },
-    {
-      "template": "left_body",
-      "label": "HOW TO",
-      "source_url": "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/capture-photos-in-lightroom-with-tethered-capture.html",
-      "headline": {
-        "text": "START TETHERED CAPTURE",
+        "text": "1. Connect your camera by USB cable. 2. In the Connected camera dialog, select Tethered capture. 3. Confirm the settings and select Start.",
         "quote": "In the Connected camera dialog, select Tethered capture"
       },
-      "accent": {
-        "text": "CONNECT BY USB CABLE",
-        "quote": "connect a compatible camera to your computer using a USB cable"
-      },
-      "body": {
-        "text": "In the Connected camera dialog, select Tethered capture, then confirm the settings and select Start.",
-        "quote": "Confirm the settings and select Start"
-      },
-      "specs": []
+      "specs": [],
+      "source_url": "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/capture-photos-in-lightroom-with-tethered-capture.html"
     },
     {
       "template": "left_body",
-      "label": "NEW",
+      "label": "NEW + HOW TO",
       "headline": {
         "text": "DEPTH BASED MASKS",
         "quote": "Depth-based masks"
@@ -101,28 +84,11 @@
         "quote": "even if your photo has no depth info"
       },
       "body": {
-        "text": "Pick the foreground, middle ground or background of any photo.",
-        "quote": "Pick the foreground, middle ground, or background, even if your photo has no depth info"
-      },
-      "specs": []
-    },
-    {
-      "template": "left_body",
-      "label": "HOW TO",
-      "source_url": "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
-      "headline": {
-        "text": "SELECT DEPTH RANGE",
-        "quote": "select Range > Depth Range to create a mask"
-      },
-      "accent": {
-        "text": "MASKING, THEN RANGE",
+        "text": "1. Select the Masking panel. 2. In Create New Mask, select Range, then Depth Range. 3. Adjust the handles to refine it.",
         "quote": "Select the Masking panel, and do the following: In the Create New Mask section, select Range > Depth Range"
       },
-      "body": {
-        "text": "In Create New Mask, select Range, then Depth Range, and adjust the handles to refine the range.",
-        "quote": "Adjust the handles on the Depth Range control to refine the selected range"
-      },
-      "specs": []
+      "specs": [],
+      "source_url": "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html"
     }
   ],
   "comparison": null,
