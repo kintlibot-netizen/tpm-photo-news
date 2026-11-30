@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PANELS_PATH = ROOT / "assets" / "official" / "abstract-panels.json"
-CROP_MIN_LONG, CROP_MIN_SHORT = 600, 400  # a crop stays big enough to be sharp on a 1080px slide
+CROP_MIN_LONG, CROP_MIN_SHORT = 540, 400  # sharp on a 1080px slide: never shown more than 2x (design_check.MAX_UPSCALE)
 CALLOUT_MAX = 4
 LABEL_MAX = 24
 UI_FILE = "ui.json"  # images/ui.json: {slot: {"crop", "callouts", "panel"}} read by the renderer
@@ -57,6 +57,21 @@ def panel_box(url_or_file: str, size: tuple[int, int], panels: list[dict] | None
     return None
 
 
+PEOPLE_PATH = ROOT / "assets" / "official" / "people-areas.json"
+
+
+def people_cropped_out(url_or_file: str, size: tuple[int, int], crop: tuple | None,
+                       path: Path = PEOPLE_PATH) -> bool:
+    """True when the official image is listed in people-areas.json (its alt text names a person, who is not the subject
+    of the slide) and the plan's plain crop leaves the whole listed area (every photo and thumbnail that may show a
+    person) out. Without a crop, or for an image that is not listed, the alt text rule stands and the image is refused."""
+    if not crop:
+        return False
+    entries = [e for e in load_panels(path) if e["image"].lower() == image_name(url_or_file)]
+    boxes = [panel_box(url_or_file, size, [e]) for e in entries]
+    return bool(boxes) and not any(_overlaps(crop, box) for box in boxes)
+
+
 def parse_crop(value, size: tuple[int, int]) -> tuple[int, int, int, int] | None:
     """[left, top, right, bottom] in pixels of the official image, checked. None when there is no crop."""
     if value in (None, [], ""):
@@ -90,7 +105,7 @@ def panel_shown(url_or_file: str, size: tuple[int, int], crop: tuple | None,
 
 
 def parse_callouts(value, crop: tuple | None, size: tuple[int, int], page_text: str) -> list[dict]:
-    """[{"box": [l, t, r, b], "label": "Amount"}] in pixels of the official image. Each label is a real control name:
+    """[{"box": [l, t, r, b], "label": "Amount", "step": 2}] ("step" optional) in pixels of the official image. Each label is a real control name:
     it must be written on the official page (case and spacing as there, word for word). Returns the callouts with
     the box as fractions of the shown (cropped) image: {"x", "y", "w", "h", "label"}."""
     if not value:
@@ -116,8 +131,14 @@ def parse_callouts(value, crop: tuple | None, size: tuple[int, int], page_text: 
         left, top, right, bottom = box
         if not (area[0] <= left < right <= area[2] and area[1] <= top < bottom <= area[3]):
             raise CropError(f"callout {label!r} box {box} is not inside the shown image")
-        out.append({"x": (left - area[0]) / aw, "y": (top - area[1]) / ah,
-                    "w": (right - left) / aw, "h": (bottom - top) / ah, "label": label})
+        mark = {"x": (left - area[0]) / aw, "y": (top - area[1]) / ah,
+                "w": (right - left) / aw, "h": (bottom - top) / ah, "label": label}
+        step = item.get("step")
+        if step is not None:
+            if not isinstance(step, int) or isinstance(step, bool) or not 1 <= step <= 9:
+                raise CropError(f"callout {label!r} step must be a whole number from 1 to 9")
+            mark["step"] = step  # shown as "1. Glow": the order of the official steps
+        out.append(mark)
     return out
 
 

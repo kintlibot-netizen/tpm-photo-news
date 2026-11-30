@@ -1,0 +1,33 @@
+{
+  "_about": "Official screenshots whose alt text names a person who is not the subject of the slide. The alt text rule (no people as the subject) refuses them, unless a plain crop (\"crop\" in the plan) leaves the whole listed area out: every box around a person (in the photo and in the filmstrip) is listed, so a crop that keeps none of them shows no person. Boxes are [left, top, right, bottom] in pixels of the picture at source_size; another size is scaled by its height.",
+  "panels": [
+    {
+      "image": "effects-in-edits-panel-lrd",
+      "source_size": [
+        2000,
+        1292
+      ],
+      "panel": [
+        420,
+        480,
+        670,
+        990
+      ],
+      "note": "Lightroom desktop Edit photos help, Effects panel screenshot: the person on the ladder"
+    },
+    {
+      "image": "effects-in-edits-panel-lrd",
+      "source_size": [
+        2000,
+        1292
+      ],
+      "panel": [
+        0,
+        1020,
+        1356,
+        1215
+      ],
+      "note": "same screenshot: the filmstrip thumbnails with people (all left of the last thumbnail, a striped corridor)"
+    }
+  ]
+}

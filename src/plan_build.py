@@ -369,10 +369,59 @@ def quiet_activity(enabled: bool):
         activity.log_event = original
 
 
-def strict_check(plan_data: dict, official_text: str, verdicts: dict) -> None:
-    """Every claim must match the official page word for word, or the build stops with the list to fix."""
+def slide_sources(plan_data: dict, main_url: str, domains: list[str]) -> dict[int, str]:
+    """{slide number: source_url} for the slides that quote another official page than official_url (Kint: how-to
+    step slides quote Adobe's help pages). Each URL must be on the brand's official domains."""
+    found = {}
+    for number, slide in enumerate(plan_data.get("slides") or [], 1):
+        url = slide.get("source_url") if isinstance(slide, dict) else None
+        if url in (None, "", main_url):
+            continue
+        if not isinstance(url, str) or not url.startswith("https://") or not official.host_allowed(url, domains):
+            raise PlanInputError(f"slide{number}.source_url {url!r} is not a page on the official domains "
+                                 f"({', '.join(domains)})")
+        found[number] = url
+    return found
+
+
+def read_sources(urls) -> dict[str, str]:
+    """{url: the page's text} for the extra official pages (read once each, through the page cache)."""
+    texts = {}
+    for url in dict.fromkeys(urls):
+        try:
+            texts[url] = official.page_text(official.fetch_html(url))
+        except Exception as exc:  # noqa: BLE001 (a page that cannot be read stops the build with its reason)
+            raise carousel.Refused(f"could not read the slide source {url}: {official.describe_error(exc)}") from exc
+    return texts
+
+
+def merged_text(official_text: str, slide_texts: dict[int, str] | None) -> str:
+    """The text every quote is looked up in: the official page, then each extra slide source once."""
+    extra = list(dict.fromkeys((slide_texts or {}).values()))
+    return "\n".join([official_text, *extra])
+
+
+def _slide_number(fact_id: str) -> int | None:
+    match = re.match(r"slide(\d+)\.", fact_id)
+    return int(match.group(1)) if match else None
+
+
+def strict_check(plan_data: dict, official_text: str, verdicts: dict,
+                 slide_texts: dict[int, str] | None = None) -> None:
+    """Every claim must match the official page word for word, or the build stops with the list to fix.
+    slide_texts ({slide number: page text}) holds the slides that carry their own source_url: each of their quotes
+    must be on that page, and every other quote (cover, other slides, captions) on the official page itself."""
     plan = carousel_plan.load_plan(plan_data)
-    report = carousel_plan.verify(plan, official_text, verdicts)
+    report = carousel_plan.verify(plan, merged_text(official_text, slide_texts), verdicts)
+    if slide_texts:
+        facts = {f["id"]: f for f in carousel_plan.iter_facts(plan)}
+        for line in report:
+            fact = facts.get(line["id"])
+            if line["verdict"] != "CONFIRMED" or not fact or not fact.get("matched"):
+                continue
+            own = slide_texts.get(_slide_number(line["id"]), official_text)
+            if not carousel_plan.quote_found(fact["matched"], own):
+                line["verdict"] = "NOT CONFIRMED"  # the quote is real, but not on the page this slide names
     bad = [r for r in report if r["verdict"] == "NOT CONFIRMED"]
     if bad:
         lines = "; ".join(f"{r['id']} ({r['text']!r})" for r in bad)
@@ -429,19 +478,23 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
         with clock.step("official page"):
             page = locate(story, brand, config, meta["official_url"])
         carousel_plan.load_plan(plan_data)  # shape and copy rules first, with the exact error
+        sources = slide_sources(plan_data, page.url, config["official_domains"].get(brand, []))
+        source_texts = read_sources(sources.values())
+        slide_texts = {number: source_texts[url] for number, url in sources.items()}
         if not allow_removed:
-            strict_check(plan_data, page.text, facts)
+            strict_check(plan_data, page.text, facts, slide_texts)
+        fact_text = merged_text(page.text, slide_texts)
         recheck = lambda new_plan, ids: {i: v for i, v in facts.items() if i in ids}  # noqa: E731
         names = carousel_plan.official_names(page.text, page.terms)
-        plan_data, verdicts, notes = carousel.settle_cover(plan_data, page.text, dict(facts), names, recheck)
+        plan_data, verdicts, notes = carousel.settle_cover(plan_data, fact_text, dict(facts), names, recheck)
         heads = [h["text"] for h in (s["headline"] for s in carousel_plan.load_plan(plan_data)["slides"]) if h]
         plan_data, verdicts, hook_notes = carousel.settle_hook(
-            plan_data, page.text, verdicts, [" ".join(carousel_plan.strip_parentheses(f).split()) for f in heads],
+            plan_data, fact_text, verdicts, [" ".join(carousel_plan.strip_parentheses(f).split()) for f in heads],
             recheck)
         notes += hook_notes
         plan_data = carousel_plan.with_event_label(plan_data, official.page_text(page.markup))
         plan = carousel_plan.load_plan(plan_data)
-        carousel_plan.verify(plan, page.text, verdicts)
+        carousel_plan.verify(plan, fact_text, verdicts)
         views = carousel_plan.build_views(plan)
 
         folder = carousel.item_folder(own_title or story.title, story.first_seen)
@@ -471,6 +524,9 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
             extra.append(f"brand: {meta['brand']} (the story was filed under {story.brand or 'no brand'})")
         if page.note:
             extra.append(f"fact source: {page.note}")
+        for number, url in sources.items():
+            head = plan_data["slides"][number - 1]["headline"]["text"]
+            extra.append(f"slide source: feature slide {number} ({head}) is quoted word for word from {url}")
         extra += notes + image_log
         if dry_run:
             extra.append("DRY RUN: not recorded, no Slack message, nothing pushed, not on the dashboard")
@@ -482,13 +538,15 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
             title = override.get("title") or story.title
             extra.append(f"official override: story {story.id} approved by {override.get('approved_by', 'Kint')} "
                          f"(rules.yaml official_override_stories); facts only from {', '.join(override['official_urls'])}")
+        article_links += [(f"{brand} help (how-to steps)", url) for url in dict.fromkeys(sources.values())
+                          if url not in [link for _, link in article_links]]
         if own_title:
             title = own_title
             extra.append(f"feature carousel of story {story.id}: its own title and preview folder, the story's main "
                          "preview is kept")
         with quiet_activity(dry_run):
             result = carousel.assemble(
-                plan_data, title=title, official_text=page.text, verdicts=verdicts, out_dir=out_dir,
+                plan_data, title=title, official_text=fact_text, verdicts=verdicts, out_dir=out_dir,
                 official_url=page.url, article_links=article_links, press_images=True, render=render,
                 checked_on=now.astimezone(dashboard.MANILA).strftime("%Y-%m-%d"), extra_notes=extra,
                 candidates_md=candidates_md, closing=bool(config.get("closing_slide", True)), clock=clock)

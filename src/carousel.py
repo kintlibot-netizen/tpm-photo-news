@@ -581,7 +581,7 @@ def assemble(plan_data, *, title: str, official_text: str, verdicts: dict | None
     plan = carousel_plan.load_plan(plan_data)
     report = carousel_plan.verify(plan, official_text, verdicts)
     views = carousel_plan.build_views(plan)
-    closing_slide = carousel_plan.closing_view(views, design_check.MAX_SLIDES) if closing else None
+    closing_slide = carousel_plan.closing_view(views, design_check.slide_limit(views)) if closing else None
     if closing_slide:
         views.append(closing_slide)
     captions = {who: carousel_plan.build_caption(plan, who) for who in ("david", "tpm")}

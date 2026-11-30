@@ -43,7 +43,7 @@ COLLAGE_LEFT, COLLAGE_WIDTH = 40, 1000  # the cover collage keeps a margin so it
 HERO_BOTTOM = 1316  # every image area ends here, clear of the footer (images much bigger, Kint)
 # The default image area of a feature slide (stat templates): left, top, width, height, about 54% of the slide.
 FEATURE_BOX = (IMAGE_LEFT, 520, IMAGE_WIDTH, HERO_BOTTOM - 520)
-IMAGE_SHARE_TARGET = 0.62  # the image area a feature slide aims for (share of the slide), when the image allows it
+IMAGE_SHARE_TARGET = 0.65  # the image area a feature slide aims for (share of the slide), when the image allows it
 FONT_FILES = {"display": "Inter-Black.ttf", "semibold": "Inter-SemiBold.ttf", "text": "Inter-Regular.ttf"}
 
 
@@ -513,26 +513,37 @@ def hook_lines(text: str) -> int:
 
 
 TEXT_BOTTOM = FEATURE_BOX[1] - 28  # the text above the default feature image area ends by here
-LB_HEAD_TOP = PILL_TOP + PILL_H + 18  # the left_body headline, under the pill
-LB_SIZES = {1: 60, 2: 52}  # left_body headline size by line count (moderate: the image is the main thing)
+LB_HEAD_TOP = PILL_TOP + PILL_H + 12  # the left_body headline, under the pill
+LB_SIZES = {1: 56, 2: 46}  # left_body headline size by line count (moderate: the image is the main thing)
 LB_MIN_SIZE = 44
 LB_ACCENT_SIZE, LB_ACCENT_H = 26, 34
 LB_BODY_SIZE, LB_BODY_LINE, LB_BODY_CHARS = 24, 32, 70
-LB_IMAGE_GAP = 20  # between the text block and the image area
+LB_IMAGE_GAP = 16  # between the text block and the image area
 
 
 def _body_height(text: str, per_line: int, line_h: int) -> int:
     return math.ceil(len(text) / per_line) * line_h + 8
 
 
+LB_ONE_LINE_CHARS = 22  # a left_body headline this short is set on one line (more room for the image, Kint)
+
+
+def left_body_lines(view: dict) -> int:
+    """1 or 2 headline lines on a left_body slide: a short headline stays on one line, so the image is bigger."""
+    text = view["headline"]
+    if "\n" not in text and len(text) <= LB_ONE_LINE_CHARS:
+        return 1
+    return max(1, min(2, len(_split_lines(text, "split"))))
+
+
 def left_body_text_end(view: dict) -> int:
     """The y where a left_body slide's text block ends (the image area starts LB_IMAGE_GAP under it)."""
-    lines = max(1, min(2, len(_split_lines(view["headline"], "split"))))
+    lines = left_body_lines(view)
     end = LB_HEAD_TOP + round(lines * LB_SIZES[lines] * 0.93) + 14
     if view.get("accent"):
-        end += 12 + LB_ACCENT_H
+        end += 10 + LB_ACCENT_H
     if view.get("body"):
-        end += 8 + _body_height(view["body"], LB_BODY_CHARS, LB_BODY_LINE)
+        end += 6 + _body_height(view["body"], LB_BODY_CHARS, LB_BODY_LINE)
     return end
 
 
@@ -541,7 +552,7 @@ def left_body_body(view: dict, slots: dict) -> str:
     box on every feature slide). With no image of its own the slide uses the text-led layout instead."""
     if slots.get("main") is None:
         return text_led_body(view)
-    lines = max(1, min(2, len(_split_lines(view["headline"], "split"))))
+    lines = left_body_lines(view)
     accent = view.get("accent")
     body = view.get("body")
     size = LB_SIZES[lines]
@@ -549,15 +560,16 @@ def left_body_body(view: dict, slots: dict) -> str:
     end = left_body_text_end(view)
     parts = [
         pill(view["label"], PILL_TOP, align="left", left=64),
-        headline_box(view["headline"], head_top, head_h, size, left=64, width=952, align="left"),
+        headline_box(view["headline"], head_top, head_h, size, mode="single" if lines == 1 else "split", left=64,
+                     width=952, align="left", max_lines=lines),
     ]
     # Hierarchy: headline, a 20px gap, the cyan benefit line (one line), a 12px gap, the body. Then the image, which
     # takes every pixel left down to HERO_BOTTOM (about 55 to 60 percent of the slide).
-    y = head_top + head_h + 12
+    y = head_top + head_h + 10
     if accent:
         parts.append(text_box("accent", accent, y, LB_ACCENT_H, LB_ACCENT_SIZE, left=64, width=952, align="left",
                               max_lines=1))
-        y += LB_ACCENT_H + 8
+        y += LB_ACCENT_H + 6
     if body:
         parts.append(text_box("body", body, y, _body_height(body, LB_BODY_CHARS, LB_BODY_LINE), LB_BODY_SIZE,
                               left=64, width=952, align="left"))
@@ -1010,7 +1022,7 @@ FILL_SCRIPT = """async () => {
       slide.appendChild(box);
       const tag = document.createElement('div');
       tag.className = 'callout-tag';
-      tag.textContent = c.label;
+      tag.textContent = (c.step ? c.step + '. ' : '') + c.label;  // how-to slides number the steps: 1. Glow
       slide.appendChild(tag);
       // The name sits to the left of its box when there is room (rows of sliders stay readable), else above it,
       // else below it, always inside the image area.

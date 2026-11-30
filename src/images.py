@@ -504,7 +504,8 @@ def reject_reason(image: dict, data: bytes | None, page_url: str, domains: list[
         return "alt text or file name says it is AI-generated"
     if LOGO_WORDS.search(text):
         return "logo or icon"
-    if PERSON_WORDS.search(text):
+    people = bool(PERSON_WORDS.search(text))
+    if people and (data is None or crop is None):
         return "may show people as the main subject"
     if data is None:
         return "could not be downloaded"
@@ -517,6 +518,8 @@ def reject_reason(image: dict, data: bytes | None, page_url: str, domains: list[
         return "could not read the pixel size"
     if max(size) < MIN_LONG_SIDE:
         return f"under {MIN_LONG_SIDE}px on the long side ({size[0]}x{size[1]})"
+    if people and not ui_panels.people_cropped_out(image["src"], size, crop):
+        return "may show people as the main subject"
     if ui_panels.panel_shown(image["src"], size, crop):
         return ui_panels.ABSTRACT_REASON
     return None
@@ -549,7 +552,7 @@ def _cache_file(url: str) -> Path | None:
 # The headers a browser sends for an <img>: helpx.adobe.com answers 403 to a bare request for its own images.
 IMAGE_HEADERS = {
     "User-Agent": USER_AGENT,
-    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    "Accept": "image/webp,image/png,image/jpeg,image/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
     "Sec-Fetch-Dest": "image",
     "Sec-Fetch-Mode": "no-cors",

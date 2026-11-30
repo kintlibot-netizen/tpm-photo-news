@@ -13,6 +13,15 @@ import re
 from carousel_text import clean_output, hyphenated_words, match_key, quote_found
 
 FEATURE_MIN, FEATURE_MAX = 3, 5
+# How-to step slides (Kint: "make a step by step procedure"): a slide labelled STEP n or HOW TO quotes the official
+# help page's steps. They come on top of the 3 to 5 feature slides, up to STEPS_TOTAL_MAX slides in all (the carousel
+# stays within design_check.MAX_SLIDES_WITH_STEPS), and are left out of the cover list and the closing recap.
+STEPS_TOTAL_MAX = 7
+STEP_LABEL = re.compile(r"^(STEP\b|HOW TO\b)", re.I)
+
+
+def is_step_label(label) -> bool:
+    return bool(label) and bool(STEP_LABEL.match(" ".join(str(label).split())))
 NAME_FACTS = ("product", "cover.headline")  # the product name must be written as the official page writes it
 SPEC_MAX, ROW_MAX, PRICE_MAX = 3, 6, 2
 CAPTION_FACTS_MIN, CAPTION_FACTS_MAX = 2, 3
@@ -146,8 +155,15 @@ def load_plan(data) -> dict:
     _headline_check(plan["cover"]["headline"], "cover.headline")
 
     slides = data.get("slides")
-    if not isinstance(slides, list) or not FEATURE_MIN <= len(slides) <= FEATURE_MAX:
+    if not isinstance(slides, list):
         raise PlanError(f"the plan needs {FEATURE_MIN} to {FEATURE_MAX} feature slides")
+    steps = sum(1 for s in slides if isinstance(s, dict) and is_step_label(s.get("label")))
+    if not FEATURE_MIN <= len(slides) - steps <= FEATURE_MAX and not (steps and FEATURE_MIN <= len(slides)
+                                                                       and 1 <= len(slides) - steps <= FEATURE_MAX):
+        raise PlanError(f"the plan needs {FEATURE_MIN} to {FEATURE_MAX} feature slides")
+    if steps and len(slides) > STEPS_TOTAL_MAX:
+        raise PlanError(f"the plan has {len(slides)} slides with its how-to steps: at most {STEPS_TOTAL_MAX} "
+                        "(combine the steps of one feature on one slide)")
     for index, slide in enumerate(slides, 1):
         if not isinstance(slide, dict):
             raise PlanError(f"slide{index} must be an object")
@@ -479,7 +495,8 @@ def build_views(plan: dict) -> list[dict]:
     subline = _kept(plan["cover"]["subline"])
     if subline and _words(label) and set(_words(label)) <= set(_words(subline)):
         subline = None  # "NEW AT ADOBE MAX 2026" under the label "ADOBE MAX 2026" says the same thing twice
-    names = [h for h in (_kept(s["headline"]) for s in plan["slides"]) if h][:COVER_FEATURES_MAX]
+    names = [h for h in (_kept(s["headline"]) for s in plan["slides"] if not is_step_label(s["label"]))
+             if h][:COVER_FEATURES_MAX]
     feature_names = [" ".join(n.split()) for n in names]
     # The cover shows the confirmed hook (the plan's subline) under the headline, then the feature names (the
     # confirmed feature headlines) as at most two light-blue lines. An unconfirmed hook is simply not shown.
@@ -512,6 +529,8 @@ def build_views(plan: dict) -> list[dict]:
             "specs": specs,
             "product": product,
         }
+        if is_step_label(slide["label"]):
+            view["step"] = True  # a how-to step slide: not in the cover list or the closing recap
         features.append(view)
     views = [cover] + features[:1]
     if plan["comparison"]:
@@ -539,7 +558,7 @@ def closing_view(views: list[dict], max_slides: int) -> dict | None:
     there is no confirmed feature to recap, or when one more slide would go over the slide limit."""
     if len(views) >= max_slides or any(v["type"] == "price" for v in views):
         return None
-    features = [" ".join(v["headline"].split()) for v in views if v["type"] == "feature"]
+    features = [" ".join(v["headline"].split()) for v in views if v["type"] == "feature" and not v.get("step")]
     if not features:
         return None
     question = "WHICH ONE WOULD YOU TRY FIRST?" if len(features) >= 2 else "WOULD YOU USE THIS?"

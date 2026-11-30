@@ -254,3 +254,24 @@ products. It shows the format only; it is not a good carousel for that story.
   "images": {}
 }
 ```
+
+## How-to step slides and per-slide sources (round 16, Kint)
+
+Kint: "can you make a step by step procedure in doing this please" and "make sure that everything is accurate".
+
+- A slide labelled `STEP n` or `HOW TO` is a how-to step slide. Step slides come on top of the 3 to 5 feature slides,
+  up to 7 slides in all (the carousel then allows up to 10 slides). Put the steps of one feature on one slide: the
+  headline names the first action, the cyan line where it happens, the body the next step, each word for word from
+  Adobe's help page. Step slides are not on the cover list or in the closing recap.
+- A slide may carry `"source_url"`: an official page (on the brand's official domains) other than `official_url`,
+  such as the product's help page with the steps. Every quote on that slide must be on that page; every other quote
+  (cover, other slides, captions) must still be on `official_url`. The build reads each source once, and sources.md
+  and the notes name the page every step came from ("slide source: feature slide 3 (...) is quoted word for word
+  from ...").
+- A callout may carry `"step": 1` to show "1. Glow": the order of the official steps.
+- A screenshot whose alt text names a person is refused unless it is listed in `assets/official/people-areas.json`
+  (a box around every person in the picture and its thumbnails) and the plan's crop leaves all of them out.
+- Images big (Kint: "make sure again that the images are big"): crop each image to the slide's image area so it fills
+  the full width; a short headline (22 characters or fewer) stays on one line and a one-line body (70 characters or
+  fewer) leaves more room. The design check warns under 65 percent of the slide and fails under 60 percent. A crop is
+  at least 540px on its long side (never shown more than twice its pixels).

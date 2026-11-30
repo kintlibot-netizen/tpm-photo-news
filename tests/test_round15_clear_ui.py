@@ -157,4 +157,4 @@ def test_callouts_are_drawn_over_the_screenshot_in_the_browser(tmp_path):
     assert problems == []
     image = log[0]["images"][0]
     assert image["callouts"] == 1 and image["veiled"] is False and image["scale"] < 2
-    assert design_check.image_share(2, view, log[0]) == []
+    assert [f for f in design_check.image_share(2, view, log[0]) if f["level"] == "FAIL"] == []

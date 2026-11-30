@@ -20,6 +20,12 @@ import carousel_plan
 import carousel_render
 
 MIN_SLIDES, MAX_SLIDES = 4, 7
+MAX_SLIDES_WITH_STEPS = 10  # a carousel with how-to step slides (Kint approved up to 10 slides)
+
+
+def slide_limit(views: list[dict]) -> int:
+    """The most slides allowed: 7, or 10 when the carousel has how-to step slides."""
+    return MAX_SLIDES_WITH_STEPS if any(v.get("step") for v in views) else MAX_SLIDES
 HEADLINE_LINES_MAX = 2
 SINGLE_LINE_TEMPLATES = ("stat_specs", "stat_hero", "comparison")  # their headlines stay on one line
 EDGE_MARGIN = 56  # minimum distance from the slide edge to the text's ink (the references use about 60 to 70)
@@ -67,9 +73,10 @@ def _model_name_line(last_line: str) -> bool:
 def check_slides(views: list[dict], measure_log: list | None = None) -> list[dict]:
     findings: list[dict] = []
     count = len(views)
-    if not MIN_SLIDES <= count <= MAX_SLIDES:
+    limit = slide_limit(views)
+    if not MIN_SLIDES <= count <= limit:
         findings.append(_finding("FAIL", None, "slide count",
-                                 f"{count} slides; a carousel needs {MIN_SLIDES} to {MAX_SLIDES}"))
+                                 f"{count} slides; a carousel needs {MIN_SLIDES} to {limit}"))
 
     pill_tops, footer_tops = set(), set()
     for number, view in enumerate(views, 1):
@@ -167,7 +174,7 @@ def image_vs_text(number: int, entry: dict) -> list[dict]:
 
 MAX_UPSCALE = 2.0  # an image drawn more than twice its own pixel size is soft on a phone: not clear
 FEATURE_IMAGE_MIN_SHARE = 0.60  # Kint: images much bigger; a feature slide's image covers most of the slide
-FEATURE_IMAGE_TARGET_SHARE = 0.62  # below this a WARN asks for a closer official crop
+FEATURE_IMAGE_TARGET_SHARE = 0.65  # below this a WARN asks for a closer official crop
 
 
 def image_clarity(number: int, view: dict, entry: dict) -> list[dict]:
