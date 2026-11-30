@@ -41,8 +41,9 @@ def test_both_confirmed_releases_alert_at_once_not_held(open_rules, now):
         for title in (XT_FIRMWARE, MITAKON)
     ]
     result = run.process(items, store, rules, False, now)
-    assert sorted(label for _, label, _ in result["ready"]) == [OFFICIAL, OFFICIAL]
-    assert result["held"] == []
+    # Dec 1 2026: a rumor site alone never makes a story official; each waits for a news site (or a second site).
+    assert result["ready"] == []
+    assert len(result["held"]) == 2
 
 
 def test_hard_rumor_word_in_excerpt_still_forces_rumor(rules):

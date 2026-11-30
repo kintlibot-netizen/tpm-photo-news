@@ -98,8 +98,15 @@ CONFIRMED_ON_RUMOR_SITE_2 = (
 
 
 @pytest.mark.parametrize("sources", [(CONFIRMED_ON_RUMOR_SITE,), (CONFIRMED_ON_RUMOR_SITE_2,)])
-def test_rumor_site_release_is_official_and_alerts_at_once(rules, sources):
+def test_rumor_site_release_alone_waits_for_a_news_site(rules, sources):
+    # Dec 1 2026 (Kint: "please do not provide wrong ones"): a rumor site on its own never makes a story official.
     send, label, _ = alert_decision(story(*sources), rules)
+    assert (send, label) == (False, RUMOR)
+
+
+def test_rumor_site_release_with_a_news_site_is_official(rules):
+    news = ("PetaPixel", "news", "Fujifilm releases firmware updates for X-T5, X-H2 and X-H2S")
+    send, label, _ = alert_decision(story(CONFIRMED_ON_RUMOR_SITE, news), rules)
     assert (send, label) == (True, OFFICIAL)
 
 

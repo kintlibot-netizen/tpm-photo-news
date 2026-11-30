@@ -110,7 +110,8 @@ def test_stored_held_firmware_is_judged_again_and_can_alert(rules, now):
     story = save(store, XT_FIRMWARE, "Fujifilm", summary=SOFT, now=now)
     store.set_claude_label(story, RUMOR)  # an old label, with no rules version
     result = run.process([], store, rules, False, now)
-    assert [label for _, label, _ in result["ready"]] == [OFFICIAL]
+    # Judged again (the old label is cleared), and a rumor site alone stays a rumor since Dec 1 2026.
+    assert result["ready"] == [] and len(result["held"]) == 1
     assert stored(store, now)[0].claude_label is None
 
 
@@ -236,9 +237,9 @@ def test_page_shows_current_rules_before_the_next_run(tmp_path, now):
     store.db.close()
     stories = dashboard.build_stories(dashboard.read_database(db), dashboard.load_rules(ROOT / "config" / "rules.yaml"))
     status = {s["title"]: s["status"] for s in stories}
-    assert status[SONY_KIT] == runlog.SKIPPED and status[XT_FIRMWARE] == runlog.WAITING_SEND
+    assert status[SONY_KIT] == runlog.SKIPPED and status[XT_FIRMWARE] == runlog.HELD  # rumor site alone (Dec 1 2026)
     page = build(tmp_path, db)
-    assert '<span class="tag st-held">Waiting for a 2nd source</span>' not in page
+    assert '<span class="tag st-held">Waiting for a 2nd source</span>' in page  # held, never sent as official
 
 
 def test_no_placeholder_reason_when_there_is_none(tmp_path, now):

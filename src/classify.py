@@ -358,7 +358,11 @@ def passing_sources(story: Story, rules: dict) -> list[dict]:
 
 
 def story_label(story: Story, rules: dict) -> str:
-    labels = [item_label(s, rules) for s in (passing_sources(story, rules) or story.sources)]
+    """OFFICIAL when a passing source reads as official. A rumor site on its own never makes a story official (Dec 1
+    2026: "Everything points towards major Lumix releases in early 2027" from L-Rumors was sent as official): a news
+    site has to report it too. Until then it stays a rumor, held for a second site."""
+    considered = passing_sources(story, rules) or story.sources
+    labels = [item_label(s, rules) for s in considered if (s.get("source_type") or "news") != "rumor"]
     label = OFFICIAL if OFFICIAL in labels else RUMOR
     return stricter(label, story.claude_label)
 

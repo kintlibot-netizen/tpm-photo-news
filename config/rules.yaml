@@ -217,17 +217,26 @@ firefly_photo_words:
   - editing
   - edit
 
-# A rumor-site headline is official when it has one of these release words and none of the block words.
+# A rumor-site headline reads as a release when it has one of these release words and none of the block words.
+# Since Dec 1 2026 a rumor site alone never makes a story official: a news site has to report it too.
+# ("releases" was taken out: "major Lumix releases in early 2027" is a guess, not a release.)
 rumor_site_release_words:
   - firmware update
   - firmware updates
   - available
   - announced
   - released
-  - releases
   - launches
 
 rumor_site_block_words:
+  - points towards
+  - points toward
+  - points to
+  - upcoming
+  - next year
+  - early 2027
+  - late 2027
+  - in 2027
   - rumor
   - rumors
   - rumored

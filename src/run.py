@@ -153,6 +153,19 @@ def withdraw_if_wrong(store: dedupe.Store, story, rules: dict, now: datetime,
     return reason
 
 
+def _too_old_to_send(story, rules: dict, now: datetime) -> bool:
+    dates = []
+    for source in story.sources or []:
+        try:
+            moment = datetime.fromisoformat(str(source.get("published") or ""))
+        except ValueError:
+            continue
+        dates.append(moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc))
+    if not dates and story.first_seen:
+        dates = [story.first_seen if story.first_seen.tzinfo else story.first_seen.replace(tzinfo=timezone.utc)]
+    return bool(dates) and now - max(dates) > timedelta(hours=float(rules["max_age_hours"]))
+
+
 def process(
     items: list[fetch.Item], store: dedupe.Store, rules: dict, use_claude: bool,
     now: datetime, model: str = "haiku", asker=classify.ask_claude,
@@ -169,6 +182,10 @@ def process(
     # Looks at every remembered story, so a failed Slack send is retried next run.
     for story in store.recent_stories(rules["same_story_window_days"], now):
         send, label, reason = classify.alert_decision(story, rules)
+        if send and _too_old_to_send(story, rules, now):
+            # Dec 1 2026: a rules change made an 18-day-old held story look new, and it was sent. A story whose newest
+            # source is older than max_age_hours is never sent; it is only shown on the dashboard.
+            continue
         if send:
             to_alert.append((story, label, reason))
         elif reason.startswith("rumor held"):

@@ -227,3 +227,50 @@ def test_the_dashboard_shows_a_withdrawn_story_as_withdrawn_not_waiting():
     kept = dashboard.story_from_outcome(outcome, {"id": 1, "title": "t", "brand": "Nikon"}, [], None)
     dashboard.withdrawn_by_rules(kept, {"dismissed": 0, "last_alert_label": classify.OFFICIAL})
     assert kept["status"] == runlog.ALERTED and kept["label"] == classify.OFFICIAL
+
+
+LUMIX_GUESS = ("Everything points towards major Lumix releases in early 2027", "L-Rumors", "rumor",
+               "Panasonic is expected to release major new Lumix cameras early next year.")
+LEICA_ON_RUMOR_SITE = ("Leica releases firmware 5.0.0 for SL3 and Q3 cameras", "L-Rumors", "rumor",
+                       "Leica released firmware 5.0.0 for the SL3 and Q3 cameras.")
+
+
+def test_a_rumor_sites_guess_about_next_year_is_never_official(rules, now):
+    # Sent as official on Dec 1 2026 (2:18 AM Manila) after the first precision change: "releases" read as a release.
+    assert classify.item_label({"title": LUMIX_GUESS[0], "source_type": "rumor"}, rules) == classify.RUMOR
+    result = run.process([item(LUMIX_GUESS)], Store(), rules, False, now)
+    assert result["ready"] == []
+
+
+def test_a_rumor_site_alone_never_makes_a_story_official(rules, now):
+    # The same Leica firmware was already sent from Digital Camera World; L-Rumors alone must not send it again.
+    result = run.process([item(LEICA_ON_RUMOR_SITE)], Store(), rules, False, now)
+    assert result["ready"] == [] and len(result["held"]) == 1
+    both = run.process([item(LEICA_ON_RUMOR_SITE, 3), make_item(
+        "Leica releases firmware 5.0.0 for SL3 and Q3 cameras with focus bracketing", source="PetaPixel")],
+        Store(), rules, False, now)
+    assert [label for _, label, _ in both["ready"]] == [classify.OFFICIAL]
+
+
+def test_an_old_held_story_is_never_sent_after_a_rules_change(rules, now):
+    # Story 22 was first seen 18 days earlier, held as a rumor, and sent when the rules changed. Never again.
+    store = Store()
+    old = make_item("Canon EOS R5 Mark III announced with 60MP sensor", source="PetaPixel", hours_old=1)
+    run.process([old], store, dict(rules, big_brands=["Nikon"]), False, now - timedelta(days=18))  # skipped then
+    result = run.process([], store, rules, False, now)
+    assert result["ready"] == []
+
+
+def test_a_sent_rumor_site_only_story_is_withdrawn_from_waiting(rules, now):
+    store = Store()
+    store.db.executescript("CREATE TABLE IF NOT EXISTS carousel_builds (id INTEGER PRIMARY KEY, story_id INTEGER, "
+                           "built_at TEXT, status TEXT, folder TEXT, message TEXT);")
+    old = run.process([item(LEICA_ON_RUMOR_SITE)], store, rules, False, now)
+    story = old["held"][0]
+    store.mark_alerted(story, classify.OFFICIAL)  # what happened on Dec 1 2026
+    store.db.execute("INSERT INTO carousel_builds(story_id,built_at,status,folder,message) VALUES(?,?,?,?,?)",
+                     (story.id, now.isoformat(), "needs_kint", None, "Waiting for a carousel."))
+    store.db.commit()
+    run.refresh_stored(store, rules, now)
+    assert store.db.execute("SELECT status FROM carousel_builds WHERE story_id=?", (story.id,)).fetchone()[0] == \
+        "withdrawn"
