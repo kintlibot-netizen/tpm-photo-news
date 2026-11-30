@@ -4,7 +4,9 @@ FAIL stops the build: more than two headline lines, body text over one sentence,
 different place from slide to slide, text contrast below WCAG AA, text within 64 px of the slide edge
 (measured in the browser), fewer than 4 or more than 7 slides, captions of 50 words or more, and a slide with an
 official image whose text covers as much of the slide as the image does (Kint's rule: the image is always bigger than
-the text; measured in the browser, image area against the ink boxes of all the text).
+the text; measured in the browser, image area against the ink boxes of all the text), a feature image that covers
+under 60 percent of the slide (Kint: images much bigger), and an image that is not clear: blurred, faded, masked or
+darkened, blown up past twice its pixels, or showing an unlabeled mock settings panel.
 WARN is printed and written to factcheck.md but does not stop the build: a widow (one word alone on the
 last headline line), caption sentences that open with the same word, and a caption hook of 10 words or more.
 
@@ -110,6 +112,8 @@ def check_slides(views: list[dict], measure_log: list | None = None) -> list[dic
             findings += _measured(number, measure_log[number - 1]["boxes"])
             findings += image_vs_text(number, measure_log[number - 1])
             findings += cta_image(number, view, measure_log[number - 1])
+            findings += image_clarity(number, view, measure_log[number - 1])
+            findings += image_share(number, view, measure_log[number - 1])
 
     if len(pill_tops) > 1:
         findings.append(_finding("FAIL", None, "pill position",
@@ -159,6 +163,48 @@ def image_vs_text(number: int, entry: dict) -> list[dict]:
     return [_finding("FAIL", number, "image bigger than text",
                      f"the image covers {image / slide:.0%} of the slide and the text {text / slide:.0%}; "
                      "the image must be bigger than the text")]
+
+
+MAX_UPSCALE = 2.0  # an image drawn more than twice its own pixel size is soft on a phone: not clear
+FEATURE_IMAGE_MIN_SHARE = 0.60  # Kint: images much bigger; a feature slide's image covers most of the slide
+FEATURE_IMAGE_TARGET_SHARE = 0.62  # below this a WARN asks for a closer official crop
+
+
+def image_clarity(number: int, view: dict, entry: dict) -> list[dict]:
+    """Kint: everything clear. FAIL when an image is blurred, faded, masked or darkened by the slide, when it is
+    blown up past MAX_UPSCALE (soft, unreadable labels), or when it shows a known unlabeled mock settings panel
+    (place_images and image_override refuse those first; this catches any other way in)."""
+    findings = []
+    for image in entry.get("images") or []:
+        if image.get("veiled"):
+            findings.append(_finding("FAIL", number, "clear image",
+                                     "an image is blurred, faded, masked or darkened; show official images as they are"))
+        scale = image.get("scale") or 0
+        if scale > MAX_UPSCALE and not image.get("filled"):
+            findings.append(_finding("FAIL", number, "clear image",
+                                     f"an image is drawn at {scale:.1f}x its own pixels and looks soft; use a larger "
+                                     "official image or a larger crop"))
+        if image.get("abstract_panel"):
+            findings.append(_finding("FAIL", number, "unlabeled panel",
+                                     "the image shows an unlabeled mock settings panel; use a real, readable "
+                                     "screenshot or crop the panel out"))
+    return findings
+
+
+def image_share(number: int, view: dict, entry: dict) -> list[dict]:
+    """Kint: images much bigger. A feature slide's official image covers most of the slide."""
+    if view.get("type") != "feature" or not entry.get("images"):
+        return []
+    image, _ = areas(entry)
+    share = image / (SLIDE_W * SLIDE_H)
+    if share < FEATURE_IMAGE_MIN_SHARE:
+        return [_finding("FAIL", number, "image size",
+                         f"the image covers {share:.0%} of the slide; it must cover at least "
+                         f"{FEATURE_IMAGE_MIN_SHARE:.0%} (crop a wide official image to its relevant area)")]
+    if share < FEATURE_IMAGE_TARGET_SHARE:
+        return [_finding("WARN", number, "image size",
+                         f"the image covers {share:.0%} of the slide; aim for {FEATURE_IMAGE_TARGET_SHARE:.0%} or more")]
+    return []
 
 
 CTA_TYPES = ("closing", "price")  # the call to action slides

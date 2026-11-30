@@ -40,6 +40,7 @@ from urllib.parse import urlsplit
 
 import activity
 import border_trim
+import ui_panels
 import carousel
 import carousel_plan
 import carousel_status
@@ -153,7 +154,8 @@ def image_on_page(image_url: str, markup: str, page_url: str) -> tuple[bool, str
         if _url_key(item["src"]) == want:
             return True, item.get("alt", "")
     path = urlsplit(image_url).path
-    if path and len(path) > 8 and path in markup:
+    # The whole file name: /whats-new-acr-glow must not match inside /whats-new-acr-glow-tool (another picture).
+    if path and len(path) > 8 and re.search(re.escape(path) + r"(?![\w.-])", markup):
         return True, ""
     return False, ""
 
@@ -224,7 +226,7 @@ def require_feature_images(placed: dict, views: list[dict]) -> None:
 
 def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, domains: list[str],
                  fetch_page=None, fetch_image=None, trim=border_trim.trim_border,
-                 known_images: dict | None = None) -> tuple[dict, list[str], str]:
+                 known_images: dict | None = None, crop_images=border_trim.crop_many) -> tuple[dict, list[str], str]:
     """Checks and places every image the plan names. Returns ({slot: entry}, log lines for sources.md, candidates.md).
 
     Strict: an image that fails any rule stops the build with the reason, so a wrong photo is never shown."""
@@ -241,7 +243,8 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
     known_pages = image_override.known_page_image_list() if known_images is None else known_images
     unreadable_notes: list[str] = []
     chosen: list[tuple[str, str, dict, bytes, str]] = []
-    used_on_features: dict[str, str] = {}
+    used_on_features: dict[tuple, str] = {}
+    crops: dict[str, tuple] = {}
     for key, entry in (entries or {}).items():
         if not isinstance(entry, dict) or not entry.get("image_url") or not entry.get("page_url"):
             raise PlanInputError(f"image {key!r}: needs image_url and page_url")
@@ -257,10 +260,13 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
             raise PlanInputError(f"image {key!r}: {image_url} is not hosted on an official domain")
         view = views[int(slot[:2]) - 1]
         if view["type"] == "feature":
-            if image_url in used_on_features:
-                raise PlanInputError(f"image {key!r}: the same image is already on the {used_on_features[image_url]} "
+            # One official screenshot may show two different steps as two different plain crops (its whole window,
+            # then its panel close up); the same crop is never on two feature slides.
+            same = (image_url, tuple(entry.get("crop") or ()))
+            if same in used_on_features:
+                raise PlanInputError(f"image {key!r}: the same image is already on the {used_on_features[same]} "
                                      "slide; a feature slide only shows its own feature")
-            used_on_features[image_url] = view["headline"]
+            used_on_features[same] = view["headline"]
         if page_url not in pages:
             try:
                 pages[page_url] = fetch_page(page_url)
@@ -282,7 +288,18 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
             data = fetch_image(image_url)
         except Exception as exc:
             raise PlanInputError(f"image {key!r}: could not be downloaded ({type(exc).__name__})") from exc
-        reason = images.reject_reason({"src": image_url, "alt": alt or entry.get("alt", "")}, data, page_url, domains)
+        size = images.image_dimensions(data) or (0, 0)
+        try:
+            crop = ui_panels.parse_crop(entry.get("crop"), size)
+            callouts = ui_panels.parse_callouts(entry.get("callouts"), crop, size,
+                                                official.page_text(pages[page_url]) if entry.get("callouts") else "")
+        except ui_panels.CropError as exc:
+            raise PlanInputError(f"image {key!r}: {exc}") from exc
+        reason = images.reject_reason({"src": image_url, "alt": alt or entry.get("alt", "")}, data, page_url, domains,
+                                      crop=crop)
+        if reason == ui_panels.ABSTRACT_REASON:
+            raise PlanInputError(f"image {key!r}: {reason}; Kint: never a vague panel. Use a real screenshot whose "
+                                 "control names can be read, or a crop (\"crop\") that leaves the whole panel out")
         if reason:
             raise PlanInputError(f"image {key!r}: {reason}")
         check = checks.get(key, entry.get("check"))
@@ -292,14 +309,37 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
         if not ok:
             raise PlanInputError(f"image {key!r}: the image check did not pass ({why})")
         chosen.append((key, slot, entry, data, verdict.get("notes", "")))
+        crops[key] = (crop, size, callouts)
     log: list[str] = list(unreadable_notes)
     placed: dict[str, dict] = {}
-    trimmed = images.trim_all(trim, [data for _, _, _, data, _ in chosen])
-    for (key, slot, entry, data, notes), result in zip(chosen, trimmed):
-        final, info = result if result is not None else (data, {})
+    # A crop the plan asks for is exact (its callouts are measured on it), so a cropped image is not trimmed again.
+    to_crop = [(data, crops[key][0]) for key, _, _, data, _ in chosen if crops[key][0]]
+    try:
+        cropped = iter(crop_images(to_crop))
+    except RuntimeError as exc:
+        raise PlanInputError(f"an image could not be cropped ({exc})") from exc
+    plain = [data for key, _, _, data, _ in chosen if not crops[key][0]]
+    trimmed = iter(images.trim_all(trim, plain))
+    ui: dict[str, dict] = {}
+    for key, slot, entry, data, notes in chosen:
+        crop, source_size, callouts = crops[key]
+        if crop:
+            final, info = next(cropped), {}
+            note = ui_panels.describe_crop(crop, source_size)
+            if ui_panels.panel_box(entry["image_url"], source_size):
+                note += "; the crop leaves out the official image's unlabeled mock settings panel"
+        else:
+            result = next(trimmed)
+            final, info = result if result is not None else (data, {})
+            note = border_trim.describe(info) if info.get("trimmed") else "no strip to trim, used as published"
+        if crop or callouts:
+            # "bytes" ties the entry to this exact file: a later build that puts another image there ignores it.
+            ui[slot] = {"crop": list(crop) if crop else None, "callouts": callouts, "bytes": len(final)}
+        if callouts:
+            note += ("; callout boxes drawn by the slide template over the screenshot name its real controls ("
+                     + ", ".join(c["label"] for c in callouts) + "), the image file itself is unchanged")
         target = image_override._save(images_dir, slot, final)
         size = images.image_dimensions(final) or (0, 0)
-        note = border_trim.describe(info) if info.get("trimmed") else "no strip to trim, used as published"
         log.append(f"slide {slot} ({key}): official image placed as {target.name} ({size[0]}x{size[1]}). "
                    f"Image: {entry['image_url']}. Official page: {entry['page_url']}. {note}. "
                    f"Image check (written by the plan author): passes every check. {notes}".rstrip())
@@ -309,6 +349,7 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
           "domain, present on the named official page, real JPEG, PNG or WebP of at least 1000px, no AI metadata, "
           "and a passing image check.", ""]
     md += [f"- slide {slot}: {entry['image_url']} (on {entry['page_url']})" for slot, entry in sorted(placed.items())]
+    ui_panels.write_ui(images_dir, ui)
     return placed, log, "\n".join(md + [""])
 
 

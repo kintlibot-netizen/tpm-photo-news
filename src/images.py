@@ -35,6 +35,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 import requests
 
 import border_trim
+import ui_panels
 from official import USER_AGENT, describe_error, fetch_html, host_allowed
 
 MIN_LONG_SIDE = 1000
@@ -492,8 +493,10 @@ def extension_for(data: bytes) -> str | None:
     return None
 
 
-def reject_reason(image: dict, data: bytes | None, page_url: str, domains: list[str]) -> str | None:
-    """Why this image cannot be a candidate. None when it can."""
+def reject_reason(image: dict, data: bytes | None, page_url: str, domains: list[str],
+                  crop: tuple | None = None) -> str | None:
+    """Why this image cannot be a candidate. None when it can. crop is the plain crop a plan asks for (it may leave a
+    known mock settings panel out, ui_panels)."""
     if not host_allowed(image["src"], domains) and urlsplit(image["src"]).hostname != urlsplit(page_url).hostname:
         return "image is not hosted on an official domain"
     text = f"{image['alt']} {image['src']}"
@@ -514,6 +517,8 @@ def reject_reason(image: dict, data: bytes | None, page_url: str, domains: list[
         return "could not read the pixel size"
     if max(size) < MIN_LONG_SIDE:
         return f"under {MIN_LONG_SIDE}px on the long side ({size[0]}x{size[1]})"
+    if ui_panels.panel_shown(image["src"], size, crop):
+        return ui_panels.ABSTRACT_REASON
     return None
 
 
@@ -541,6 +546,17 @@ def _cache_file(url: str) -> Path | None:
     return Path(IMAGE_CACHE_DIR) / (hashlib.sha256(url.encode("utf-8")).hexdigest() + ".bin")
 
 
+# The headers a browser sends for an <img>: helpx.adobe.com answers 403 to a bare request for its own images.
+IMAGE_HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Sec-Fetch-Dest": "image",
+    "Sec-Fetch-Mode": "no-cors",
+    "Sec-Fetch-Site": "same-origin",
+}
+
+
 def fetch_bytes(url: str) -> bytes:
     """Downloads one image, up to MAX_BYTES. Only used for official pages' images."""
     cached = _cache_file(url)
@@ -548,7 +564,7 @@ def fetch_bytes(url: str) -> bytes:
         import time
         if time.time() - cached.stat().st_mtime < IMAGE_CACHE_DAYS * 86400:
             return cached.read_bytes()
-    response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=25, stream=True)
+    response = requests.get(url, headers=IMAGE_HEADERS, timeout=25, stream=True)
     response.raise_for_status()
     data = bytearray()
     for chunk in response.iter_content(65536):

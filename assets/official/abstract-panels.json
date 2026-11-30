@@ -1,0 +1,75 @@
+{
+ "_about": "Official images that contain a drawn, unlabeled mock settings panel (grey bars and knobs with no control names). Kint: never show a vague or abstract panel, it hides the details. Such an image is refused unless a plain crop (\"crop\" in the plan or override) leaves the whole panel out. Boxes are [left, top, right, bottom] in pixels of the picture at source_size (1200 x 675 on helpx). Another size is scaled by its height, and a wider copy (scene7 serves the same picture 2000px wide on white side bars) is shifted by its side bar.",
+ "panels": [
+  {
+   "image": "whats-new-acr-glow",
+   "source_size": [
+    1200,
+    675
+   ],
+   "panel": [
+    15,
+    10,
+    310,
+    445
+   ],
+   "note": "Camera Raw What's new Glow image: lanterns, mock Glow panel at the top left"
+  },
+  {
+   "image": "whats-new-acr-stacking",
+   "source_size": [
+    1200,
+    675
+   ],
+   "panel": [
+    835,
+    10,
+    1190,
+    405
+   ],
+   "note": "Camera Raw What's new Stacks image: mock stack panel on the right"
+  },
+  {
+   "image": "whats-new-lrc-glow1",
+   "source_size": [
+    1200,
+    675
+   ],
+   "panel": [
+    15,
+    10,
+    315,
+    310
+   ],
+   "note": "Lightroom Classic What's new Glow image: city at night, mock panel at the top left"
+  },
+  {
+   "image": "whats-new-lrd-depth-range",
+   "source_size": [
+    1200,
+    675
+   ],
+   "panel": [
+    15,
+    10,
+    335,
+    235
+   ],
+   "note": "Lightroom What's new depth range image: mountains, mock mask panel at the top left"
+  },
+  {
+   "image": "whats-new-lrd-glow",
+   "source_size": [
+    1200,
+    675
+   ],
+   "panel": [
+    15,
+    10,
+    335,
+    310
+   ],
+   "note": "Lightroom What's new Glow image: forest, mock Glow panel at the top left"
+  }
+ ]
+}

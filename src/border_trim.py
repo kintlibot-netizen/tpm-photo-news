@@ -179,3 +179,43 @@ def trim_border(data: bytes) -> tuple[bytes, dict]:
 
 # images.trim_all hands every poster of a build to trim_many at once: one Chromium start for all of them.
 trim_border.many = trim_many
+
+
+CROP_SCRIPT = """async (args) => {
+  const [dataUrl, left, top, right, bottom] = args;
+  const img = new Image();
+  img.src = dataUrl;
+  try { await img.decode(); } catch (e) { return {cropped: false, reason: 'the image could not be decoded'}; }
+  const w = right - left, h = bottom - top;
+  const out = document.createElement('canvas');
+  out.width = w; out.height = h;
+  out.getContext('2d').drawImage(img, left, top, w, h, 0, 0, w, h);
+  return {cropped: true, width: w, height: h, png: out.toDataURL('image/png').split(',')[1]};
+}"""
+
+
+def crop_many(items: list[tuple[bytes, tuple[int, int, int, int]]]) -> list[bytes]:
+    """A plain rectangular crop of each image (left, top, right, bottom in its own pixels), saved as PNG (lossless).
+    The pixels are copied 1:1: nothing is repainted, scaled, blurred or filtered. Raises RuntimeError when the
+    browser cannot run, because a crop that was asked for is never silently skipped (it may hide a mock panel)."""
+    if not items:
+        return []
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        raise RuntimeError("Playwright is not installed, so the image cannot be cropped") from exc
+    results: list[bytes] = []
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page()
+            page.goto("about:blank")
+            for data, box in items:
+                url = f"data:{_mime(data)};base64," + base64.b64encode(data).decode("ascii")
+                info = page.evaluate(CROP_SCRIPT, [url, *box])
+                if not info.get("cropped"):
+                    raise RuntimeError(info.get("reason", "the image could not be cropped"))
+                results.append(base64.b64decode(info["png"]))
+        finally:
+            browser.close()
+    return results

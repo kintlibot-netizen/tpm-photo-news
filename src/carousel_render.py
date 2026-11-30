@@ -13,10 +13,13 @@ the slide than the text (about 55 to 65 percent of the 1080 x 1440 slide where t
 moderate: smaller headlines and body copy that still read on a phone. An image whose edges are one flat colour (a
 product shot on white or black) gets a card of that colour that fills its whole image area; a screenshot or a photo
 with busy edges is shown whole at its own shape. design_check fails a slide whose text covers as much as its image.
-Product images come from images/ in the item folder. A UI screenshot is never cropped: it is shown whole
+Product images come from images/ in the item folder. A UI screenshot is never cropped by the template (a plan may
+ask for a plain crop of the official pixels, ui_panels, to show a panel close up): it is shown whole
 (object-fit contain), at its own shape, inside the slide's image area. A feature slide with no
 image of its own uses the text-led layout (no image box); it never shows another feature's image. Other slides with
 no image draw only the soft glow (never an empty box).
+Clear UI (Kint): no image is ever blurred, faded, masked or darkened, and callouts (a box around a real control with
+its real name, written by the plan from the official page) are drawn over the official screenshot, which is unchanged.
 """
 from __future__ import annotations
 
@@ -25,6 +28,9 @@ import math
 import re
 from pathlib import Path
 
+import json
+
+import ui_panels
 from images import image_dimensions
 
 WIDTH, HEIGHT = 1080, 1440
@@ -34,10 +40,10 @@ WIDE_ASPECT = 1.3  # an image at least this wide for its height (a screenshot or
 # Images run the full slide width, edge to edge (text keeps its 64px margins), ending 30px above the footer.
 IMAGE_LEFT, IMAGE_WIDTH = 0, WIDTH
 COLLAGE_LEFT, COLLAGE_WIDTH = 40, 1000  # the cover collage keeps a margin so its tiles read as separate pictures
-HERO_BOTTOM = 1300  # every image area ends here, clear of the footer
+HERO_BOTTOM = 1316  # every image area ends here, clear of the footer (images much bigger, Kint)
 # The default image area of a feature slide (stat templates): left, top, width, height, about 54% of the slide.
 FEATURE_BOX = (IMAGE_LEFT, 520, IMAGE_WIDTH, HERO_BOTTOM - 520)
-IMAGE_SHARE_TARGET = 0.55  # the image area a feature slide aims for (share of the slide), when the image allows it
+IMAGE_SHARE_TARGET = 0.62  # the image area a feature slide aims for (share of the slide), when the image allows it
 FONT_FILES = {"display": "Inter-Black.ttf", "semibold": "Inter-SemiBold.ttf", "text": "Inter-Regular.ttf"}
 
 
@@ -69,6 +75,7 @@ def slot_images(images_dir: Path, views: list[dict]) -> tuple[list[dict], list[s
     screenshot on another feature's slide). The cover reuse of a whole official frame is done by image_pick.
     """
     slots, missing = [], []
+    ui = ui_panels.read_ui(images_dir)
     for number, view in enumerate(views, 1):
         main = old = None
         if view["type"] in ("cover", "feature", "comparison", "price"):
@@ -79,7 +86,11 @@ def slot_images(images_dir: Path, views: list[dict]) -> tuple[list[dict], list[s
             old = find_image(images_dir, f"{number:02d}-old")
             if old is None:
                 missing.append(f"{number:02d}-old.jpg")
-        slots.append({"main": main, "old": old})
+        slot = {"main": main, "old": old}
+        callouts = _callouts_for(ui.get(f"{number:02d}"), main)
+        if callouts:
+            slot["callouts"] = callouts
+        slots.append(slot)
     # The cover collage uses the feature images (each one is its own feature's official image), in slide order.
     for slot, view in zip(slots, views):
         if view["type"] == "cover":
@@ -92,6 +103,18 @@ def slot_images(images_dir: Path, views: list[dict]) -> tuple[list[dict], list[s
             cover = [s["main"] for s, v in zip(slots, views) if v["type"] == "cover" and s["main"] is not None]
             slot["collage"] = features or cover
     return slots, missing
+
+
+def _callouts_for(entry: dict | None, image: Path | None) -> list[dict]:
+    """The callouts a plan wrote for this slide's image (images/ui.json), only while that exact file is there."""
+    if not entry or image is None or not entry.get("callouts"):
+        return []
+    try:
+        if entry.get("bytes") is not None and image.stat().st_size != entry["bytes"]:
+            return []
+    except OSError:
+        return []
+    return [c for c in entry["callouts"] if isinstance(c, dict) and c.get("label")]
 
 
 def image_aspect(image: Path) -> float | None:
@@ -119,7 +142,8 @@ def image_uri(image: Path) -> str:
 def hero(image: Path | None, left: int, top: int, width: int, height: int, fill: bool = True) -> str:
     """The product image area. A wide image (a screenshot or demo video frame) is shown WHOLE (object-fit contain,
     never cropped) in a rounded frame with a thin subtle edge and a cyan glow, sized to its own shape inside the
-    area. Any other image has no hard border, a soft glow behind and an edge fade.
+    area. Any other image has no hard border and a soft glow behind it. No image is ever blurred, faded at its
+    edges, darkened or masked (Kint: a blurred screenshot defeats the purpose of the post).
     Without an image only the soft glow is drawn: never an empty box."""
     glow, element = hero_pair(image, left, top, width, height, fill)
     return glow + element
@@ -489,12 +513,12 @@ def hook_lines(text: str) -> int:
 
 
 TEXT_BOTTOM = FEATURE_BOX[1] - 28  # the text above the default feature image area ends by here
-LB_HEAD_TOP = PILL_TOP + PILL_H + 32  # the left_body headline, under the pill
-LB_SIZES = {1: 84, 2: 72}  # left_body headline size by line count (moderate, still bold on a phone)
-LB_MIN_SIZE = 60
-LB_ACCENT_SIZE, LB_ACCENT_H = 30, 40
-LB_BODY_SIZE, LB_BODY_LINE, LB_BODY_CHARS = 27, 37, 62
-LB_IMAGE_GAP = 34  # between the text block and the image area
+LB_HEAD_TOP = PILL_TOP + PILL_H + 18  # the left_body headline, under the pill
+LB_SIZES = {1: 60, 2: 52}  # left_body headline size by line count (moderate: the image is the main thing)
+LB_MIN_SIZE = 44
+LB_ACCENT_SIZE, LB_ACCENT_H = 26, 34
+LB_BODY_SIZE, LB_BODY_LINE, LB_BODY_CHARS = 24, 32, 70
+LB_IMAGE_GAP = 20  # between the text block and the image area
 
 
 def _body_height(text: str, per_line: int, line_h: int) -> int:
@@ -504,11 +528,11 @@ def _body_height(text: str, per_line: int, line_h: int) -> int:
 def left_body_text_end(view: dict) -> int:
     """The y where a left_body slide's text block ends (the image area starts LB_IMAGE_GAP under it)."""
     lines = max(1, min(2, len(_split_lines(view["headline"], "split"))))
-    end = LB_HEAD_TOP + round(lines * LB_SIZES[lines] * 0.93) + 20
+    end = LB_HEAD_TOP + round(lines * LB_SIZES[lines] * 0.93) + 14
     if view.get("accent"):
-        end += 20 + LB_ACCENT_H
+        end += 12 + LB_ACCENT_H
     if view.get("body"):
-        end += 12 + _body_height(view["body"], LB_BODY_CHARS, LB_BODY_LINE)
+        end += 8 + _body_height(view["body"], LB_BODY_CHARS, LB_BODY_LINE)
     return end
 
 
@@ -521,7 +545,7 @@ def left_body_body(view: dict, slots: dict) -> str:
     accent = view.get("accent")
     body = view.get("body")
     size = LB_SIZES[lines]
-    head_top, head_h = LB_HEAD_TOP, round(lines * size * 0.93) + 20
+    head_top, head_h = LB_HEAD_TOP, round(lines * size * 0.93) + 14
     end = left_body_text_end(view)
     parts = [
         pill(view["label"], PILL_TOP, align="left", left=64),
@@ -529,11 +553,11 @@ def left_body_body(view: dict, slots: dict) -> str:
     ]
     # Hierarchy: headline, a 20px gap, the cyan benefit line (one line), a 12px gap, the body. Then the image, which
     # takes every pixel left down to HERO_BOTTOM (about 55 to 60 percent of the slide).
-    y = head_top + head_h + 20
+    y = head_top + head_h + 12
     if accent:
         parts.append(text_box("accent", accent, y, LB_ACCENT_H, LB_ACCENT_SIZE, left=64, width=952, align="left",
                               max_lines=1))
-        y += LB_ACCENT_H + 12
+        y += LB_ACCENT_H + 8
     if body:
         parts.append(text_box("body", body, y, _body_height(body, LB_BODY_CHARS, LB_BODY_LINE), LB_BODY_SIZE,
                               left=64, width=952, align="left"))
@@ -875,16 +899,18 @@ box-shadow:0 0 22px rgba(57,211,245,.22)}
 .glow{position:absolute;border-radius:50%;
 background:radial-gradient(closest-side,rgba(64,165,255,.40),rgba(64,165,255,.12) 55%,rgba(64,165,255,0) 100%)}
 .hero{position:absolute;overflow:hidden}
-.hero img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block;
--webkit-mask-image:radial-gradient(closest-side at 50% 48%,#000 70%,rgba(0,0,0,0) 100%);
-mask-image:radial-gradient(closest-side at 50% 48%,#000 70%,rgba(0,0,0,0) 100%)}
+.hero img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block}
+.callout{position:absolute;border:4px solid #39d3f5;border-radius:8px;box-shadow:0 0 0 2px rgba(2,8,20,.85);
+pointer-events:none}
+.callout-tag{position:absolute;background:#39d3f5;color:#04101f;font-family:"Inter",Arial,sans-serif;font-weight:800;
+font-size:26px;line-height:1;padding:8px 12px;border-radius:8px;white-space:nowrap;letter-spacing:.01em}
 .hero.screen{border-radius:20px;border:1px solid rgba(127,220,255,.38);
 box-shadow:0 0 64px rgba(64,165,255,.32),0 24px 56px rgba(0,0,0,.5)}
-.hero.screen img{object-fit:contain;-webkit-mask-image:none;mask-image:none}
+.hero.screen img{object-fit:contain}
 .hero.filled{border-radius:22px;border:1px solid rgba(127,220,255,.30);
 box-shadow:0 0 64px rgba(64,165,255,.28),0 24px 56px rgba(0,0,0,.45)}
 .hero.bleed{border-radius:0;border-left:0;border-right:0}
-.hero.filled img{object-fit:contain;-webkit-mask-image:none;mask-image:none}
+.hero.filled img{object-fit:contain}
 .hook{color:#f4f8ff;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;white-space:normal}
 .feat{color:#7fd7ff;font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap}
 .accent-wrap{white-space:normal;line-height:1.12;letter-spacing:.02em}
@@ -967,7 +993,40 @@ FILL_SCRIPT = """async () => {
     const r = hero.getBoundingClientRect();
     const scale = Math.min(r.width / nw, r.height / nh);
     const w = filled ? r.width : nw * scale, h = filled ? r.height : nh * scale;
-    images.push({left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h, filled});
+    // Clear images only: anything that blurs, fades, masks or darkens the picture is reported to the design check.
+    const styles = [getComputedStyle(img), getComputedStyle(hero)];
+    const veiled = styles.some((st) => (st.filter && st.filter !== 'none') || (st.backdropFilter && st.backdropFilter !== 'none')
+      || ((st.maskImage || st.webkitMaskImage || 'none') !== 'none') || parseFloat(st.opacity) < 0.98);
+    // The picture itself, as drawn (object-fit contain inside the hero box).
+    const px = r.left + (r.width - nw * scale) / 2, py = r.top + (r.height - nh * scale) / 2;
+    const marks = (window.CALLOUTS || {})[img.getAttribute('src')] || [];
+    const slide = document.querySelector('.slide') || document.body;
+    for (const c of marks) {
+      const box = document.createElement('div');
+      box.className = 'callout';
+      const bl = px + c.x * nw * scale, bt = py + c.y * nh * scale;
+      Object.assign(box.style, {left: (bl - 4) + 'px', top: (bt - 4) + 'px',
+                                width: (c.w * nw * scale + 8) + 'px', height: (c.h * nh * scale + 8) + 'px'});
+      slide.appendChild(box);
+      const tag = document.createElement('div');
+      tag.className = 'callout-tag';
+      tag.textContent = c.label;
+      slide.appendChild(tag);
+      // The name sits to the left of its box when there is room (rows of sliders stay readable), else above it,
+      // else below it, always inside the image area.
+      const tw = tag.offsetWidth, th = tag.offsetHeight, bh = c.h * nh * scale;
+      let tl, tt;
+      if (bl - tw - 14 >= Math.max(px, r.left) + 4) {
+        tl = bl - tw - 14; tt = bt + bh / 2 - th / 2;
+      } else {
+        tl = Math.min(Math.max(bl, r.left + 8), r.right - tw - 8);
+        tt = bt - th - 10;
+        if (tt < r.top + 6) tt = bt + bh + 10;
+      }
+      Object.assign(tag.style, {left: tl + 'px', top: tt + 'px'});
+    }
+    images.push({left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h, filled,
+                 natural_width: nw, natural_height: nh, scale, veiled, callouts: marks.length});
   }
   return images;
 }"""
@@ -1067,9 +1126,14 @@ FIT_SCRIPT = """() => {
 
 def slide_document(view: dict, slots: dict, font_dir: Path | None) -> str:
     body = BODY[template_key(view)](view, slots)
+    # Callouts (a box around a real control and its real name) are placed by FILL_SCRIPT once the image is laid out.
+    callouts = ""
+    if view.get("type") == "feature" and slots.get("main") is not None and slots.get("callouts"):
+        data = json.dumps({image_uri(slots["main"]): slots["callouts"]}).replace("</", "<\\/")
+        callouts = f"<script>window.CALLOUTS = {data};</script>"
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        f"<style>{slide_css(font_dir)}</style></head><body><div class=\"slide\">{body}</div></body></html>"
+        f"<style>{slide_css(font_dir)}</style>{callouts}</head><body><div class=\"slide\">{body}</div></body></html>"
     )
 
 

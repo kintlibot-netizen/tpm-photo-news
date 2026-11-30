@@ -78,6 +78,23 @@ name and alt text do not say AI, logo or people, and the `check` passes (the pla
 same image is never used on two feature slides. Uniform side strips are trimmed; nothing else is edited.
 With no cover image, the cover is a collage of the feature images.
 
+### Clear, big images (Kint, round 15)
+
+- `"crop": [left, top, right, bottom]` (whole pixels of the official image) shows a plain rectangle of the official
+  pixels: nothing is repainted, scaled, blurred or filtered, and sources.md records the crop. Use it to show the
+  relevant part of a wide screenshot big enough to read (a feature image must cover at least 60 percent of the
+  slide; the design check fails it otherwise). A crop keeps at least 600px on its long side and 400px on its short
+  side, and never cuts through a control's name. One screenshot may be used on two step slides as two different
+  crops; the same crop is never on two feature slides. A cropped image is not border trimmed.
+- `"callouts": [{"box": [left, top, right, bottom], "label": "Amount"}]` (up to 4, pixels of the official image,
+  inside the crop) draws a thin cyan box around a real control and its real name beside it. The label must be written
+  on the image's official page, word for word. The image file itself is unchanged.
+- Never a vague panel: the official images with a drawn, unlabeled mock settings panel are listed in
+  assets/official/abstract-panels.json and refused unless the crop leaves the whole panel out. Show the controls
+  with a real, readable screenshot instead, or leave the claim out.
+- How-to step slides (label `STEP 1`, `STEP 2`, ...) quote the procedure word for word from official_url, each with
+  a real official screenshot of that step.
+
 ## Verdicts (optional)
 
 ```json

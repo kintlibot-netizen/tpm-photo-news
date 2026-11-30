@@ -33,6 +33,7 @@ from pathlib import Path
 import border_trim
 import image_pick
 import images
+import ui_panels
 from images import AI_METADATA, MIN_LONG_SIDE, extension_for, host_allowed, image_dimensions
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,6 +119,12 @@ def problem_with(entry: dict, view: dict | None, domains: list[str], folder: Pat
         return f"the image is under {MIN_LONG_SIDE}px on the long side"
     if any(marker in data for marker in AI_METADATA):
         return "embedded metadata says it is AI-generated"
+    try:
+        crop = ui_panels.parse_crop(entry.get("crop"), size)
+    except ui_panels.CropError as exc:
+        return str(exc)
+    if ui_panels.panel_shown(entry["file"], size, crop):
+        return ui_panels.ABSTRACT_REASON + "; give the override a crop that leaves the whole panel out"
     return ""
 
 
@@ -150,10 +157,22 @@ def apply_overrides(entries: dict[str, dict], views: list[dict], out_dir: Path, 
             log.append(f"{where}: manual official image override not used ({reason}); the automatic search runs")
             continue
         data = (folder / entry["file"]).read_bytes()
-        placed, info = trim(data)
+        if entry.get("crop"):
+            source_size = image_dimensions(data)
+            try:
+                placed = border_trim.crop_many([(data, tuple(entry["crop"]))])[0]
+            except RuntimeError as exc:
+                log.append(f"slide {slot} ({feature}): manual official image override not used (it could not be "
+                           f"cropped: {exc}); the automatic search runs")
+                continue
+            note = ui_panels.describe_crop(tuple(entry["crop"]), source_size)
+            if ui_panels.panel_box(entry["file"], source_size):
+                note += "; the crop leaves out the official image's unlabeled mock settings panel"
+        else:
+            placed, info = trim(data)
+            note = border_trim.describe(info) if info.get("trimmed") else "no strip to trim, used as published"
         target = _save(images_dir, slot, placed)
         size = image_dimensions(placed)
-        note = border_trim.describe(info) if info.get("trimmed") else "no strip to trim, used as published"
         log.append(f"slide {slot} ({feature}): manual official image override placed as {target.name} ({size[0]}x{size[1]}). "
                    f"Image: {entry['image_url']}. Official page: {entry['page_url']}. "
                    f"File {entry['file']}. {note}. The automatic image search is skipped for this slide")

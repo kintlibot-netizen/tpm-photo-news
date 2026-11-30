@@ -12,7 +12,13 @@
       "file": "whats-new-acr-glow.jpg",
       "image_url": "https://helpx-prod.scene7.com/is/image/HelpxProd/whats-new-acr-glow?$pjpeg$&jpegSize=400&wid=2000",
       "page_url": "https://helpx.adobe.com/camera-raw/desktop/whats-new/whats-new.html",
-      "page_title": "What's new in Camera Raw"
+      "page_title": "What's new in Camera Raw",
+      "crop": [
+        710,
+        0,
+        1420,
+        580
+      ]
     },
     "MARK TO REMOVE": {
       "file": "whats-new-acr-mark-for-remove.jpg",
@@ -24,7 +30,13 @@
       "file": "whats-new-acr-stacking.jpg",
       "image_url": "https://helpx-prod.scene7.com/is/image/HelpxProd/whats-new-acr-stacking?$pjpeg$&jpegSize=400&wid=2000",
       "page_url": "https://helpx.adobe.com/camera-raw/desktop/whats-new/whats-new.html",
-      "page_title": "What's new in Camera Raw"
+      "page_title": "What's new in Camera Raw",
+      "crop": [
+        415,
+        0,
+        1225,
+        675
+      ]
     }
   },
   "2026-11-11-a-new-cinematic-glow-tool-is-coming-to-lightroom-and-no-it-s": {
@@ -32,7 +44,13 @@
       "file": "whats-new-lrd-glow.jpg",
       "image_url": "https://helpx-prod.scene7.com/is/image/HelpxProdLoc/whats-new-lrd-glow?$pjpeg$&jpegSize=400&wid=2000",
       "page_url": "https://helpx.adobe.com/lightroom/desktop/introduction/whats-new.html",
-      "page_title": "What's new in Lightroom"
+      "page_title": "What's new in Lightroom",
+      "crop": [
+        736,
+        0,
+        1488,
+        675
+      ]
     },
     "TETHER CAPTURE": {
       "file": "whats-new-lrd-tethering.jpg",
@@ -44,7 +62,13 @@
       "file": "whats-new-lrd-depth-range.jpg",
       "image_url": "https://helpx-prod.scene7.com/is/image/HelpxProdLoc/whats-new-lrd-depth-range?$pjpeg$&jpegSize=400&wid=2000",
       "page_url": "https://helpx.adobe.com/lightroom/desktop/introduction/whats-new.html",
-      "page_title": "What's new in Lightroom"
+      "page_title": "What's new in Lightroom",
+      "crop": [
+        736,
+        0,
+        1488,
+        675
+      ]
     }
   }
 }
