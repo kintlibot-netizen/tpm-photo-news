@@ -38,69 +38,69 @@
     },
     {
       "template": "left_body",
-      "label": "STYLES",
+      "label": "STEP 1",
       "headline": {
-        "text": "PICK A STYLE",
+        "text": "OPEN EFFECTS",
+        "quote": "expand Effects from the Edit panel"
+      },
+      "accent": {
+        "text": "DEVELOP MODULE, EDIT PANEL",
+        "quote": "select the Develop module, and then expand Effects from the Edit panel"
+      },
+      "body": {
+        "text": "Open the photo, select Develop, then expand Effects from the Edit panel.",
+        "quote": "Open the photo and select the Develop module, and then expand Effects from the Edit panel"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "STEP 2",
+      "headline": {
+        "text": "AMOUNT, THEN STYLE",
+        "quote": "drag the Amount slider"
+      },
+      "accent": {
+        "text": "PICK FROM THE STYLE MENU",
         "quote": "Select any style of glow you want to add from the Style dropdown menu"
       },
-      "accent": {
-        "text": "DIFFUSION, BLOOM, HALATION",
-        "quote": "Diffusion : Softens the whole image with a dreamy, luminous glow"
-      },
       "body": {
-        "text": "Halation wraps highlights in a warm red or orange glow, like film.",
-        "quote": "Wraps highlights in a warm red or orange glow, like film halation"
+        "text": "In the Glow section, drag Amount for a soft, dreamy glow.",
+        "quote": "In the Glow section, drag the Amount slider to add a soft, dreamy glow effect"
       },
       "specs": []
     },
     {
       "template": "left_body",
-      "label": "STYLES",
-      "headline": {
-        "text": "MOTION AND STREAK",
-        "quote": "Motion and Streak only) Set the angle of the light trail"
-      },
-      "accent": {
-        "text": "LIGHT TRAILS",
-        "quote": "Set the angle of the light trail"
-      },
-      "body": {
-        "text": "Motion stretches the glow one way, Streak in two opposite directions.",
-        "quote": "Stretches highlight glow in two opposite directions"
-      },
-      "specs": []
-    },
-    {
-      "template": "left_body",
-      "label": "SLIDERS",
+      "label": "STEP 3",
       "headline": {
         "text": "RANGE, SPREAD, WARMTH",
         "quote": "Use the sliders to adjust the Glow effect based on the selected Style"
       },
       "accent": {
-        "text": "CHOOSE WHICH TONES GLOW",
-        "quote": "Set which tones glow"
+        "text": "ADJUST TO THE STYLE",
+        "quote": "adjust the Glow effect based on the selected Style"
       },
       "body": {
-        "text": "Lower Range values keep the glow in the brightest highlights.",
-        "quote": "Lower values keep the glow in the brightest highlights"
+        "text": "Direction and Softness are for Motion and Streak only.",
+        "quote": "Motion and Streak only) Set the angle of the light trail"
       },
       "specs": []
     },
     {
       "template": "left_body",
-      "label": "WHERE",
+      "label": "TRY IT",
       "headline": {
-        "text": "DEVELOP, THEN EFFECTS",
-        "quote": "select the Develop module, and then expand Effects from the Edit panel"
+        "text": "DREAMY, FILM-LIKE EDITS",
+        "quote": "good for dreamy, atmospheric, film-like, or nostalgic edits"
       },
       "accent": {
-        "text": "DRAG THE AMOUNT SLIDER",
-        "quote": "drag the Amount slider to add a soft, dreamy glow effect"
+        "text": "ATMOSPHERIC OR NOSTALGIC",
+        "quote": "good for dreamy, atmospheric, film-like, or nostalgic edits"
       },
       "body": {
-        "text": "Then pick a style and fine tune it with the sliders.",
-        "quote": "Use the sliders to adjust the Glow effect based on the selected Style"
+        "text": "Halation wraps highlights in a warm red or orange glow, like film.",
+        "quote": "Wraps highlights in a warm red or orange glow, like film halation"
       },
       "specs": []
     }

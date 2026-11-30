@@ -1,7 +1,7 @@
 # Fact-check: All of Adobe Camera RAW’s Awesome Updates Adobe Didn’t Mention
 
 Official source: https://community.adobe.com/announcements-561/adobe-camera-raw-19-0-is-here-motion-and-streak-glow-virtual-copies-and-batch-generative-remove-1653739
-Checked on: 2026-11-28
+Checked on: 2026-12-01
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -32,4 +32,7 @@ Confirmed: 20. Removed (not confirmed): 0.
 
 ## Design check
 
-Passed. No findings.
+| Level | Rule | Where | Finding |
+|---|---|---|---|
+| WARN | image size | slide 02 | the image covers 61% of the slide; aim for 62% or more |
+| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 62% or more |
