@@ -1,0 +1,154 @@
+{
+  "product": {
+    "text": "Firmware Update 5.0.0",
+    "quote": "FIRMWARE UPDATE 5.0.0"
+  },
+  "cover": {
+    "label": "LEICA SL3 + Q3",
+    "headline": {
+      "text": "FIRMWARE\nUPDATE 5.0.0",
+      "quote": "FIRMWARE UPDATE 5.0.0"
+    },
+    "subline": {
+      "text": "NEW FOCUS BRACKETING MODE",
+      "quote": "New shooting mode (Focus Bracketing)"
+    },
+    "subline_alt": {
+      "text": "PLUS PRE-SHOT ON THE SL3 SERIES",
+      "quote": "New Pre-Shot function for continuous shooting with electronic shutter"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "NEW + HOW TO",
+      "headline": {
+        "text": "FOCUS BRACKETING",
+        "quote": "New shooting mode (Focus Bracketing)"
+      },
+      "accent": {
+        "text": "2 TO 999 SHOTS",
+        "quote": "any number of shots between 2 and 999"
+      },
+      "body": {
+        "text": "1. Select Drive Mode in the main menu. 2. Select Focus Bracketing. 3. Select Settings.",
+        "quote": "Select Drive Mode in the main menu"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "NEW ON SL3, SL3-S, SL3-P",
+      "headline": {
+        "text": "PRE-SHOT",
+        "quote": "New Pre-Shot function for continuous shooting"
+      },
+      "accent": {
+        "text": "SAVE THE LAST 0.5, 1.0 OR 1.5 S",
+        "quote": "the last 0.5 s, 1.0 s, or 1.5 s should be saved before shutter release"
+      },
+      "body": {
+        "text": "Buffering starts at the shutter button's first pressure point.",
+        "quote": "as soon as the shutter button is pressed to the first pressure point"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "NEW ON Q3, Q3 43, Q3 MONOCHROM",
+      "headline": {
+        "text": "VEHICLE DETECTION",
+        "quote": "Extended AF subject detection (vehicle)"
+      },
+      "accent": {
+        "text": "ENTIRE VEHICLES OR VEHICLE PARTS",
+        "quote": "detection of entire vehicles and specific vehicle parts"
+      },
+      "body": {
+        "text": "Two new options in the AF Detection menu.",
+        "quote": "Two options have been added to the menu AF Detection"
+      },
+      "specs": [],
+      "source_url": "https://leica-camera.com/sites/default/files/-5.0.0--Q-Family-Release-Notes_EN.pdf"
+    },
+    {
+      "template": "left_body",
+      "label": "NEW ON Q3, Q3 43, Q3 MONOCHROM",
+      "headline": {
+        "text": "LOW BITRATE VIDEO",
+        "quote": "New video formats at low Bitrates"
+      },
+      "accent": {
+        "text": "INCLUDING 8K AND C8K",
+        "quote": "including 8K and C8K"
+      },
+      "body": {
+        "text": "More storage efficient Long GOP options were added.",
+        "quote": "additional, more storage-efficient Long GOP options"
+      },
+      "specs": [],
+      "source_url": "https://leica-camera.com/sites/default/files/-5.0.0--Q-Family-Release-Notes_EN.pdf"
+    },
+    {
+      "template": "left_body",
+      "label": "UPDATE ON SL3, SL3-S, SL3-P",
+      "headline": {
+        "text": "INSTALL FIRMWARE 5.0.0",
+        "quote": "EXECUTING A FIRMWARE UPDATE"
+      },
+      "accent": {
+        "text": "OR USE THE LEICA FOTOS APP",
+        "quote": "via the Leica FOTOS app (recommended)"
+      },
+      "body": {
+        "text": "1. Select Camera Information in the main menu. 2. Select Camera Firmware Version. 3. Select Start Update.",
+        "quote": "Select Camera Firmware Version"
+      },
+      "specs": []
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I think Focus Bracketing is the big one here.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Firmware 5.0.0 adds Focus Bracketing to the SL3, SL3-S and SL3-P.",
+          "quote": "LEICA SL3 LEICA SL3-S LEICA SL3-P FIRMWARE UPDATE 5.0.0"
+        },
+        {
+          "text": "Pre-Shot saves the last 0.5, 1.0 or 1.5 s before you fully press the shutter.",
+          "quote": "the last 0.5 s, 1.0 s, or 1.5 s should be saved before shutter release"
+        }
+      ],
+      "closing": {
+        "text": "Macro, product or landscape, where would you use it first?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "We love seeing Focus Bracketing arrive on Leica.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Leica says it is particularly useful for macro, product and landscape images.",
+          "quote": "particularly useful for macro, product, and landscape images"
+        },
+        {
+          "text": "You can set any number of shots between 2 and 999.",
+          "quote": "any number of shots between 2 and 999"
+        }
+      ],
+      "closing": {
+        "text": "Which new feature would you try first? Tell us in the comments.",
+        "quote": ""
+      }
+    }
+  }
+}

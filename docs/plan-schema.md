@@ -285,3 +285,9 @@ controls legibly, there is no separate step slide: the steps go on the matching 
 body ("1. ... 2. ... 3. ...", 2 or 3 steps, one short sentence each, 140 characters in all) under that feature's
 official image (the renderer sets each step on its own line), labelled e.g. "NEW + HOW TO" (still a feature slide: it is on the cover list and the closing slide).
 Give that slide the help page as `source_url`: its quotes must be on that page or on the official page.
+
+### Official PDF sources (round 19, Kint)
+
+`official_url` or a slide's `source_url` may be an official PDF on the brand's domains, such as Leica's firmware
+release notes. Its words are read with pdftotext (poppler) and checked word for word like a page. A PDF shows no
+images, so every image's `page_url` is the product page that shows it.

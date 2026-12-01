@@ -532,8 +532,29 @@ def fetch_html_plain(url: str) -> str:
         data.extend(chunk)
         if len(data) > MAX_PAGE_BYTES:
             raise ValueError(f"page is larger than {MAX_PAGE_BYTES} bytes: {url}")
+    if bytes(data[:5]) == b"%PDF-":  # an official PDF (Leica firmware release notes): its words as a plain page
+        return pdf_markup(bytes(data))
     response.encoding = response.encoding or "utf-8"
     return bytes(data).decode(response.encoding, errors="replace")
+
+
+def pdf_markup(data: bytes) -> str:
+    """The words of an official PDF (such as a brand's firmware release notes) as a plain HTML page, one paragraph per
+    block of text, so its quotes can be checked like any page. Needs pdftotext (poppler); nothing is summarised.
+    A word broken across two lines (\"ve-\" + \"hicle\") is joined again."""
+    import html as html_lib
+    import shutil
+    import subprocess
+    tool = shutil.which("pdftotext")
+    if not tool:
+        raise PageUnreadable("the page is a PDF and pdftotext (poppler) is not installed")
+    result = subprocess.run([tool, "-enc", "UTF-8", "-", "-"], input=data, capture_output=True, timeout=60)
+    if result.returncode != 0:
+        raise PageUnreadable(f"the PDF could not be read (pdftotext exit {result.returncode})")
+    text = result.stdout.decode("utf-8", errors="replace").replace("\f", "\n\n")
+    text = re.sub(r"(?<=[a-z])-\n(?=[a-z])", "", text)
+    blocks = [" ".join(block.split()) for block in re.split(r"\n\s*\n", text)]
+    return "<html><body>" + "".join(f"<p>{html_lib.escape(b)}</p>" for b in blocks if b) + "</body></html>"
 
 
 def download_image(url: str, destination) -> None:

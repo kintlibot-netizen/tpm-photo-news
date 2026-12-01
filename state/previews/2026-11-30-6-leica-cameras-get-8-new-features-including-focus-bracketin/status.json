@@ -1,0 +1,50 @@
+{
+  "status": "draft",
+  "history": [
+    {
+      "event": "built",
+      "at": "2026-12-01T15:28:08+00:00"
+    }
+  ],
+  "build": {
+    "slides": 7,
+    "confirmed": 26,
+    "removed_count": 0,
+    "removed": [],
+    "missing": [],
+    "placed": [
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png"
+    ],
+    "design_summary": "Design check: 0 fail, 2 warn.",
+    "design_fail": 0,
+    "design_warn": 2,
+    "captions_words": {
+      "david": 45,
+      "tpm": 43
+    },
+    "official_url": "https://leica-camera.com/sites/default/files/-5.0.0--SL-Family-Release-Notes_EN.pdf",
+    "title": "6 Leica cameras get 8 new features, including focus bracketing and AF improvements, in free firmware update",
+    "fact_check_passed": true,
+    "lint_passed": true,
+    "sample": false,
+    "cover_collage": true,
+    "closing": true,
+    "timings": {
+      "official page": 0.0,
+      "official images (checked plan images)": 3.2,
+      "render slides (one browser for all)": 3.2,
+      "design check": 0.0,
+      "total": 6.5
+    }
+  },
+  "built_at": "2026-12-01T15:32:57+00:00",
+  "posts": [],
+  "made_by": "Grok Bot",
+  "made_without_claude": true,
+  "preview": true
+}
