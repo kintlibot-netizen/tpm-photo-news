@@ -149,12 +149,13 @@ def test_both_pages_show_the_trending_section_apart_with_the_rights_note_and_no_
         assert "never another photographer" in section
         assert "TPM top performer" in section and "1.2K reactions" in section
         assert "Carousel: images" not in section and "Carousel: None" not in section
-        assert section.count('class="tr-card') == len(latest.get("items") or []) + len(reference)
+        assert section.count('class="tr-card') == (len(latest.get("items") or []) + len(reference)
+                                                   + len(trending.load_curated()))
         assert "<img" not in section and 'data-tr-cat=""' in section
         assert 'href="http:' not in section
         assert not any(d in section for d in DASHES)
         nav = page.split('data-nav="trending"', 1)[1].split("</button>", 1)[0]
-        assert f'<span class="badge">{len(latest.get("items") or [])}</span>' in nav
+        assert f'<span class="badge">{trending.count(latest, trending.load_curated())}</span>' in nav
 
 
 def test_a_status_from_kint_shows_on_the_card(tmp_path):
@@ -194,3 +195,56 @@ def test_open_platform_collectors_are_off_and_the_job_is_manual_only(config):
     workflow = (ROOT / ".github" / "workflows" / "trending.yml").read_text(encoding="utf-8")
     assert "schedule:" not in workflow and "cron:" not in workflow and "workflow_dispatch:" in workflow
     assert json.loads((ROOT / "data" / "trending" / "latest.json").read_text(encoding="utf-8"))["items"] == []
+
+
+# ---------- Dec 2 2026: hand-picked Facebook posts replace the open platform search ----------
+
+CURATED_PATH = ROOT / "data" / "trending" / "curated.json"
+
+
+def test_curated_posts_are_the_twelve_facebook_finds_with_numbers_as_facebook_showed_them(config):
+    items = trending.load_curated()
+    assert len(items) == 12 and trending.check_curated(items, config) == []
+    assert all(i["platform"] == "Facebook" and i["source_label"] == "Facebook, checked Dec 2, 2026" for i in items)
+    assert all(i["url"].startswith("https://www.facebook.com/photo/?fbid=") for i in items)
+    first = items[0]
+    assert first["creator"] == "CamGeek PH" and first["engagement"] == {"reactions": "23K", "comments": "490",
+                                                                         "shares": "6.6K"}
+    assert first["url"] == "https://www.facebook.com/photo/?fbid=658350616569266&set=a.227384456332553"
+    david = [i for i in items if i["creator"] == "David Molnar"]
+    assert len(david) == 1 and david[0].get("top_performer") is True and david[0]["date_text"] == "Nov 23, 2026"
+    text = CURATED_PATH.read_text(encoding="utf-8")
+    for unread in ("Shadi", "Amanda Hays", "Scenic Snapper", "Joel Grimes"):
+        assert unread not in text
+    assert not any(d in text for d in DASHES)
+
+
+def test_numbers_as_facebook_writes_them_sort_correctly():
+    assert trending.parse_count("6.6K") == 6600 and trending.parse_count("23K") == 23000
+    assert trending.parse_count("1K") == 1000 and trending.parse_count("490") == 490
+    assert trending.parse_count("1,204") == 1204 and trending.parse_count("1.2M") == 1_200_000
+    assert trending.parse_count("lots") is None and trending.parse_count("") is None
+
+
+def test_the_page_shows_only_the_top_performer_then_curated_posts_most_shared_first():
+    html = trending.panel()
+    items = trending.load_curated()
+    assert html.count('class="tr-card') == 1 + len(items)
+    order = [html.index(f"id: {i['id']}") for i in sorted(items, key=lambda i: -trending.number(i, "shares"))]
+    assert order == sorted(order) and html.index("tpm-facebook-calories") < order[0]
+    assert "6.6K shares (Facebook, checked Dec 2, 2026)" in html and "about 1y" in html
+    assert 'data-tr-sort="shares" aria-pressed="true"' in html and 'data-tr-sort="reactions"' in html
+    assert 'data-shares="6600"' in html and 'data-tr-cat="Settings/How-to"' in html
+    assert "Bluesky" in html and "turned off" in html
+    assert "bsky.app" not in html and "mastodon.social" not in html and "lemmy.world" not in html
+    assert html.count("TPM top performer") == 2 and "<img" not in html
+    assert "&amp;idorvanity=1712132369005247" in html and not any(d in html for d in DASHES)
+
+
+def test_a_bad_curated_item_is_reported(config):
+    good = trending.load_curated()[0]
+    bad = [good, dict(good), dict(good, id="x", url="http://a", category="Cats",
+                                  engagement={"shares": "many"}, remake="")]
+    problems = " | ".join(trending.check_curated(bad, config))
+    for words in ("used twice", "https://", "unknown category", '"many"', "remake is missing"):
+        assert words in problems

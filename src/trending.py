@@ -2,9 +2,13 @@
 
     python src/trending.py collect          # fetch, filter, score, write data/trending/latest.json
     python src/trending.py collect --dry    # the same, but only print the top ideas
+    python src/trending.py check            # check data/trending/curated.json after adding a post by hand
 
-Run once a day by .github/workflows/trending.yml (no Slack message, no Claude, no login, no API key). The dashboard
-reads the JSON files in data/trending/ and shows them on the "Trending" page (panel() below). Settings, sources and
+Since Dec 2 2026 the open platform search (Bluesky, Mastodon, Lemmy, editorial feeds) is turned off in
+config/trending.yaml and .github/workflows/trending.yml runs only by hand: Kint found those results weak. The page
+now shows hand-picked Facebook posts from data/trending/curated.json (added by Grok from Kint's signed-in browser,
+numbers exactly as Facebook showed them). The dashboard reads the JSON files in data/trending/ and shows them on the
+"Trending" page (panel() below). Settings, sources and
 words are in config/trending.yaml; why some platforms are not used is in docs/trending.md.
 
 Rules that never change:
@@ -30,6 +34,7 @@ CONFIG = ROOT / "config" / "trending.yaml"
 DATA_DIR = ROOT / "data" / "trending"
 LATEST = DATA_DIR / "latest.json"
 REFERENCE = DATA_DIR / "reference.json"
+CURATED = DATA_DIR / "curated.json"
 STATUS = DATA_DIR / "status.json"
 MANILA = timezone(timedelta(hours=8), "Asia/Manila")
 USER_AGENT = "tpm-trending/1.0 (+https://github.com/kintlibot-netizen/tpm-photo-news)"
@@ -387,6 +392,51 @@ def load(folder: Path | None = None) -> tuple[dict, list[dict], dict]:
     return latest, reference, status
 
 
+def load_curated(folder: Path | None = None) -> list[dict]:
+    """Hand-picked posts from data/trending/curated.json (empty when the file is missing)."""
+    folder = Path(folder) if folder is not None else DATA_DIR
+    return _read(folder / "curated.json").get("items") or []
+
+
+CURATED_FIELDS = ("id", "platform", "source_label", "creator", "title", "url", "category", "engagement", "remake")
+
+
+def check_curated(items: list[dict], config: dict | None = None) -> list[str]:
+    """Problems in curated items, as plain sentences. An empty list means every item is fine."""
+    cats = {c.get("name") for c in (config or {}).get("categories") or []} | {"Inspiration"}
+    problems, seen = [], set()
+    for n, item in enumerate(items, 1):
+        name = f'item {n} ({item.get("id", "no id")})'
+        problems += [f"{name}: {f} is missing" for f in CURATED_FIELDS if not item.get(f)]
+        if item.get("id") in seen:
+            problems.append(f"{name}: the id is used twice")
+        seen.add(item.get("id"))
+        if item.get("url") and not safe(item["url"]):
+            problems.append(f"{name}: the link must start with https://")
+        if config and item.get("category") and item["category"] not in cats:
+            problems.append(f'{name}: unknown category "{item["category"]}"')
+        for key, value in (item.get("engagement") or {}).items():
+            if value not in (None, "") and parse_count(value) is None:
+                problems.append(f'{name}: {key} "{value}" is not a number as Facebook shows it (like 23K or 490)')
+        if any(d in json.dumps(item, ensure_ascii=False) for d in DASHES):
+            problems.append(f"{name}: uses an em or en dash")
+    return problems
+
+
+def parse_count(value) -> float | None:
+    """A number as a site shows it ("490", "6.6K", "1,204", "1.2M") as a float, for sorting only. None if unreadable."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    match = re.fullmatch(r"\s*([\d,]*\.?\d+)\s*([KkMm]?)\s*", str(value or ""))
+    if not match:
+        return None
+    return float(match.group(1).replace(",", "")) * {"": 1, "k": 1e3, "m": 1e6}[match.group(2).lower()]
+
+
+def number(item: dict, key: str) -> float:
+    return parse_count((item.get("engagement") or {}).get(key)) or 0.0
+
+
 def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
@@ -405,8 +455,9 @@ def engagement_text(engagement: dict) -> str:
     return " \u00b7 ".join(parts) if parts else "Engagement not shown by the source"
 
 
-def count(latest: dict) -> int:
-    return len(latest.get("items") or [])
+def count(latest: dict, curated: list[dict] | None = None) -> int:
+    """The number on the sidebar badge: curated posts plus any posts from the (now turned off) search."""
+    return len(latest.get("items") or []) + len(curated or [])
 
 
 def card(item: dict, status: str, reference: bool = False) -> str:
@@ -417,9 +468,9 @@ def card(item: dict, status: str, reference: bool = False) -> str:
                   if url else esc(title))
     tags = [f'<span class="pill p-official">{esc(item.get("category"))}</span>',
             f'<span class="tag st-accent">{esc(item.get("platform"))}</span>']
-    if reference:
+    if reference or item.get("top_performer"):
         tags.append('<span class="tag st-ok">TPM top performer</span>')
-    else:
+    if not reference:
         cls = {"Planned": "st-wait", "Remade": "st-ok", "Skipped": "st-dry"}.get(status, "st-sent")
         tags.append(f'<span class="tag {cls}">{esc(status)}</span>')
     if item.get("carousel"):
@@ -427,14 +478,18 @@ def card(item: dict, status: str, reference: bool = False) -> str:
         tags.append(f'<span class="tag">Carousel{shown}</span>')
     elif item.get("list_post"):
         tags.append('<span class="tag">List post</span>')
-    meta = " \u00b7 ".join(x for x in (esc(item.get("creator")), esc(show_date(item.get("date")))) if x)
+    when = clean(item.get("date_text")) or show_date(item.get("date"))
+    meta = " \u00b7 ".join(x for x in (esc(item.get("creator")), esc(when)) if x)
+    label = clean(item.get("source_label"))
+    eng = engagement_text(item.get("engagement")) + (f" ({label})" if label else "")
+    sort = "".join(f' data-{k}="{number(item, k):g}"' for k in ("shares", "reactions", "comments"))
     summary = clean(item.get("summary"))
     summary_html = f'<p class="tr-sum">{esc(summary)}</p>' if summary and summary != title else ""
-    return (f'<li class="tr-card{" tr-ref" if reference else ""}" data-cat="{esc(item.get("category"))}">'
+    return (f'<li class="tr-card{" tr-ref" if reference else ""}" data-cat="{esc(item.get("category"))}"{sort}>'
             f'<div class="tr-top">{"".join(tags)}</div>'
             f'<h3 class="tr-title">{title_html}</h3>'
             f'<p class="tr-meta">{icon("user")}<span>{meta}</span></p>'
-            f'<p class="tr-eng">{esc(engagement_text(item.get("engagement")))}</p>'
+            f'<p class="tr-eng">{esc(eng)}</p>'
             + summary_html
             + f'<dl class="tr-dl"><dt>TPM remake idea</dt><dd>{esc(clean(item.get("remake")))}</dd></dl>'
             + (f'<div class="tr-links"><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
@@ -447,10 +502,19 @@ NOTE = ("Ideas only. TPM remakes use our own photos or official brand images, ne
         "without their permission. Cards are text and links only: no image is copied from these posts.")
 
 
+SORTS = (("shares", "Shares"), ("reactions", "Reactions"), ("comments", "Comments"))
+
+
 def panel(folder: Path | None = None) -> str:
+    """The Trending page: TPM's own top performer first, then curated posts (most shared first), then any search results.
+
+    The category chips and the sort buttons work in the browser (small inline script); the top performer stays first.
+    """
     from dashboard_assets import icon
     latest, reference, status = load(folder)
-    items = latest.get("items") or []
+    curated = load_curated(folder)
+    items = sorted(curated + (latest.get("items") or []),
+                   key=lambda i: (number(i, "shares"), number(i, "reactions"), number(i, "comments")), reverse=True)
     cats: list[str] = []
     for item in reference + items:
         if item.get("category") and item["category"] not in cats:
@@ -459,27 +523,36 @@ def panel(folder: Path | None = None) -> str:
              f'<span>{len(items) + len(reference)}</span></button>']
     chips += [f'<button type="button" class="tr-chip" data-tr-cat="{esc(c)}" aria-pressed="false">{esc(c)} '
               f'<span>{sum(1 for i in reference + items if i.get("category") == c)}</span></button>' for c in cats]
-    sources = latest.get("sources") or []
-    source_text = ", ".join(f'{s["name"]} {s.get("kept", 0)}' + ("" if s.get("ok") else " (failed this time)")
-                            for s in sources)
-    when = parse_time(latest.get("generated_at"))
-    when_text = when.astimezone(MANILA).strftime("%b %d, %Y %I:%M %p") + " (Asia/Manila)" if when else "not yet"
+    sorts = [f'<button type="button" class="tr-chip" data-tr-sort="{k}" aria-pressed="{"true" if k == "shares" else "false"}">'
+             f'{esc(label)}</button>' for k, label in SORTS]
+    labels = sorted({clean(i.get("source_label")) for i in curated if i.get("source_label")})
+    run = (f"Hand-picked posts; numbers exactly as the source showed them ({esc('; '.join(labels))}). "
+           if curated else "")
+    run += ("The automatic search of Bluesky, Mastodon and Lemmy is turned off. "
+            if not latest.get("items") else f"Plus {len(latest['items'])} from the automatic search. ")
+    run += "Most shared first; TPM's own top performer stays at the top."
     cards = ([card(i, "", reference=True) for i in reference]
              + [card(i, status.get(i.get("id"), "New") if status.get(i.get("id")) in STATUSES else "New")
                 for i in items])
-    empty = "" if items else '<p class="tr-empty">No trending ideas yet. The daily search fills this page.</p>'
+    empty = "" if items else '<p class="tr-empty">No trending ideas yet. Add posts to data/trending/curated.json.</p>'
     return (f'<div class="insp-note" role="note">{icon("lock")}<span>{esc(NOTE)}</span></div>'
-            f'<p class="tr-run">Last search: {esc(when_text)}; numbers are as the source showed them then. '
-            f'Last {esc(latest.get("window_days", 7))} days. '
-            f'Sources: {esc(source_text or "none yet")}. Facebook, Instagram, Threads and X have no public search '
-            'the daily job can use; see How it works.</p>'
+            f'<p class="tr-run">{run}</p>'
             f'<div class="tr-chips" role="group" aria-label="Filter by category">{"".join(chips)}</div>'
+            f'<div class="tr-chips tr-sorts" role="group" aria-label="Sort by"><span class="tr-lbl">Sort by</span>'
+            f'{"".join(sorts)}</div>'
             f'<ul class="tr-grid">{"".join(cards)}</ul>{empty}'
             "<script>(function(){var chips=document.querySelectorAll('[data-tr-cat]');"
             "chips.forEach(function(c){c.addEventListener('click',function(){var cat=c.getAttribute('data-tr-cat');"
             "chips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false');});"
             "document.querySelectorAll('.tr-card').forEach(function(card){"
-            "card.hidden=!!cat&&card.getAttribute('data-cat')!==cat;});});});})();</script>")
+            "card.hidden=!!cat&&card.getAttribute('data-cat')!==cat;});});});"
+            "var sorts=document.querySelectorAll('[data-tr-sort]');"
+            "sorts.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-tr-sort');"
+            "sorts.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});"
+            "var grid=document.querySelector('.tr-grid');if(!grid)return;"
+            "var cards=Array.prototype.slice.call(grid.querySelectorAll('.tr-card:not(.tr-ref)'));"
+            "cards.sort(function(x,y){return (+y.getAttribute('data-'+k)||0)-(+x.getAttribute('data-'+k)||0);});"
+            "cards.forEach(function(c){grid.appendChild(c);});});});})();</script>")
 
 
 CSS = r"""
@@ -489,6 +562,8 @@ CSS = r"""
 .tr-chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:inherit;
 font-size:var(--t-sm);font-weight:600;color:var(--ink-2);cursor:pointer}
 .tr-chip span{color:var(--muted);margin-left:4px}
+.tr-sorts{align-items:center;margin-top:0}
+.tr-lbl{font-size:var(--t-sm);color:var(--muted);font-weight:600}
 .tr-chip[aria-pressed="true"]{background:var(--accent-tint);border-color:var(--accent-line);color:var(--accent-ink)}
 .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s2)}
 .tr-card{display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--surface);border:1px solid var(--line);
@@ -515,9 +590,13 @@ border-radius:var(--r3);box-shadow:var(--shadow);border-top:3px solid var(--acce
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=["collect"])
+    parser.add_argument("command", choices=["collect", "check"])
     parser.add_argument("--dry", action="store_true", help="print the top ideas, write nothing")
     args = parser.parse_args(argv)
+    if args.command == "check":
+        problems = check_curated(load_curated(), load_config())
+        print("\n".join(problems) or f"curated.json is fine: {len(load_curated())} posts.")
+        return 1 if problems else 0
     result = collect(load_config())
     for s in result["sources"]:
         print(f'{s["name"]}: {"ok" if s["ok"] else "FAILED " + s.get("error", "")}, fetched {s["fetched"]}, '

@@ -964,13 +964,13 @@ RULES = [
 
 # The Trending ideas page (src/trending.py, config/trending.yaml, docs/trending.md), in plain words.
 TRENDING_HOW = [
-    "Once a day the cloud searches public photography posts from the last 7 days on Bluesky, Mastodon and Lemmy, "
-    "and the photo sites' roundups of viral posts. No login and no API key are used.",
-    "Each idea keeps its real link, creator, date and numbers exactly as the source shows them. A number the source "
-    "does not show stays blank.",
-    "Ideas are scored by engagement for their age, compared with other posts on the same platform. Carousel-like "
-    "posts (2 or more images) and list posts get a bonus.",
-    "Facebook, Instagram, Threads and X have no public search the daily job can use, so they are not searched.",
+    "The ideas are hand-picked viral photography posts on Facebook (cheat sheets, relatable memes, food and object "
+    "metaphors), added by Grok to data/trending/curated.json.",
+    "Each idea keeps its real link, creator, date and numbers exactly as Facebook showed them on the day written on "
+    "the card. Nothing is estimated.",
+    "Most shared first. Sort by shares, reactions or comments, and filter by category. TPM's own top performer "
+    "stays at the top as the example to beat.",
+    "The automatic search of Bluesky, Mastodon and Lemmy was turned off on Dec 2, 2026, because its results were weak.",
     "Ideas only: TPM remakes use our own photos or official brand images, never another photographer's photo.",
 ]
 
@@ -1033,7 +1033,7 @@ def render_page(data: dict, stories: list[dict], numbers: dict,
         "inspiration": (page_head("Inspiration", "Standout photos from official sources, credited to the photographers, "
                                   "with the lesson and a TPM content idea. Links only, no images copied.")
                         + inspiration.panel()),
-        "trending": (page_head("Trending ideas", "Popular public photography posts from the last week that TPM can "
+        "trending": (page_head("Trending ideas", "Viral photography carousels and memes that TPM can "
                                "remake as its own carousels. Kept apart from the carousels and the photo news.")
                      + trending.panel()),
         "system": (page_head("System", "Is the watcher running, and are the news feeds working.")
@@ -1043,7 +1043,7 @@ def render_page(data: dict, stories: list[dict], numbers: dict,
     }
     home = "review"
     badges = {"review": len(cards), "news": sum(1 for s in news if s["status"] == runlog.ALERTED),
-              "trending": trending.count(trending.load()[0])}
+              "trending": trending.count(trending.load()[0], trending.load_curated())}
     nav = "".join(
         f'<button type="button" data-nav="{key}" data-label="{esc(label)}"'
         f'{" aria-current=" + chr(34) + "page" + chr(34) if key == home else ""}>{icon(ico)}<span>{esc(label)}</span>'

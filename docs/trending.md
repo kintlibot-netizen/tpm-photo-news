@@ -1,17 +1,39 @@
 # Trending ideas
 
-The dashboard's **Trending ideas** page lists popular public photography posts from the last 7 days that TPM can
-remake as its own carousels (settings and how-to, gear and cameras, funny posts and memes, photographer stories,
+The dashboard's **Trending ideas** page lists viral photography carousels and memes that TPM can remake as its own
+carousels (settings and how-to, gear and cameras, funny posts and memes, photographer stories,
 inspiration, the business of photography). It is separate from Carousels and Photo news.
 
 * Code: `src/trending.py` (collect, filter, score, and the dashboard panel).
 * Settings and words: `config/trending.yaml` (plain lists; edit them freely).
-* Data: `data/trending/latest.json` (written by the daily job), `data/trending/reference.json` (TPM's own top
+* Data: `data/trending/curated.json` (hand-picked posts, see below), `data/trending/latest.json` (written by the
+  search job, now empty because the search is off), `data/trending/reference.json` (TPM's own top
   performers, entered by hand from Kint's screenshots), `data/trending/status.json` (Kint's status per idea:
   New, Planned, Remade or Skipped; the id is printed at the bottom of each card).
-* Schedule: `.github/workflows/trending.yml`, every day at 6:41 AM Manila time, plus a second try at 12:41 PM.
-  The next watcher run publishes the page. Run it by hand: `python src/trending.py collect` (add `--dry` to only
-  print the results). No login, no API key, no secret, no Claude and no Slack message.
+* Schedule: none since Dec 2 2026. `.github/workflows/trending.yml` runs only when started by hand, and the
+  Bluesky, Mastodon, Lemmy and editorial sources are `enabled: false` in `config/trending.yaml`. Kint looked at
+  their results and found them weak ("all flops"); she wants viral carousels like TPM's calorie post: cheat
+  sheets, relatable memes, food or object metaphors. No login, no API key, no secret, no Claude, no Slack message.
+
+## Hand-picked posts (`data/trending/curated.json`)
+
+Grok finds these in Kint's signed-in Facebook and adds them by hand. Each item has:
+
+| Field | What goes in it |
+| --- | --- |
+| `id` | `facebook-` plus the `fbid` from the link; must be unique |
+| `platform`, `source_label` | `Facebook`, and where and when the numbers were read, like `Facebook, checked Dec 2, 2026` |
+| `creator`, `title`, `summary` | The page name, the post's text or a short plain description of it |
+| `url` | The real link, like `https://www.facebook.com/photo/?fbid=...&set=...` |
+| `date_text` | Facebook's own wording (`about 1y`, `Nov 23, 2026`); blank when it is not shown |
+| `category` | One of the categories in `config/trending.yaml` |
+| `engagement` | `reactions`, `comments`, `shares` exactly as Facebook shows them (`23K`, `490`, `6.6K`) |
+| `remake` | A specific TPM remake idea, made with David's own photos |
+| `top_performer`, `carousel`, `images` | Optional: TPM's own top post, and a known carousel with its image count |
+
+After adding one, run `python src/trending.py check` (it lists any problem, such as a missing field, a repeated id,
+an unknown category, an unreadable number or a dash). The page sorts by shares (`K` and `M` are read as thousands
+and millions for sorting only; the card shows the number as Facebook wrote it). Never copy or link a post's image.
 
 ## Rules
 
@@ -23,7 +45,7 @@ inspiration, the business of photography). It is separate from Carousels and Pho
 4. Left out: adult or graphic posts (Bluesky labels, Mastodon "sensitive", Lemmy NSFW), politics, rumors and leaks,
    giveaways and sales, AI images, games, posts not about photography, posts not in English.
 
-## Sources (checked Dec 1 2026)
+## Automatic search sources (checked Dec 1 2026; all turned off on Dec 2 2026)
 
 | Source | Used | Why |
 | --- | --- | --- |
@@ -31,7 +53,7 @@ inspiration, the business of photography). It is separate from Carousels and Pho
 | Mastodon (mastodon.social trends and hashtag timelines) | Yes | Public, no key. Numbers are the ones mastodon.social shows on its own page for the post, so the link goes to that page (it links on to the original). |
 | Lemmy photography communities (lemmy.world, top of the week) | Yes | Public, no key; score and comments. Small but real. |
 | PetaPixel, Fstoppers, DIY Photography, Bored Panda feeds | Yes | Their own roundups of viral, funny, list and how-to posts. These sites show no engagement numbers, so none are shown. |
-| Facebook | No | No public search or trending API. The Graph API only reads pages you manage, and needs an app and a token. Scraping behind a login is not allowed. |
+| Facebook | No (in the job; hand-picked posts only) | No public search or trending API. The Graph API only reads pages you manage, and needs an app and a token. Scraping behind a login is not allowed. |
 | Instagram | No | Hashtag search needs a Business account, a Meta app with review, and a token. No public endpoint. |
 | Threads | No | The Threads API keyword search needs a Meta app, review and a token. No public endpoint. |
 | X | No (in the daily job) | The X API needs a paid plan and a bearer token (a new secret). Grok can search X by hand when Kint asks, but a GitHub Action cannot use Grok's X tools. A test search on Dec 1 2026 found mostly low engagement and off-topic posts. |
