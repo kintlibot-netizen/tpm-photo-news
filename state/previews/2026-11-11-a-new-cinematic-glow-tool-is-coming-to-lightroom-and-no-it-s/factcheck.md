@@ -37,5 +37,5 @@ Confirmed: 23. Removed (not confirmed): 0.
 
 | Level | Rule | Where | Finding |
 |---|---|---|---|
-| WARN | image size | slide 04 | the image covers 63% of the slide; aim for 65% or more |
-| WARN | image size | slide 05 | the image covers 63% of the slide; aim for 65% or more |
+| WARN | image size | slide 04 | the image covers 64% of the slide; aim for 65% or more |
+| WARN | image size | slide 05 | the image covers 64% of the slide; aim for 65% or more |

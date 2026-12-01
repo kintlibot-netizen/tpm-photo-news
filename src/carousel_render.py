@@ -525,6 +525,24 @@ def _body_height(text: str, per_line: int, line_h: int) -> int:
     return math.ceil(len(text) / per_line) * line_h + 8
 
 
+LB_STEP_LINE = 28  # one numbered how-to step per line (Kint): 24px text on a 28px line
+
+
+def body_steps(text: str | None) -> list[str]:
+    """A body written as a numbered how-to list, one entry per step with its number ("1. Select Edit, then Effects."),
+    so each step is set on its own line. Any other body gives []."""
+    import carousel_plan  # the copy rules decide what a numbered list is (imported here: carousel_plan is the parent)
+    steps = carousel_plan.numbered_steps(text or "")
+    return [f"{number}. {step}" for number, step in enumerate(steps, 1)]
+
+
+def left_body_body_height(body: str) -> int:
+    steps = body_steps(body)
+    if steps:
+        return len(steps) * LB_STEP_LINE + 4
+    return _body_height(body, LB_BODY_CHARS, LB_BODY_LINE)
+
+
 LB_ONE_LINE_CHARS = 22  # a left_body headline this short is set on one line (more room for the image, Kint)
 
 
@@ -543,7 +561,7 @@ def left_body_text_end(view: dict) -> int:
     if view.get("accent"):
         end += 10 + LB_ACCENT_H
     if view.get("body"):
-        end += 6 + _body_height(view["body"], LB_BODY_CHARS, LB_BODY_LINE)
+        end += 6 + left_body_body_height(view["body"])
     return end
 
 
@@ -570,7 +588,13 @@ def left_body_body(view: dict, slots: dict) -> str:
         parts.append(text_box("accent", accent, y, LB_ACCENT_H, LB_ACCENT_SIZE, left=64, width=952, align="left",
                               max_lines=1))
         y += LB_ACCENT_H + 6
-    if body:
+    steps = body_steps(body)
+    if steps:  # a numbered how-to list: one step per line, each kept to one line
+        for index, step in enumerate(steps):
+            parts.append(text_box("body step", step, y + index * LB_STEP_LINE, LB_STEP_LINE, LB_BODY_SIZE, left=64,
+                                  width=952, align="left", extra="line-height:1.17;text-wrap:nowrap",
+                                  max_lines=1))
+    elif body:
         parts.append(text_box("body", body, y, _body_height(body, LB_BODY_CHARS, LB_BODY_LINE), LB_BODY_SIZE,
                               left=64, width=952, align="left"))
     top = end + LB_IMAGE_GAP

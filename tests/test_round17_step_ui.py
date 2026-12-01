@@ -40,3 +40,15 @@ def test_a_numbered_step_body_passes_the_copy_rules_but_two_sentences_in_a_step_
 
 def test_five_numbered_callouts_are_allowed():
     assert ui_panels.CALLOUT_MAX == 5
+
+
+def test_numbered_steps_are_set_one_per_line():
+    import carousel_render
+    body = "1. Select Edit, then Effects. 2. Drag the Glow slider to the right. 3. Pick Motion or Streak from the Style menu."
+    assert carousel_render.body_steps(body) == ["1. Select Edit, then Effects.", "2. Drag the Glow slider to the right.",
+                                                "3. Pick Motion or Streak from the Style menu."]
+    assert carousel_render.left_body_body_height(body) == 3 * carousel_render.LB_STEP_LINE + 4
+    assert carousel_render.body_steps("Apply it to the whole photo or limit it to a mask.") == []
+    one = "Apply it to the whole photo or limit it to a mask."
+    assert carousel_render.left_body_body_height(one) == carousel_render._body_height(one, carousel_render.LB_BODY_CHARS,
+                                                                                       carousel_render.LB_BODY_LINE)

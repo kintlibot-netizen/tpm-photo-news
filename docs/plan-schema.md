@@ -283,5 +283,5 @@ A STEP / HOW TO slide shows an official Adobe screenshot of that step's exact co
 the real control names in the order Adobe gives them (up to 5 callouts). When no official screenshot shows a step's
 controls legibly, there is no separate step slide: the steps go on the matching feature slide as a short numbered
 body ("1. ... 2. ... 3. ...", 2 or 3 steps, one short sentence each, 140 characters in all) under that feature's
-official image, labelled e.g. "NEW + HOW TO" (still a feature slide: it is on the cover list and the closing slide).
+official image (the renderer sets each step on its own line), labelled e.g. "NEW + HOW TO" (still a feature slide: it is on the cover list and the closing slide).
 Give that slide the help page as `source_url`: its quotes must be on that page or on the official page.

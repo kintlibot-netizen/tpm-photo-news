@@ -26,7 +26,7 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 17 | price availability | WORLDWIDE FROM 12 NOVEMBER 2026 | CONFIRMED | available worldwide from 12 November 2026 |
 | 18 | price quick_take sentence | The M-A is a completely mechanical camera for manual shooting. | CONFIRMED | As a completely mechanical M-Camera, it is entirely dedicated to manual operation |
 | 19 | price question | Which one would you pick? | NOT A FACT | - |
-| 20 | captions david hook | I can not stop staring at this hammertone finish. | NOT A FACT | - |
+| 20 | captions david hook | I can't stop staring at this hammertone finish. | NOT A FACT | - |
 | 21 | captions david fact1 | Each camera is unique, since the texture forms during the drying process. | CONFIRMED | formed during the drying process |
 | 22 | captions david fact2 | Its digital twin, the M11-P, shoots at 60, 36 or 18 megapixels. | CONFIRMED | Triple Resolution Technology offering 60, 36 or 18 megapixels |
 | 23 | captions david closing | Mechanical M-A or digital M11-P, which would you choose? | NOT A FACT | - |
