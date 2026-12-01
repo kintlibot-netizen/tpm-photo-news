@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-01T15:45:43+00:00",
+ "generated_at": "2026-12-01T16:00:19+00:00",
  "window_days": 7,
  "sources": [
   {
    "name": "Bluesky",
    "ok": true,
-   "fetched": 1001,
+   "fetched": 1002,
    "kept": 27,
    "left_out": {
-    "not enough engagement": 637,
+    "not enough engagement": 638,
     "older than the window": 1,
     "excluded word": 9,
-    "not about photography": 32,
+    "not about photography": 33,
     "no public link": 1,
     "excluded word in the handle": 2
    }
@@ -22,12 +22,12 @@
    "fetched": 1280,
    "kept": 4,
    "left_out": {
-    "not about photography": 61,
-    "excluded word": 17,
+    "not about photography": 63,
+    "excluded word": 16,
+    "not enough engagement": 629,
     "excluded word in the handle": 1,
-    "not enough engagement": 632,
-    "marked sensitive or not in English": 161,
-    "older than the window": 326
+    "marked sensitive or not in English": 162,
+    "older than the window": 328
    }
   },
   {
@@ -75,27 +75,6 @@
    "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
   },
   {
-   "id": "mastodon-mastodon.social-117710469138472862",
-   "platform": "Mastodon",
-   "creator": "@Welshgrumpygit@toot.wales",
-   "title": "A favourite picture of mine, taken exactly 3 years ago, at sunrise on a cold frosty day. The Afon Ewenni / River Ewenny at Ogmore Castle....",
-   "summary": "A favourite picture of mine, taken exactly 3 years ago, at sunrise on a cold frosty day. The Afon Ewenni / River Ewenny at Ogmore Castle. Wishing the weather was more like that today!\n # DailyPhoto # Landscape # LandscapePhotography # Sunrise # Cymru # Wales",
-   "url": "https://mastodon.social/@Welshgrumpygit@toot.wales/117710469138472862",
-   "date": "2026-12-01T10:00:16.000Z",
-   "engagement": {
-    "favourites": 30,
-    "boosts": 10,
-    "replies": 0
-   },
-   "images": 1,
-   "video": false,
-   "carousel": false,
-   "list_post": false,
-   "category": "Photographer Experiences",
-   "score": 87,
-   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
-  },
-  {
    "id": "bluesky-3n3a6ivzrec2e",
    "platform": "Bluesky",
    "creator": "@tymorrowland.bsky.social",
@@ -116,6 +95,27 @@
    "category": "Funny/Memes",
    "score": 86,
    "remake": "Remake the joke as a TPM carousel with our own photos or official product images, one punchline per slide."
+  },
+  {
+   "id": "mastodon-mastodon.social-117710469138472862",
+   "platform": "Mastodon",
+   "creator": "@Welshgrumpygit@toot.wales",
+   "title": "A favourite picture of mine, taken exactly 3 years ago, at sunrise on a cold frosty day. The Afon Ewenni / River Ewenny at Ogmore Castle....",
+   "summary": "A favourite picture of mine, taken exactly 3 years ago, at sunrise on a cold frosty day. The Afon Ewenni / River Ewenny at Ogmore Castle. Wishing the weather was more like that today!\n # DailyPhoto # Landscape # LandscapePhotography # Sunrise # Cymru # Wales",
+   "url": "https://mastodon.social/@Welshgrumpygit@toot.wales/117710469138472862",
+   "date": "2026-12-01T10:00:16.000Z",
+   "engagement": {
+    "favourites": 30,
+    "boosts": 10,
+    "replies": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 84,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
   },
   {
    "id": "bluesky-3n3b7sriyzk2g",
@@ -159,27 +159,6 @@
    "list_post": false,
    "category": "Gear & Cameras",
    "score": 77,
-   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
-  },
-  {
-   "id": "mastodon-mastodon.social-117686010106760132",
-   "platform": "Mastodon",
-   "creator": "@canyakker@mas.to",
-   "title": "Another one waiting patiently for a handout (not from me - long lens photo): a Red Fox.",
-   "summary": "Another one waiting patiently for a handout (not from me - long lens photo): a Red Fox.\n # wildlife # fox # wildlifephotography",
-   "url": "https://mastodon.social/@canyakker@mas.to/117686010106760132",
-   "date": "2026-11-27T02:20:01.000Z",
-   "engagement": {
-    "favourites": 113,
-    "boosts": 49,
-    "replies": 2
-   },
-   "images": 1,
-   "video": false,
-   "carousel": false,
-   "list_post": false,
-   "category": "Gear & Cameras",
-   "score": 76,
    "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
   },
   {
@@ -235,7 +214,7 @@
    "url": "https://bsky.app/profile/leciamichelle.bsky.social/post/3n3iefdru7k2c",
    "date": "2026-11-29T23:24:01.222Z",
    "engagement": {
-    "likes": 1369,
+    "likes": 1373,
     "reposts": 157,
     "replies": 26,
     "quotes": 6
@@ -249,6 +228,27 @@
    "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
   },
   {
+   "id": "mastodon-mastodon.social-117686010106760132",
+   "platform": "Mastodon",
+   "creator": "@canyakker@mas.to",
+   "title": "Another one waiting patiently for a handout (not from me - long lens photo): a Red Fox.",
+   "summary": "Another one waiting patiently for a handout (not from me - long lens photo): a Red Fox.\n # wildlife # fox # wildlifephotography",
+   "url": "https://mastodon.social/@canyakker@mas.to/117686010106760132",
+   "date": "2026-11-27T02:20:01.000Z",
+   "engagement": {
+    "favourites": 113,
+    "boosts": 49,
+    "replies": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 75,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
    "id": "mastodon-mastodon.social-117706470537803767",
    "platform": "Mastodon",
    "creator": "@robotwig@socel.net",
@@ -257,8 +257,8 @@
    "url": "https://mastodon.social/@robotwig@socel.net/117706470537803767",
    "date": "2026-11-30T17:03:22.000Z",
    "engagement": {
-    "favourites": 58,
-    "boosts": 25,
+    "favourites": 59,
+    "boosts": 26,
     "replies": 2
    },
    "images": 2,
@@ -366,7 +366,7 @@
    "url": "https://bsky.app/profile/s4r4h-l.bsky.social/post/3n3lqelq3fs2f",
    "date": "2026-12-01T07:36:20.103Z",
    "engagement": {
-    "likes": 67,
+    "likes": 68,
     "reposts": 8,
     "replies": 2,
     "quotes": 0
@@ -380,28 +380,6 @@
    "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
   },
   {
-   "id": "bluesky-3n3jnxoygbk2u",
-   "platform": "Bluesky",
-   "creator": "@msriffle.bsky.social",
-   "title": "A twofer. For #BlueskyMonday and #MountainMonday. It was a peaceful walk along the shore of Bow Lake on a crisp cool morning in October....",
-   "summary": "A twofer. For #BlueskyMonday and #MountainMonday. It was a peaceful walk along the shore of Bow Lake on a crisp cool morning in October. The scenery along the Icefields Parkway in the Canadian Rockies is amazing. #photography #landscape #ECK #moutains #Alberta #Canada #Banff #BanffNationalPark",
-   "url": "https://bsky.app/profile/msriffle.bsky.social/post/3n3jnxoygbk2u",
-   "date": "2026-11-30T11:48:00.374Z",
-   "engagement": {
-    "likes": 429,
-    "reposts": 48,
-    "replies": 25,
-    "quotes": 2
-   },
-   "images": 1,
-   "video": false,
-   "carousel": false,
-   "list_post": false,
-   "category": "Inspiration",
-   "score": 72,
-   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
-  },
-  {
    "id": "bluesky-3n3ku64wcwc2h",
    "platform": "Bluesky",
    "creator": "@linda2.bsky.social",
@@ -410,7 +388,7 @@
    "url": "https://bsky.app/profile/linda2.bsky.social/post/3n3ku64wcwc2h",
    "date": "2026-11-30T23:11:38.493Z",
    "engagement": {
-    "likes": 383,
+    "likes": 385,
     "reposts": 20,
     "replies": 7,
     "quotes": 0
@@ -454,7 +432,7 @@
    "url": "https://bsky.app/profile/joegarrity.bsky.social/post/3n3m6ye6tj22t",
    "date": "2026-12-01T11:57:55.692Z",
    "engagement": {
-    "likes": 230,
+    "likes": 236,
     "reposts": 29,
     "replies": 8,
     "quotes": 1
@@ -468,17 +446,39 @@
    "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
   },
   {
-   "id": "mastodon-mastodon.social-117710403637553229",
-   "platform": "Mastodon",
-   "creator": "@ABellingrodt@pfalz.social",
-   "title": "'Farbe: Orange'",
-   "summary": "'Farbe: Orange' \n # FotoVorschlag # photography # landscape # sunset # clouds # nature # millstättersee # light # water # alpen",
-   "url": "https://mastodon.social/@ABellingrodt@pfalz.social/117710403637553229",
-   "date": "2026-12-01T09:43:34.000Z",
+   "id": "bluesky-3n3jnxoygbk2u",
+   "platform": "Bluesky",
+   "creator": "@msriffle.bsky.social",
+   "title": "A twofer. For #BlueskyMonday and #MountainMonday. It was a peaceful walk along the shore of Bow Lake on a crisp cool morning in October....",
+   "summary": "A twofer. For #BlueskyMonday and #MountainMonday. It was a peaceful walk along the shore of Bow Lake on a crisp cool morning in October. The scenery along the Icefields Parkway in the Canadian Rockies is amazing. #photography #landscape #ECK #moutains #Alberta #Canada #Banff #BanffNationalPark",
+   "url": "https://bsky.app/profile/msriffle.bsky.social/post/3n3jnxoygbk2u",
+   "date": "2026-11-30T11:48:00.374Z",
    "engagement": {
-    "favourites": 177,
-    "boosts": 40,
-    "replies": 3
+    "likes": 429,
+    "reposts": 48,
+    "replies": 25,
+    "quotes": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 71,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "mastodon-mastodon.social-117706681000773312",
+   "platform": "Mastodon",
+   "creator": "@Trilobyter@mastodon.world",
+   "title": "A male northern # cardinal , one of our year-round residents.",
+   "summary": "A male northern # cardinal , one of our year-round residents. \n # MondaysAreForTheBirds # photography # birds # BirdPhotography # BackyardBirds",
+   "url": "https://mastodon.social/@Trilobyter@mastodon.world/117706681000773312",
+   "date": "2026-11-30T17:56:54.000Z",
+   "engagement": {
+    "favourites": 152,
+    "boosts": 65,
+    "replies": 1
    },
    "images": 1,
    "video": false,
@@ -605,7 +605,7 @@
    "url": "https://bsky.app/profile/askem8weddingfilms.bsky.social/post/3n3kiojoqac2f",
    "date": "2026-11-30T19:46:03.847Z",
    "engagement": {
-    "likes": 35,
+    "likes": 36,
     "reposts": 6,
     "replies": 1,
     "quotes": 0
@@ -615,7 +615,7 @@
    "carousel": true,
    "list_post": false,
    "category": "Business of Photography",
-   "score": 63,
+   "score": 64,
    "remake": "Make a TPM tips carousel for photographers who want paid work, one tip per slide, from our mentors' experience."
   },
   {
