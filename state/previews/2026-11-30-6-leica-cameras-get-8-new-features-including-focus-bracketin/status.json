@@ -36,13 +36,13 @@
     "closing": true,
     "timings": {
       "official page": 0.0,
-      "official images (checked plan images)": 3.2,
-      "render slides (one browser for all)": 3.2,
+      "official images (checked plan images)": 12.4,
+      "render slides (one browser for all)": 3.6,
       "design check": 0.0,
-      "total": 6.5
+      "total": 16.1
     }
   },
-  "built_at": "2026-12-01T15:32:57+00:00",
+  "built_at": "2026-12-01T15:45:45+00:00",
   "posts": [],
   "made_by": "Grok Bot",
   "made_without_claude": true,
