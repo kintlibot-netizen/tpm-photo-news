@@ -1,6 +1,7 @@
 # Trending ideas
 
-The dashboard's **Trending ideas** page lists viral photography carousels and memes that TPM can remake as its own
+The dashboard's **Trending ideas** page lists viral photography **carousel posts only** (2 or more slides; Kint,
+Dec 2 2026: no single image posts) that TPM can remake as its own
 carousels (settings and how-to, gear and cameras, funny posts and memes, photographer stories,
 inspiration, the business of photography). It is separate from Carousels and Photo news.
 
@@ -33,6 +34,10 @@ Grok finds these in Kint's signed-in Facebook and adds them by hand. Each item h
 
 X posts (added Dec 2 2026 from Grok's X search) use the same keys so one sort works: likes go in `reactions`,
 reposts in `shares`, replies in `comments`, plus `quotes`. Their cards show X's own words (likes, reposts, replies).
+
+Only carousels: `images` must be the real slide count and 2 or more, or the post is not shown and `check` fails.
+A Facebook `photo/?fbid=...&set=a.<album>` link is often one photo from an album, so add it only when the post
+is seen to have several photos. X image counts come from the X API (`attachments.media_keys`).
 
 After adding one, run `python src/trending.py check` (it lists any problem, such as a missing field, a repeated id,
 an unknown category, an unreadable number or a dash). The page sorts by shares (`K` and `M` are read as thousands

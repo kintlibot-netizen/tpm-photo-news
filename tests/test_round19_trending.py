@@ -202,43 +202,72 @@ def test_open_platform_collectors_are_off_and_the_job_is_manual_only(config):
 CURATED_PATH = ROOT / "data" / "trending" / "curated.json"
 
 
-def test_curated_posts_are_the_twelve_facebook_finds_with_numbers_as_facebook_showed_them(config):
-    assert trending.check_curated(trending.load_curated(), config) == []
-    items = [i for i in trending.load_curated() if i["platform"] == "Facebook"][:12]
-    assert all(i["platform"] == "Facebook" and i["source_label"] == "Facebook, checked Dec 2, 2026" for i in items)
-    assert all(i["url"].startswith("https://www.facebook.com/photo/?fbid=") for i in items)
-    first = items[0]
-    assert first["creator"] == "CamGeek PH" and first["engagement"] == {"reactions": "23K", "comments": "490",
-                                                                         "shares": "6.6K"}
-    assert first["url"] == "https://www.facebook.com/photo/?fbid=658350616569266&set=a.227384456332553"
-    david = [i for i in items if i["creator"] == "David Molnar"]
-    assert len(david) == 1 and david[0].get("top_performer") is True and david[0]["date_text"] == "Nov 23, 2026"
+CAROUSELS = {  # id: (images, engagement exactly as stored)
+    "facebook-1153360553777522": (5, {"reactions": "131", "comments": "7", "shares": "161"}),
+    "facebook-greenlabel2016-20250525": (7, {"reactions": "461", "comments": "76", "shares": "240"}),
+    "x-2127016320965509577": (2, {"reactions": "26097", "comments": "19", "shares": "5344", "quotes": "122"}),
+    "x-2125980663807693309": (2, {"reactions": "25430", "comments": "6", "shares": "1283", "quotes": "34"}),
+    "x-2122595096499777626": (5, {"reactions": "2971", "comments": "2", "shares": "662", "quotes": "9"}),
+    "x-2123363086115762258": (3, {"reactions": "2789", "comments": "3", "shares": "529", "quotes": "9"}),
+    "x-1524113965415952384": (3, {"reactions": "1917", "comments": "24", "shares": "28", "quotes": "2"}),
+}
+
+
+def test_only_verified_carousels_are_kept(config):
+    # Dec 2 2026, Kint: "carousel posts only. not individual image". Unverified album photos were removed.
+    items = trending.load_curated()
+    assert trending.check_curated(items, config) == []
+    assert {i["id"]: (i["images"], i["engagement"]) for i in items} == CAROUSELS
+    assert all(i["carousel"] is True and i["url"].startswith("https://") for i in items)
     text = CURATED_PATH.read_text(encoding="utf-8")
-    for unread in ("Shadi", "Amanda Hays", "Scenic Snapper", "Joel Grimes"):
-        assert unread not in text
+    for gone in ("CamGeek", "Matty McTech", "Photography Memes", "Aftershoot", "Peter Gatt", "David Molnar",
+                 "historyinmemes", "Rainmaker1973", "source_text", "image_note", "created_at", '"rank"'):
+        assert gone not in text, gone
     assert not any(d in text for d in DASHES)
+    boosted = [i["id"] for i in items if "Engagement may be boosted; use the concept only." in i["summary"]]
+    assert sorted(boosted) == sorted(["x-2127016320965509577", "x-2122595096499777626", "x-2123363086115762258",
+                                      "x-2125980663807693309"])
+    ref = trending.load()[1][0]
+    assert ref["id"] == "tpm-facebook-calories" and ref["images"] == 7
 
 
-def test_numbers_as_facebook_writes_them_sort_correctly():
+def test_a_single_image_post_is_reported_and_never_shown(tmp_path, config):
+    single = dict(trending.load_curated()[0], id="facebook-1", images=1, carousel=False)
+    unsure = dict(trending.load_curated()[0], id="facebook-2")
+    unsure.pop("images")
+    problems = " | ".join(trending.check_curated([single, unsure], config))
+    assert problems.count("not a carousel") == 2
+    folder = tmp_path / "trending"
+    folder.mkdir()
+    (folder / "curated.json").write_text(json.dumps({"items": [single, unsure, CURATED_ONE()]}), encoding="utf-8")
+    html = trending.panel(folder)
+    assert html.count('class="tr-card') == 1 and "facebook-1<" not in html and "facebook-2<" not in html
+    assert trending.count({}, [single, unsure, CURATED_ONE()]) == 1
+
+
+def CURATED_ONE():
+    return trending.load_curated()[0]
+
+
+def test_numbers_as_sites_write_them_sort_correctly():
     assert trending.parse_count("6.6K") == 6600 and trending.parse_count("23K") == 23000
     assert trending.parse_count("1K") == 1000 and trending.parse_count("490") == 490
     assert trending.parse_count("1,204") == 1204 and trending.parse_count("1.2M") == 1_200_000
     assert trending.parse_count("lots") is None and trending.parse_count("") is None
 
 
-def test_the_page_shows_only_the_top_performer_then_curated_posts_most_shared_first():
+def test_the_page_shows_the_calorie_post_then_carousels_most_shared_first():
     html = trending.panel()
     items = trending.load_curated()
     assert html.count('class="tr-card') == 1 + len(items)
     order = [html.index(f"id: {i['id']}") for i in sorted(items, key=lambda i: -trending.number(i, "shares"))]
     assert order == sorted(order) and html.index("tpm-facebook-calories") < order[0]
-    assert "6.6K shares (Facebook, checked Dec 2, 2026)" in html and "about 1y" in html
-    assert 'data-tr-sort="shares" aria-pressed="true"' in html and 'data-tr-sort="reactions"' in html
-    assert 'data-shares="6600"' in html and 'data-tr-cat="Settings/How-to"' in html
-    assert "Bluesky" in html and "turned off" in html
-    assert "bsky.app" not in html and "mastodon.social" not in html and "lemmy.world" not in html
-    assert html.count("TPM top performer") == 2 and "<img" not in html
-    assert "&amp;idorvanity=1712132369005247" in html and not any(d in html for d in DASHES)
+    assert "Carousel posts only (2 or more slides)." in html and "Carousel: 7 images" in html
+    assert "26097 likes \u00b7 19 replies \u00b7 5344 reposts \u00b7 122 quotes (X API, checked Dec 2, 2026)" in html
+    assert "240 shares (Facebook, checked Dec 2, 2026)" in html
+    assert 'data-tr-sort="shares" aria-pressed="true"' in html and 'data-shares="5344"' in html
+    assert html.count("TPM top performer") == 1 and "<img" not in html and "pbs.twimg.com" not in html
+    assert "never another photographer" in html and not any(d in html for d in DASHES)
 
 
 def test_a_bad_curated_item_is_reported(config):
@@ -248,44 +277,3 @@ def test_a_bad_curated_item_is_reported(config):
     problems = " | ".join(trending.check_curated(bad, config))
     for words in ("used twice", "https://", "unknown category", '"many"', "remake is missing"):
         assert words in problems
-
-
-X_KEPT = {"2127016320965509577": "noorielova", "1669160550956253185": "historyinmemes",
-          "1841932890952892768": "historyinmemes", "2010421332987482578": "Rainmaker1973",
-          "2122595096499777626": "noorielova", "1524113965415952384": "HarrisHeller",
-          "1967209214905909734": "Rainmaker1973"}
-
-
-def test_the_seven_chosen_x_posts_keep_exact_numbers_and_their_warnings(config):
-    xs = {i["id"][2:]: i for i in trending.load_curated() if i["platform"] == "X"}
-    assert set(xs) == set(X_KEPT)
-    for status, handle in X_KEPT.items():
-        item = xs[status]
-        assert item["url"] == f"https://x.com/{handle}/status/{status}"
-        assert set(item) <= set(trending.CURATED_FIELDS) | {"summary", "date_text", "carousel", "images"}
-    assert xs["2127016320965509577"]["engagement"] == {"reactions": "26097", "comments": "19", "shares": "5344",
-                                                        "quotes": "122"}
-    for status in ("2127016320965509577", "2122595096499777626"):
-        assert "Engagement may be boosted; use the concept only." in xs[status]["summary"]
-    for status in ("1669160550956253185", "1841932890952892768"):
-        assert "museum or Kodak sources" in xs[status]["summary"]
-    text = CURATED_PATH.read_text(encoding="utf-8")
-    for dropped in ("source_text", "image_note", "created_at", '"rank"', "elleyoon0", "FIFAWorldCup", "Kubrick"):
-        assert dropped not in text
-
-
-def test_x_cards_use_x_words_and_sort_with_the_facebook_posts():
-    html = trending.panel()
-    assert "26097 likes \u00b7 19 replies \u00b7 5344 reposts \u00b7 122 quotes (X API, checked Dec 2, 2026)" in html
-    assert html.index("tpm-facebook-calories") < html.index("facebook-658350616569266") < html.index(
-        "x-2127016320965509577") < html.index("facebook-1108983236957430")
-    assert "pbs.twimg.com" not in html and "<img" not in html and "never another photographer" in html
-
-
-def test_green_label_lighting_carousel_is_added_with_its_numbers():
-    item = [i for i in trending.load_curated() if i["creator"] == "Green Label"]
-    assert len(item) == 1 and item[0]["engagement"] == {"reactions": "461", "comments": "76", "shares": "240"}
-    assert item[0]["url"].startswith("https://www.facebook.com/greenlabel2016/posts/pfbid027H7UVZ")
-    assert item[0]["date_text"] == "May 25, 2025" and item[0]["images"] == 7
-    assert len([i for i in trending.load_curated() if i["platform"] == "Facebook"]) == 13
-    assert "Carousel: 7 images" in trending.panel()

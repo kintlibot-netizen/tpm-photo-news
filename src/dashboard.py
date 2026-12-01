@@ -964,8 +964,9 @@ RULES = [
 
 # The Trending ideas page (src/trending.py, config/trending.yaml, docs/trending.md), in plain words.
 TRENDING_HOW = [
-    "The ideas are hand-picked viral photography posts on Facebook (cheat sheets, relatable memes, food and object "
-    "metaphors), added by Grok to data/trending/curated.json.",
+    "The ideas are hand-picked viral photography carousel posts on Facebook and X (cheat sheets, settings recipes, "
+    "relatable memes), added by Grok to data/trending/curated.json. Carousel posts only: 2 or more slides, never a "
+    "single image post.",
     "Each idea keeps its real link, creator, date and numbers exactly as Facebook showed them on the day written on "
     "the card. Nothing is estimated.",
     "Most shared first. Sort by shares, reactions or comments, and filter by category. TPM's own top performer "
@@ -1033,7 +1034,7 @@ def render_page(data: dict, stories: list[dict], numbers: dict,
         "inspiration": (page_head("Inspiration", "Standout photos from official sources, credited to the photographers, "
                                   "with the lesson and a TPM content idea. Links only, no images copied.")
                         + inspiration.panel()),
-        "trending": (page_head("Trending ideas", "Viral photography carousels and memes that TPM can "
+        "trending": (page_head("Trending ideas", "Viral photography carousel posts (2 or more slides) that TPM can "
                                "remake as its own carousels. Kept apart from the carousels and the photo news.")
                      + trending.panel()),
         "system": (page_head("System", "Is the watcher running, and are the news feeds working.")

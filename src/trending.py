@@ -392,6 +392,12 @@ def load(folder: Path | None = None) -> tuple[dict, list[dict], dict]:
     return latest, reference, status
 
 
+def is_carousel(item: dict) -> bool:
+    """Kint, Dec 2 2026: carousel posts only. A post counts when its stored image count is 2 or more."""
+    images = item.get("images")
+    return isinstance(images, int) and not isinstance(images, bool) and images >= 2
+
+
 def load_curated(folder: Path | None = None) -> list[dict]:
     """Hand-picked posts from data/trending/curated.json (empty when the file is missing)."""
     folder = Path(folder) if folder is not None else DATA_DIR
@@ -418,6 +424,8 @@ def check_curated(items: list[dict], config: dict | None = None) -> list[str]:
         for key, value in (item.get("engagement") or {}).items():
             if value not in (None, "") and parse_count(value) is None:
                 problems.append(f'{name}: {key} "{value}" is not a number as Facebook shows it (like 23K or 490)')
+        if not is_carousel(item):
+            problems.append(f"{name}: not a carousel (set images to the real count; it must be 2 or more)")
         if any(d in json.dumps(item, ensure_ascii=False) for d in DASHES):
             problems.append(f"{name}: uses an em or en dash")
     return problems
@@ -462,7 +470,7 @@ def engagement_text(engagement: dict, platform: str = "") -> str:
 
 def count(latest: dict, curated: list[dict] | None = None) -> int:
     """The number on the sidebar badge: curated posts plus any posts from the (now turned off) search."""
-    return len(latest.get("items") or []) + len(curated or [])
+    return sum(1 for i in (latest.get("items") or []) + (curated or []) if is_carousel(i))
 
 
 def card(item: dict, status: str, reference: bool = False) -> str:
@@ -517,8 +525,9 @@ def panel(folder: Path | None = None) -> str:
     """
     from dashboard_assets import icon
     latest, reference, status = load(folder)
-    curated = load_curated(folder)
-    items = sorted(curated + (latest.get("items") or []),
+    reference = [i for i in reference if is_carousel(i)]
+    curated = [i for i in load_curated(folder) if is_carousel(i)]
+    items = sorted(curated + [i for i in latest.get("items") or [] if is_carousel(i)],
                    key=lambda i: (number(i, "shares"), number(i, "reactions"), number(i, "comments")), reverse=True)
     cats: list[str] = []
     for item in reference + items:
@@ -531,10 +540,11 @@ def panel(folder: Path | None = None) -> str:
     sorts = [f'<button type="button" class="tr-chip" data-tr-sort="{k}" aria-pressed="{"true" if k == "shares" else "false"}">'
              f'{esc(label)}</button>' for k, label in SORTS]
     labels = sorted({clean(i.get("source_label")) for i in curated if i.get("source_label")})
-    run = (f"Hand-picked posts; numbers exactly as the source showed them ({esc('; '.join(labels))}). "
+    run = "Carousel posts only (2 or more slides). "
+    run += (f"Hand-picked posts; numbers exactly as the source showed them ({esc('; '.join(labels))}). "
            if curated else "")
     run += ("The automatic search of Bluesky, Mastodon and Lemmy is turned off. "
-            if not latest.get("items") else f"Plus {len(latest['items'])} from the automatic search. ")
+            if not latest.get("items") else f"Plus {count(latest)} from the automatic search. ")
     run += "Most shared first; TPM's own top performer stays at the top."
     cards = ([card(i, "", reference=True) for i in reference]
              + [card(i, status.get(i.get("id"), "New") if status.get(i.get("id")) in STATUSES else "New")
