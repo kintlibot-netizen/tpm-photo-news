@@ -1,0 +1,212 @@
+{
+ "note": "Hand-picked public Facebook posts for TPM remake ideas. Numbers are exactly as Facebook showed them on the day in source_label; date_text is Facebook's own wording (blank when not shown). To add one, copy an item, give it a new id, and run: python src/trending.py check. Ideas only: TPM remakes use our own photos, never theirs.",
+ "items": [
+  {
+   "id": "facebook-658350616569266",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "CamGeek PH",
+   "title": "Camera settings cheat sheet",
+   "summary": "A one page cheat sheet of camera settings for common shooting situations.",
+   "url": "https://www.facebook.com/photo/?fbid=658350616569266&set=a.227384456332553",
+   "date_text": "about 1y",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "23K",
+    "comments": "490",
+    "shares": "6.6K"
+   },
+   "remake": "TPM Settings Cheat Sheet carousel: one slide each for aperture, shutter speed and ISO, then a final slide with David's go to settings for portraits, landscapes and low light, all shot by David. Ask people to save it for their next shoot."
+  },
+  {
+   "id": "facebook-658348969902764",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "CamGeek PH",
+   "title": "Aperture explainer",
+   "summary": "A visual explainer of aperture: f numbers and how they change depth of field.",
+   "url": "https://www.facebook.com/photo/?fbid=658348969902764&set=a.227384456332553",
+   "date_text": "about 1y",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "11.6K",
+    "comments": "77",
+    "shares": "3.3K"
+   },
+   "remake": "TPM Aperture in 5 Slides carousel: the same subject shot by David at f/1.8, f/4, f/8 and f/16, with one line per slide on what changes, ending with when David picks each one."
+  },
+  {
+   "id": "facebook-1108983236957430",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Matty McTech",
+   "title": "Photography Cheat Sheet",
+   "summary": "Exposure, aperture, shutter speed and ISO explained with everyday pictures: a Colosseum, cars and pizza.",
+   "url": "https://www.facebook.com/photo/?fbid=1108983236957430&set=a.710155373506887",
+   "date_text": "Apr 17, 2024",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "7.8K",
+    "comments": "329",
+    "shares": "4.2K"
+   },
+   "remake": "TPM Exposure Explained With Food carousel: aperture as a pizza slice, shutter speed as a coffee pour, ISO as hot sauce, each slide paired with one of David's photos showing the setting. Same food metaphor energy as our calorie post."
+  },
+  {
+   "id": "facebook-1590892059270573",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Photography Memes",
+   "title": "PHOTOGRAPHER ANATOMY",
+   "summary": "A labelled body diagram meme of a photographer and what each part is really for.",
+   "url": "https://www.facebook.com/photo/?fbid=1590892059270573&set=a.589412259418563",
+   "date_text": "about 21w",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "3.4K",
+    "comments": "187",
+    "shares": "758"
+   },
+   "remake": "TPM Anatomy of a Photographer carousel: a photo of David on a shoot with funny labels (camera neck, knees from crouching, the eye that never stops framing), then one slide per label. Our own photo, our own jokes."
+  },
+  {
+   "id": "facebook-1718381212979370",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "David Molnar",
+   "title": "The final photo looks effortless. The photographer, meanwhile...",
+   "summary": "Final photo versus the photographer behind the scenes. One of David's own top posts.",
+   "url": "https://www.facebook.com/photo/?fbid=1718381212979370&set=a.261581625326010",
+   "date_text": "Nov 23, 2026",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "3.6K",
+    "comments": "104",
+    "shares": "441"
+   },
+   "remake": "TPM Behind the Shot series: final photo on slide 1, then David's behind the scenes moments on the next slides (lying in the mud, climbing for the angle). Already proven on David's page, so run it as a regular series.",
+   "top_performer": true
+  },
+  {
+   "id": "facebook-1589076699452109",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Photography Memes",
+   "title": "PHOTOGRAPHERS... (relatable meme)",
+   "summary": "A relatable meme about the habits every photographer has.",
+   "url": "https://www.facebook.com/photo/?fbid=1589076699452109&set=a.589412259418563",
+   "date_text": "about 21w",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "2.2K",
+    "comments": "24",
+    "shares": "361"
+   },
+   "remake": "TPM Only Photographers Will Get This carousel: 5 relatable habits (checking the light in every room, framing strangers in public), one per slide, each with one of David's photos. End with: tag a photographer friend."
+  },
+  {
+   "id": "facebook-1350779130384014",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Aftershoot",
+   "title": "Editing workflow meme",
+   "summary": "A meme about the reality of culling and editing after a shoot.",
+   "url": "https://www.facebook.com/photo/?fbid=1350779130384014&set=a.521021566693112",
+   "date_text": "about 1y",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "2.3K",
+    "comments": "156",
+    "shares": "1K"
+   },
+   "remake": "TPM Editing Reality carousel: 1 shoot, 2,000 photos, 3 hours of culling, told as slides with David's real Lightroom screenshots and numbers from one of his own shoots."
+  },
+  {
+   "id": "facebook-1726731249019986",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Photography Memes",
+   "title": "Photographer meme",
+   "summary": "A recent photographer meme with strong shares this week.",
+   "url": "https://www.facebook.com/photo/?fbid=1726731249019986&set=a.589412259418563",
+   "date_text": "about 6d",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "2.1K",
+    "comments": "170",
+    "shares": "596"
+   },
+   "remake": "TPM meme of the week: one relatable photographer joke over one of David's own photos, posted as a 2 slide carousel (the joke, then the photo it is about)."
+  },
+  {
+   "id": "facebook-40872768922322529",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Peter Gatt (group post)",
+   "title": "Photography guide by genre",
+   "summary": "A guide with settings and tips for each photography genre.",
+   "url": "https://www.facebook.com/photo/?fbid=40872768922322529&set=gm.4633690773516044&idorvanity=1712132369005247",
+   "date_text": "",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "963",
+    "comments": "30",
+    "shares": "281"
+   },
+   "remake": "TPM Settings by Genre carousel: one slide per genre (portrait, landscape, street, sports, night) with David's own photo and the exact settings he used, so each slide is a mini cheat sheet worth saving."
+  },
+  {
+   "id": "facebook-1717358099957301",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Photography Memes",
+   "title": "Everyone loves the photographer until the photography comes with an invoice.",
+   "summary": "A meme about clients who love photos but not paying for them.",
+   "url": "https://www.facebook.com/photo/?fbid=1717358099957301&set=a.589412259418563",
+   "date_text": "Nov 17, 2026",
+   "category": "Business of Photography",
+   "engagement": {
+    "reactions": "581",
+    "comments": "13",
+    "shares": "132"
+   },
+   "remake": "TPM What You Are Really Paying For carousel: the invoice on slide 1, then what goes into it (gear, hours of editing, years of practice, travel), one slide each with David's photos. Funny first, useful for photographers who sell their work."
+  },
+  {
+   "id": "facebook-1734146538278457",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Photography Memes",
+   "title": "Back of camera vs Lightroom",
+   "summary": "A T rex (how the photo looked on the back of the camera) versus the Chrome dino (how it looks in Lightroom).",
+   "url": "https://www.facebook.com/photo/?fbid=1734146538278457&set=a.589412259418563",
+   "date_text": "Dec 1, 2026",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "520",
+    "comments": "18",
+    "shares": "44"
+   },
+   "remake": "TPM Back of Camera vs Lightroom carousel: pairs of slides with a big dramatic thing versus a tiny version of it, then David's own before and after edit to show how to fix the gap."
+  },
+  {
+   "id": "facebook-1153360553777522",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Haley Carney Photography",
+   "title": "Life of a photographer during busy season, told by memes",
+   "summary": "A 5 image carousel of memes about a photographer's busy season.",
+   "url": "https://www.facebook.com/photo/?fbid=1153360553777522&set=pcb.1153372293776348",
+   "date_text": "",
+   "category": "Photographer Experiences",
+   "engagement": {
+    "reactions": "131",
+    "comments": "7",
+    "shares": "161"
+   },
+   "remake": "TPM Busy Season in 5 Slides carousel: David's real busy season told as relatable moments (inbox, coffee, editing at 2 AM, backup drives, the thank you message), each with his own photo. High shares for its size, so the format travels.",
+   "carousel": true,
+   "images": 5
+  }
+ ]
+}
