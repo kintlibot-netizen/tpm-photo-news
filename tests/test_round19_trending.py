@@ -147,6 +147,7 @@ def test_both_pages_show_the_trending_section_apart_with_the_rights_note_and_no_
         assert section.index("insp-note") < section.index("tr-card")
         assert "never another photographer" in section
         assert "TPM top performer" in section and "1.2K reactions" in section
+        assert "Carousel: images" not in section and "Carousel: None" not in section
         assert section.count('class="tr-card') == len(latest.get("items") or []) + len(reference)
         assert "<img" not in section and 'data-tr-cat=""' in section
         assert 'href="http:' not in section

@@ -419,7 +419,8 @@ def card(item: dict, status: str, reference: bool = False) -> str:
         cls = {"Planned": "st-wait", "Remade": "st-ok", "Skipped": "st-dry"}.get(status, "st-sent")
         tags.append(f'<span class="tag {cls}">{esc(status)}</span>')
     if item.get("carousel"):
-        tags.append(f'<span class="tag">Carousel: {esc(item.get("images"))} images</span>')
+        shown = f': {esc(item["images"])} images' if item.get("images") else ""
+        tags.append(f'<span class="tag">Carousel{shown}</span>')
     elif item.get("list_post"):
         tags.append('<span class="tag">List post</span>')
     meta = " \u00b7 ".join(x for x in (esc(item.get("creator")), esc(show_date(item.get("date")))) if x)
