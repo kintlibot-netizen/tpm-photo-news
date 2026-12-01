@@ -10,7 +10,11 @@ inspiration_weight: 0.75  # plain photo shares score x0.75, so ideas TPM can tur
 inspiration_share: 0.3  # plain photo shares fill at most 30% of the page; the rest are remakable ideas
 
 # Sources that really work without a login (checked Dec 1 2026). See docs/trending.md for the ones ruled out.
+# TURNED OFF on Dec 2 2026: Kint judged every open platform result a flop ("what you provided are all flops!").
+# The page now shows hand-curated Facebook carousels and memes from data/trending/curated.json instead.
+# Set enabled: true again only if Kint asks.
 bluesky:
+  enabled: false
   # Public search (api.bsky.app, the same search the Bluesky app uses). Sorted by top posts.
   min_likes: 25
   queries:
@@ -35,18 +39,21 @@ bluesky:
     - studio lighting
     - aurora photo
 mastodon:
+  enabled: false
   # Public trending posts and hashtag timelines. Numbers are the ones the instance shows on its own page.
   min_favourites: 15
   instances: [mastodon.social]
   tags: [photography, photographytips, photographer, camera, lightroom, astrophotography, birdphotography,
          landscapephotography, wildlifephotography, filmphotography]
 lemmy:
+  enabled: false
   # Public photography communities, top posts of the week.
   min_score: 60
   instance: lemmy.world
   communities: [photography@lemmy.world, photography@lemmy.ml, photos@lemmy.world, analogphotography@lemmy.world,
                 astrophotography@lemmy.world, wildlifephotography@lemmy.world]
 editorial:
+  enabled: false
   # Photo news sites' own roundups of viral and funny posts. These sites do not show engagement numbers.
   feeds:
     PetaPixel: https://petapixel.com/feed/

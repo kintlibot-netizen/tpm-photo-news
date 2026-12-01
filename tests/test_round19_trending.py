@@ -104,6 +104,7 @@ def test_a_broken_source_never_stops_the_others(config):
     def works(session, config, since):
         return [idea("My camera settings for the aurora, step by step", likes=900, images=3)]
 
+    config = dict(config, bluesky={"enabled": True}, mastodon={"enabled": True})
     result = trending.collect(config, NOW, session=object(), sources=(("Bluesky", works), ("Mastodon", broken)))
     assert [s["ok"] for s in result["sources"]] == [True, False]
     assert len(result["items"]) == 1 and result["items"][0]["carousel"] is True
@@ -175,3 +176,21 @@ def test_the_daily_job_uses_no_secret_and_sends_no_slack_message():
     for path in ("config/trending.yaml", "docs/trending.md", "src/trending.py", ".github/workflows/trending.yml",
                  "data/trending/reference.json", "data/trending/status.json"):
         assert not any(d in (ROOT / path).read_text(encoding="utf-8") for d in DASHES), path
+
+
+def test_open_platform_collectors_are_off_and_the_job_is_manual_only(config):
+    # Dec 2 2026, Kint: "what you provided are all flops!". Nothing is fetched from Bluesky, Mastodon, Lemmy or feeds.
+    for key in ("bluesky", "mastodon", "lemmy", "editorial"):
+        assert config[key]["enabled"] is False, key
+    calls = []
+
+    def fetch(session, config, since):
+        calls.append(1)
+        return []
+
+    result = trending.collect(config, NOW, session=object(),
+                              sources=tuple((name, fetch) for name, _ in trending.SOURCES))
+    assert calls == [] and result["items"] == [] and all(s.get("off") for s in result["sources"])
+    workflow = (ROOT / ".github" / "workflows" / "trending.yml").read_text(encoding="utf-8")
+    assert "schedule:" not in workflow and "cron:" not in workflow and "workflow_dispatch:" in workflow
+    assert json.loads((ROOT / "data" / "trending" / "latest.json").read_text(encoding="utf-8"))["items"] == []

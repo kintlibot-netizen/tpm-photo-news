@@ -7,10 +7,8 @@
 name: TPM trending ideas
 
 on:
-  schedule:
-    # Every day at 6:41 AM Manila time (22:41 UTC). A second time 6 hours later in case GitHub skips the first.
-    - cron: "41 22 * * *"
-    - cron: "41 4 * * *"
+  # Manual only since Dec 2 2026: Kint rejected the open platform results, every collector is turned off in
+  # config/trending.yaml, and the page shows hand-curated entries (data/trending/curated.json). No schedule.
   workflow_dispatch:
 
 concurrency:

@@ -225,6 +225,7 @@ def editorial(session, config: dict, since: datetime) -> list[dict]:
     return out
 
 
+SOURCE_KEYS = {"Bluesky": "bluesky", "Mastodon": "mastodon", "Lemmy": "lemmy", "Editorial roundups": "editorial"}
 SOURCES = (("Bluesky", bluesky), ("Mastodon", mastodon), ("Lemmy", lemmy), ("Editorial roundups", editorial))
 
 
@@ -337,6 +338,9 @@ def collect(config: dict, now: datetime | None = None, session=None, sources=SOU
     since = now - timedelta(days=int(config.get("days", 7)))
     raw, report = [], []
     for name, fetch in sources:
+        if (config.get(SOURCE_KEYS.get(name, "")) or {}).get("enabled", True) is False:
+            report.append({"name": name, "ok": True, "fetched": 0, "off": True})
+            continue  # turned off in config/trending.yaml
         try:
             got = fetch(session, config, since)
             raw += got
