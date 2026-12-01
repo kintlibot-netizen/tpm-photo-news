@@ -1,5 +1,5 @@
 {
- "note": "Hand-picked public Facebook posts for TPM remake ideas. Numbers are exactly as Facebook showed them on the day in source_label; date_text is Facebook's own wording (blank when not shown). To add one, copy an item, give it a new id, and run: python src/trending.py check. Ideas only: TPM remakes use our own photos, never theirs.",
+ "note": "Hand-picked public Facebook and X posts for TPM remake ideas. Numbers are exactly as the source showed them on the day in source_label; date_text is the source's own wording (blank when not shown). To add one, copy an item, give it a new id, and run: python src/trending.py check. Ideas only: TPM remakes use our own photos, never theirs. X posts: likes are stored as reactions, reposts as shares, replies as comments, plus quotes.",
  "items": [
   {
    "id": "facebook-658350616569266",
@@ -207,6 +207,165 @@
    "remake": "TPM Busy Season in 5 Slides carousel: David's real busy season told as relatable moments (inbox, coffee, editing at 2 AM, backup drives, the thank you message), each with his own photo. High shares for its size, so the format travels.",
    "carousel": true,
    "images": 5
+  },
+  {
+   "id": "x-2127016320965509577",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@noorielova",
+   "title": "My go to iPhone edit lately (exact slider values)",
+   "summary": "Settings recipe post: one real before/after photo plus the exact slider numbers people can copy, which is why it was bookmarked 27,919 times. Engagement may be boosted; use the concept only.",
+   "url": "https://x.com/noorielova/status/2127016320965509577",
+   "date_text": "Nov 29, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "26097",
+    "comments": "19",
+    "shares": "5344",
+    "quotes": "122"
+   },
+   "remake": "TPM Copy My Edit carousel: slide 1 David's photo before and after, then one slide per adjustment group (light, color, detail) with his exact values, last slide 'save this for your next edit'.",
+   "carousel": true,
+   "images": 2
+  },
+  {
+   "id": "x-1669160550956253185",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@historyinmemes",
+   "title": "A 1900 mirror selfie and the $1 Kodak Brownie",
+   "summary": "Camera history hook: 'selfies are older than you think', using one vintage photo and a short history of the $1 Kodak Brownie. Verify every fact with museum or Kodak sources before remaking.",
+   "url": "https://x.com/historyinmemes/status/1669160550956253185",
+   "date_text": "Jun 15, 2023 (older)",
+   "category": "Gear & Cameras",
+   "engagement": {
+    "reactions": "20566",
+    "comments": "335",
+    "shares": "2177",
+    "quotes": "186"
+   },
+   "remake": "TPM Selfies Are Older Than You Think carousel: 1839 Robert Cornelius, 1900 Kodak Brownie, then today, using public domain museum images and facts checked against Kodak and museum pages, last slide David's own self portrait.",
+   "carousel": false,
+   "images": 1
+  },
+  {
+   "id": "x-1841932890952892768",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@historyinmemes",
+   "title": "The oldest known photograph of a person (Paris, 1838)",
+   "summary": "Photography history fact with a twist: the street looks empty because of a long exposure, except for one man who stood still. Verify every fact with museum or Kodak sources before remaking.",
+   "url": "https://x.com/historyinmemes/status/1841932890952892768",
+   "date_text": "Oct 4, 2024 (older)",
+   "category": "Inspiration",
+   "engagement": {
+    "reactions": "10868",
+    "comments": "176",
+    "shares": "1351",
+    "quotes": "104"
+   },
+   "remake": "TPM Photography Firsts carousel slide set: the 1838 street, why long exposure erased the crowd, then David's own long exposure of a busy street that turns empty, with his settings.",
+   "carousel": false,
+   "images": 1
+  },
+  {
+   "id": "x-2010421332987482578",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@Rainmaker1973",
+   "title": "Horse photobombs a maternity shoot",
+   "summary": "Expectation vs reality photoshoot: the plan was a calm maternity session, the reality was a horse stealing every frame.",
+   "url": "https://x.com/Rainmaker1973/status/2010421332987482578",
+   "date_text": "Jan 12, 2026",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "6874",
+    "comments": "144",
+    "shares": "959",
+    "quotes": "70"
+   },
+   "remake": "TPM Expectation vs Reality carousel: slide 1 the planned shot, then David's real outtakes where a pet, the wind or a kid stole the show, ending with the final keeper and 'tag someone whose shoot went like this'.",
+   "carousel": false,
+   "images": 1
+  },
+  {
+   "id": "x-2122595096499777626",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@noorielova",
+   "title": "My go to color grading recipes (5 images)",
+   "summary": "Multi-recipe carousel: each slide a named look with its exact slider values, built to be saved. Engagement may be boosted; use the concept only.",
+   "url": "https://x.com/noorielova/status/2122595096499777626",
+   "date_text": "Nov 17, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "2971",
+    "comments": "2",
+    "shares": "662",
+    "quotes": "9"
+   },
+   "remake": "TPM 3 Looks, 1 Photo carousel: the same David photo graded three ways (warm, natural, film), one slide per look with the exact Lightroom values, last slide asks which one people prefer.",
+   "carousel": true,
+   "images": 5
+  },
+  {
+   "id": "x-1524113965415952384",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@HarrisHeller",
+   "title": "The shot vs how it was taken vs how how it was taken was taken",
+   "summary": "Layered behind the scenes reveal: the final shot, the setup, and the setup of the setup.",
+   "url": "https://x.com/HarrisHeller/status/1524113965415952384",
+   "date_text": "May 11, 2022 (older)",
+   "category": "Funny/Memes",
+   "engagement": {
+    "reactions": "1917",
+    "comments": "24",
+    "shares": "28",
+    "quotes": "2"
+   },
+   "remake": "TPM The Shot vs The Setup carousel: David's final image, then his BTS setup, then a wider BTS of the whole crew, one reveal per slide, ending with the lighting diagram.",
+   "carousel": true,
+   "images": 3
+  },
+  {
+   "id": "x-1967209214905909734",
+   "platform": "X",
+   "source_label": "X API, checked Dec 2, 2026",
+   "creator": "@Rainmaker1973",
+   "title": "Best iPhone camera settings for 4K quality",
+   "summary": "Settings screenshot cheat sheet: the real phone settings menu with the toggles to turn on, saved 2,065 times.",
+   "url": "https://x.com/Rainmaker1973/status/1967209214905909734",
+   "date_text": "Sep 14, 2025 (older)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "1370",
+    "comments": "21",
+    "shares": "116",
+    "quotes": "3"
+   },
+   "remake": "TPM Phone Camera Settings Cheat Sheet carousel: real screenshots of each Settings, Camera screen with numbered callouts, checked against Apple's own support pages, one setting per slide.",
+   "carousel": false,
+   "images": 1
+  },
+  {
+   "id": "facebook-greenlabel2016-20250525",
+   "platform": "Facebook",
+   "source_label": "Facebook, checked Dec 2, 2026",
+   "creator": "Green Label",
+   "title": "Free preset + 4-light grad portrait setup",
+   "summary": "A 7 image carousel from a studio portrait photographer: a before and after graduation portrait, Lightroom preset slider screenshots, and a 4 light setup (main softbox, fill, background light, hair light beauty dish). Gear: Sony a7 III and Sigma 85mm.",
+   "url": "https://www.facebook.com/greenlabel2016/posts/pfbid027H7UVZDh8tjwH8gaiQgLfV5zQrTfeLQu9vkHQ8FeCcR7Sijyo3kwzp3oihUwwbKpl",
+   "date_text": "May 25, 2025",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "461",
+    "comments": "76",
+    "shares": "240"
+   },
+   "remake": "TPM Lighting Setup + Settings carousel: open with a before and after of David's own portrait, then one slide per light with its placement and gear, then his editing settings, and end with a comment call to action (ask people which light they want explained next).",
+   "carousel": true,
+   "images": 7
   }
  ]
 }

@@ -203,8 +203,8 @@ CURATED_PATH = ROOT / "data" / "trending" / "curated.json"
 
 
 def test_curated_posts_are_the_twelve_facebook_finds_with_numbers_as_facebook_showed_them(config):
-    items = trending.load_curated()
-    assert len(items) == 12 and trending.check_curated(items, config) == []
+    assert trending.check_curated(trending.load_curated(), config) == []
+    items = [i for i in trending.load_curated() if i["platform"] == "Facebook"][:12]
     assert all(i["platform"] == "Facebook" and i["source_label"] == "Facebook, checked Dec 2, 2026" for i in items)
     assert all(i["url"].startswith("https://www.facebook.com/photo/?fbid=") for i in items)
     first = items[0]
@@ -248,3 +248,44 @@ def test_a_bad_curated_item_is_reported(config):
     problems = " | ".join(trending.check_curated(bad, config))
     for words in ("used twice", "https://", "unknown category", '"many"', "remake is missing"):
         assert words in problems
+
+
+X_KEPT = {"2127016320965509577": "noorielova", "1669160550956253185": "historyinmemes",
+          "1841932890952892768": "historyinmemes", "2010421332987482578": "Rainmaker1973",
+          "2122595096499777626": "noorielova", "1524113965415952384": "HarrisHeller",
+          "1967209214905909734": "Rainmaker1973"}
+
+
+def test_the_seven_chosen_x_posts_keep_exact_numbers_and_their_warnings(config):
+    xs = {i["id"][2:]: i for i in trending.load_curated() if i["platform"] == "X"}
+    assert set(xs) == set(X_KEPT)
+    for status, handle in X_KEPT.items():
+        item = xs[status]
+        assert item["url"] == f"https://x.com/{handle}/status/{status}"
+        assert set(item) <= set(trending.CURATED_FIELDS) | {"summary", "date_text", "carousel", "images"}
+    assert xs["2127016320965509577"]["engagement"] == {"reactions": "26097", "comments": "19", "shares": "5344",
+                                                        "quotes": "122"}
+    for status in ("2127016320965509577", "2122595096499777626"):
+        assert "Engagement may be boosted; use the concept only." in xs[status]["summary"]
+    for status in ("1669160550956253185", "1841932890952892768"):
+        assert "museum or Kodak sources" in xs[status]["summary"]
+    text = CURATED_PATH.read_text(encoding="utf-8")
+    for dropped in ("source_text", "image_note", "created_at", '"rank"', "elleyoon0", "FIFAWorldCup", "Kubrick"):
+        assert dropped not in text
+
+
+def test_x_cards_use_x_words_and_sort_with_the_facebook_posts():
+    html = trending.panel()
+    assert "26097 likes \u00b7 19 replies \u00b7 5344 reposts \u00b7 122 quotes (X API, checked Dec 2, 2026)" in html
+    assert html.index("tpm-facebook-calories") < html.index("facebook-658350616569266") < html.index(
+        "x-2127016320965509577") < html.index("facebook-1108983236957430")
+    assert "pbs.twimg.com" not in html and "<img" not in html and "never another photographer" in html
+
+
+def test_green_label_lighting_carousel_is_added_with_its_numbers():
+    item = [i for i in trending.load_curated() if i["creator"] == "Green Label"]
+    assert len(item) == 1 and item[0]["engagement"] == {"reactions": "461", "comments": "76", "shares": "240"}
+    assert item[0]["url"].startswith("https://www.facebook.com/greenlabel2016/posts/pfbid027H7UVZ")
+    assert item[0]["date_text"] == "May 25, 2025" and item[0]["images"] == 7
+    assert len([i for i in trending.load_curated() if i["platform"] == "Facebook"]) == 13
+    assert "Carousel: 7 images" in trending.panel()

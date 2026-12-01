@@ -31,6 +31,9 @@ Grok finds these in Kint's signed-in Facebook and adds them by hand. Each item h
 | `remake` | A specific TPM remake idea, made with David's own photos |
 | `top_performer`, `carousel`, `images` | Optional: TPM's own top post, and a known carousel with its image count |
 
+X posts (added Dec 2 2026 from Grok's X search) use the same keys so one sort works: likes go in `reactions`,
+reposts in `shares`, replies in `comments`, plus `quotes`. Their cards show X's own words (likes, reposts, replies).
+
 After adding one, run `python src/trending.py check` (it lists any problem, such as a missing field, a repeated id,
 an unknown category, an unreadable number or a dash). The page sorts by shares (`K` and `M` are read as thousands
 and millions for sorting only; the card shows the number as Facebook wrote it). Never copy or link a post's image.

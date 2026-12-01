@@ -450,8 +450,13 @@ def show_date(value) -> str:
     return moment.astimezone(MANILA).strftime("%b %d, %Y") if moment else ""
 
 
-def engagement_text(engagement: dict) -> str:
-    parts = [f"{v} {k}" for k, v in (engagement or {}).items() if v not in (None, "")]
+# X posts are stored with Facebook's keys so one sort works for both; the card shows X's own words.
+X_WORDS = {"reactions": "likes", "shares": "reposts", "comments": "replies"}
+
+
+def engagement_text(engagement: dict, platform: str = "") -> str:
+    words = X_WORDS if platform == "X" else {}
+    parts = [f"{v} {words.get(k, k)}" for k, v in (engagement or {}).items() if v not in (None, "")]
     return " \u00b7 ".join(parts) if parts else "Engagement not shown by the source"
 
 
@@ -481,7 +486,7 @@ def card(item: dict, status: str, reference: bool = False) -> str:
     when = clean(item.get("date_text")) or show_date(item.get("date"))
     meta = " \u00b7 ".join(x for x in (esc(item.get("creator")), esc(when)) if x)
     label = clean(item.get("source_label"))
-    eng = engagement_text(item.get("engagement")) + (f" ({label})" if label else "")
+    eng = engagement_text(item.get("engagement"), item.get("platform", "")) + (f" ({label})" if label else "")
     sort = "".join(f' data-{k}="{number(item, k):g}"' for k in ("shares", "reactions", "comments"))
     summary = clean(item.get("summary"))
     summary_html = f'<p class="tr-sum">{esc(summary)}</p>' if summary and summary != title else ""
