@@ -338,6 +338,66 @@
    "carousel": true,
    "images": 13,
    "images_approx": true
+  },
+  {
+   "id": "instagram-DYVNJ3-jDeH",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@richthaiphotography (Fujifilm collab)",
+   "title": "How to paint using your camera",
+   "summary": "Slow shutter ICM (intentional camera movement) flower photos with step by step settings: 1/15s, a higher aperture, burst mode.",
+   "url": "https://www.instagram.com/p/DYVNJ3-jDeH/",
+   "date_text": "May 15, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "33.1K",
+    "comments": "201",
+    "shares": "1K"
+   },
+   "remake": "TPM Paint With Your Camera carousel: David's own ICM photos, one slide per step (1/15s, stop down the aperture, burst mode, move the camera), his exact settings on each, ending with his favourite frame and 'try this on your next walk'.",
+   "carousel": true,
+   "images": 12,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DX97dFXCrw4",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@hadi4lens",
+   "title": "Exposure basics: aperture, shutter speed, ISO",
+   "summary": "A short exposure triangle carousel: aperture, shutter speed and ISO.",
+   "url": "https://www.instagram.com/p/DX97dFXCrw4/",
+   "date_text": "about 29 weeks (as of Dec 2, 2026)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "8.5K",
+    "comments": "47",
+    "shares": "422"
+   },
+   "remake": "TPM Exposure Basics in 4 Slides carousel: one slide each for aperture, shutter speed and ISO, each shown with one of David's photos and the setting he used, last slide how the three work together.",
+   "carousel": true,
+   "images": 4,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DgGudB6HbuJ",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@aderizky",
+   "title": "5 rules of photography from 10 years of street photography in Jakarta",
+   "summary": "A street photographer's 5 rules learned over 10 years of shooting in Jakarta.",
+   "url": "https://www.instagram.com/p/DgGudB6HbuJ/",
+   "date_text": "about 1 week (as of Dec 2, 2026)",
+   "category": "Photographer Experiences",
+   "engagement": {
+    "reactions": "5K",
+    "comments": "94",
+    "shares": "782"
+   },
+   "remake": "TPM 5 Rules From Years Behind the Camera carousel: David's own 5 rules from his years of shooting, one per slide with the photo that taught him each rule, ending with 'what rule would you add?'",
+   "carousel": true,
+   "images": 7,
+   "images_approx": true
   }
  ]
 }

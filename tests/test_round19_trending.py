@@ -285,6 +285,8 @@ INSTAGRAM = {  # shortcode: (likes, comments, reposts, approx slides)
     "DeKE5tan9OX": ("18.8K", "214", "990", 13), "DbW88ENkQ7W": ("18.5K", "134", "2.4K", 6),
     "DgNF4lLEcuW": ("15.1K", "224", "345", 20), "DYhAGpXk_aN": ("8.2K", "55", "328", 11),
     "DUWERLpkrha": ("5.9K", "342", "317", 9), "DOTRQyGEroL": ("5.3K", "44", "79", 13),
+    "DYVNJ3-jDeH": ("33.1K", "201", "1K", 12), "DX97dFXCrw4": ("8.5K", "47", "422", 4),
+    "DgGudB6HbuJ": ("5K", "94", "782", 7),
 }
 
 
