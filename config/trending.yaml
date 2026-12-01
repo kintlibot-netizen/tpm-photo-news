@@ -1,0 +1,107 @@
+# Trending ideas (src/trending.py): popular public photography posts that TPM can remake with its own images.
+# Read by the daily GitHub Actions job (.github/workflows/trending.yml) and by the dashboard. Plain words only,
+# so Kint, Grok or Claude Code can edit it. No logins, no API keys: every source here is public.
+
+days: 7            # only posts from the last 7 days
+keep: 40           # at most this many ideas on the page
+min_score: 40      # an idea under 40 points (see src/trending.py score()) is left off the page
+per_creator: 2     # at most 2 ideas from the same creator, so one account cannot fill the page
+inspiration_weight: 0.75  # plain photo shares score x0.75, so ideas TPM can turn into carousels rise
+inspiration_share: 0.3  # plain photo shares fill at most 30% of the page; the rest are remakable ideas
+
+# Sources that really work without a login (checked Dec 1 2026). See docs/trending.md for the ones ruled out.
+bluesky:
+  # Public search (api.bsky.app, the same search the Bluesky app uses). Sorted by top posts.
+  min_likes: 25
+  queries:
+    - camera settings
+    - photography tips
+    - photography tip
+    - photographer life
+    - photography meme
+    - photography funny
+    - my camera
+    - new lens
+    - camera gear
+    - lightroom
+    - astrophotography
+    - bird photography
+    - landscape photography
+    - wildlife photography
+    - street photography
+    - portrait photography
+    - film photography
+    - food photography
+    - studio lighting
+    - aurora photo
+mastodon:
+  # Public trending posts and hashtag timelines. Numbers are the ones the instance shows on its own page.
+  min_favourites: 15
+  instances: [mastodon.social]
+  tags: [photography, photographytips, photographer, camera, lightroom, astrophotography, birdphotography,
+         landscapephotography, wildlifephotography, filmphotography]
+lemmy:
+  # Public photography communities, top posts of the week.
+  min_score: 60
+  instance: lemmy.world
+  communities: [photography@lemmy.world, photography@lemmy.ml, photos@lemmy.world, analogphotography@lemmy.world,
+                astrophotography@lemmy.world, wildlifephotography@lemmy.world]
+editorial:
+  # Photo news sites' own roundups of viral and funny posts. These sites do not show engagement numbers.
+  feeds:
+    PetaPixel: https://petapixel.com/feed/
+    Fstoppers: https://fstoppers.com/feed
+    DIY Photography: https://www.diyphotography.net/feed/
+    Bored Panda: https://www.boredpanda.com/feed/
+  # An article is kept only when its headline reads like a viral, funny, list or how-to piece.
+  words: [viral, went viral, goes viral, funny, hilarious, meme, memes, joke, jokes, tips, tip, mistakes, hacks,
+          hack, how to, beginners, cheat sheet, settings, things, reasons, photographers share, photographers who,
+          people share, photos that, behind the scenes, before and after, expectation, reality, struggle]
+
+# A post must mention photography (one of these words), and must not hit any word in "exclude".
+photo_words: [photo, photos, photograph, photography, photographer, photographers, camera, cameras, lens, lenses,
+              shutter, aperture, iso, exposure, focal length, f/, mm, lightroom, photoshop, raw, mirrorless, dslr,
+              tripod, flash, bokeh, composition, golden hour, long exposure, astrophotography, milky way, aurora,
+              canon, nikon, sony, fujifilm, fuji, leica, panasonic, lumix, om system, olympus, sigma, tamron,
+              ricoh, pentax, hasselblad, gopro, dji, film, 35mm, portrait, landscape, wildlife, birding, studio]
+exclude: [nsfw, nude, nudes, nudity, boudoir, porn, onlyfans, sexy, lingerie, gore, blood,
+          trump, biden, election, democrat, republican, israel, gaza, palestine, ukraine, russia, war, protest,
+          ice raid, immigration, politics, political, maga, rumor, rumors, rumour, leaked, leak, giveaway, crypto,
+          nft, for sale, discount code, promo code, ai generated, ai art, midjourney, stable diffusion,
+          video game, gta, efootball, phone wallpaper, iphone wallpaper, ps vita, playstation, nintendo, xbox,
+          gaming, in-game, screenshot, camera roll, tits, boobs, butt, horny, xenoblade, fanart, fan art, commission, commissions, fuck, fucking, shit]
+# A creator whose handle contains one of these is left out too (the handle shows on the card).
+exclude_in_handle: [fuck, shit, porn, nsfw, sex, nude, onlyfans]
+
+# Categories, checked in this order. The first one that matches wins; "Inspiration" (plain photo shares) is the
+# fallback. "words" count anywhere in the post; "title_words" only in its first line, because many photo shares end
+# with the camera and settings used ("Nikon Z8, 500mm, ISO 800"), which does not make them a gear or settings post.
+categories:
+  - name: Funny/Memes
+    words: [meme, memes, funny, lol, lmao, joke, jokes, hilarious, when you, me when, nobody, every photographer,
+            expectation, reality, 0 calories, calories, starter pack, pov, be like, accidentally]
+  - name: Settings/How-to
+    words: [camera settings, my settings, how to, how i shot, tip, tips, tutorial, guide, cheat sheet, explained,
+            beginners, histogram, metering, white balance, focus mode, step by step, should have been shooting]
+    title_words: [settings, aperture, shutter speed, iso, exposure]
+  - name: Gear & Cameras
+    words: [new lens, new camera, lens day, unboxing, camera bag, my gear, my kit, bought a, just got a, upgrade]
+    title_words: [lens, lenses, mirrorless, dslr, tripod, canon, nikon, sony, fujifilm, leica, sigma, tamron,
+                  lumix]
+  - name: Business of Photography
+    words: [client, clients, pricing, price my, invoice, photography business, booking, wedding season, contract,
+            portfolio, marketing, instagram algorithm, side hustle, full time photographer, paid work]
+  - name: Photographer Experiences
+    words: [years ago, first time, i learned, lesson, my mistake, i finally, finally went, after years,
+            behind the scenes, bts, my journey, my first, i quit, i started, confession, i had the best day]
+  - name: Inspiration
+    words: []
+
+# The "TPM remake idea" line for each category (template text; it never invents facts about the post).
+remake:
+  Funny/Memes: Remake the joke as a TPM carousel with our own photos or official product images, one punchline per slide.
+  Settings/How-to: Turn it into a step by step TPM settings carousel with our own example photos and the exact settings on each slide.
+  Gear & Cameras: Make a TPM gear carousel with official product images and the facts from the brand's own page.
+  Business of Photography: Make a TPM tips carousel for photographers who want paid work, one tip per slide, from our mentors' experience.
+  Photographer Experiences: Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos.
+  Inspiration: Make a TPM "how it was shot" carousel with a mentor's own photo of the same kind of scene and the settings used.

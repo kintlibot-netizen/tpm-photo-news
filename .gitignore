@@ -16,6 +16,8 @@ __pycache__/
 data/*
 # The Inspiration boards are hand made reference data the cloud page needs (link only, no images)
 !data/inspiration/
+# Trending ideas (src/trending.py): the daily results, TPM's reference posts and Kint's statuses (text and links only)
+!data/trending/
 output/
 dashboard/
 *.log

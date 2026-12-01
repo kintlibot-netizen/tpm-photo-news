@@ -40,6 +40,7 @@ import dashboard_assets
 import dedupe
 import downloads
 import inspiration
+import trending
 import runlog
 import schedule_info
 from dashboard_assets import icon
@@ -55,7 +56,8 @@ REVIEW_ACCOUNTS = [("tpm-facebook", "TPM Facebook"), ("tpm-instagram", "TPM Inst
                    ("david-facebook", "David Facebook")]
 # The sidebar. The carousels to review come first: that is the home page of Kint's page and David's copy.
 PAGES = [("review", "Carousels", "carousels"), ("news", "Photo news", "stories"),
-         ("inspiration", "Inspiration", "image"), ("system", "System", "activity"),
+         ("inspiration", "Inspiration", "image"), ("trending", "Trending ideas", "trend"),
+         ("system", "System", "activity"),
          ("how", "How it works", "how")]
 SHARE_NOTE = "Read only copy. To approve a carousel, tell Kint."
 HEALTHY_HOURS = 2
@@ -960,14 +962,29 @@ RULES = [
 ]
 
 
+# The Trending ideas page (src/trending.py, config/trending.yaml, docs/trending.md), in plain words.
+TRENDING_HOW = [
+    "Once a day the cloud searches public photography posts from the last 7 days on Bluesky, Mastodon and Lemmy, "
+    "and the photo sites' roundups of viral posts. No login and no API key are used.",
+    "Each idea keeps its real link, creator, date and numbers exactly as the source shows them. A number the source "
+    "does not show stays blank.",
+    "Ideas are scored by engagement for their age, compared with other posts on the same platform. Carousel-like "
+    "posts (2 or more images) and list posts get a bonus.",
+    "Facebook, Instagram, Threads and X have no public search the daily job can use, so they are not searched.",
+    "Ideas only: TPM remakes use our own photos or official brand images, never another photographer's photo.",
+]
+
+
 def how_panel() -> str:
     steps = "".join(
         f'<li class="step"><span class="step-n">{n}</span><span class="step-ic">{icon(name)}</span>'
         f'<h3>{esc(title)}</h3><p>{esc(text)}</p></li>'
         for n, (name, title, text) in enumerate(HOW_IT_WORKS, 1))
     rules = "".join(f'<li>{icon("check")}<span>{esc(rule)}</span></li>' for rule in RULES)
+    trend = "".join(f'<li>{icon("check")}<span>{esc(line)}</span></li>' for line in TRENDING_HOW)
     return (f'<ol class="steps">{steps}</ol>'
-            + panel("The rules that never change", f'<ul class="rules">{rules}</ul>'))
+            + panel("The rules that never change", f'<ul class="rules">{rules}</ul>')
+            + panel("Trending ideas", f'<ul class="rules">{trend}</ul>'))
 
 
 def render_page(data: dict, stories: list[dict], numbers: dict,
@@ -1016,13 +1033,17 @@ def render_page(data: dict, stories: list[dict], numbers: dict,
         "inspiration": (page_head("Inspiration", "Standout photos from official sources, credited to the photographers, "
                                   "with the lesson and a TPM content idea. Links only, no images copied.")
                         + inspiration.panel()),
+        "trending": (page_head("Trending ideas", "Popular public photography posts from the last week that TPM can "
+                               "remake as its own carousels. Kept apart from the carousels and the photo news.")
+                     + trending.panel()),
         "system": (page_head("System", "Is the watcher running, and are the news feeds working.")
                    + system_panel(feeds_cfg, latest, data["feeds"], rules, next_text, now)),
         "how": page_head("How it works", "From a photo news story to a carousel ready to post, in four steps.")
                + how_panel(),
     }
     home = "review"
-    badges = {"review": len(cards), "news": sum(1 for s in news if s["status"] == runlog.ALERTED)}
+    badges = {"review": len(cards), "news": sum(1 for s in news if s["status"] == runlog.ALERTED),
+              "trending": trending.count(trending.load()[0])}
     nav = "".join(
         f'<button type="button" data-nav="{key}" data-label="{esc(label)}"'
         f'{" aria-current=" + chr(34) + "page" + chr(34) if key == home else ""}>{icon(ico)}<span>{esc(label)}</span>'
@@ -1082,7 +1103,7 @@ def render_page(data: dict, stories: list[dict], numbers: dict,
         "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; "
         f"script-src 'unsafe-inline'; connect-src {connect}; img-src data: file: 'self'; font-src data:; "
         "base-uri 'none'; form-action 'none'\">"
-        "<title>TPM Photo News</title><style>" + font_css + dashboard_assets.CSS + inspiration.CSS + "</style></head>"
+        "<title>TPM Photo News</title><style>" + font_css + dashboard_assets.CSS + inspiration.CSS + trending.CSS + "</style></head>"
         f'<body data-mode="{mode}" data-home="{home}"><div class="app">' + sidebar
         + '<div class="main">' + topbar + banner
         + f'<div class="content">{sections}</div></div></div>'

@@ -37,6 +37,7 @@ _PATHS = {
     "stories": '<path d="M4 6h16M4 12h16M4 18h10"/>',
     "carousels": '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M19 7v10M22 9v6"/>',
     "activity": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    "trend": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     "sources": '<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/>',
     "how": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/>',
     "download": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',

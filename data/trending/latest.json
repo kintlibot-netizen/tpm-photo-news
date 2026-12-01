@@ -1,0 +1,754 @@
+{
+ "generated_at": "2026-12-01T15:45:43+00:00",
+ "window_days": 7,
+ "sources": [
+  {
+   "name": "Bluesky",
+   "ok": true,
+   "fetched": 1001,
+   "kept": 27,
+   "left_out": {
+    "not enough engagement": 637,
+    "older than the window": 1,
+    "excluded word": 9,
+    "not about photography": 32,
+    "no public link": 1,
+    "excluded word in the handle": 2
+   }
+  },
+  {
+   "name": "Mastodon",
+   "ok": true,
+   "fetched": 1280,
+   "kept": 4,
+   "left_out": {
+    "not about photography": 61,
+    "excluded word": 17,
+    "excluded word in the handle": 1,
+    "not enough engagement": 632,
+    "marked sensitive or not in English": 161,
+    "older than the window": 326
+   }
+  },
+  {
+   "name": "Lemmy",
+   "ok": true,
+   "fetched": 30,
+   "kept": 1,
+   "left_out": {
+    "too little to remake": 1,
+    "not about photography": 5,
+    "not enough engagement": 21
+   }
+  },
+  {
+   "name": "Editorial roundups",
+   "ok": true,
+   "fetched": 6,
+   "kept": 0,
+   "left_out": {
+    "not about photography": 3
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "bluesky-3n3ho4yizvs2m",
+   "platform": "Bluesky",
+   "creator": "@mouthyrenegade.bsky.social",
+   "title": "I finally went out yesterday to do more wildlife photography. This is the first Hooded Merganser I've photographed. I also love the water...",
+   "summary": "I finally went out yesterday to do more wildlife photography. This is the first Hooded Merganser I've photographed. I also love the water's coloring.",
+   "url": "https://bsky.app/profile/mouthyrenegade.bsky.social/post/3n3ho4yizvs2m",
+   "date": "2026-11-29T16:45:38.633Z",
+   "engagement": {
+    "likes": 855,
+    "reposts": 68,
+    "replies": 20,
+    "quotes": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 98,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
+  },
+  {
+   "id": "mastodon-mastodon.social-117710469138472862",
+   "platform": "Mastodon",
+   "creator": "@Welshgrumpygit@toot.wales",
+   "title": "A favourite picture of mine, taken exactly 3 years ago, at sunrise on a cold frosty day. The Afon Ewenni / River Ewenny at Ogmore Castle....",
+   "summary": "A favourite picture of mine, taken exactly 3 years ago, at sunrise on a cold frosty day. The Afon Ewenni / River Ewenny at Ogmore Castle. Wishing the weather was more like that today!\n # DailyPhoto # Landscape # LandscapePhotography # Sunrise # Cymru # Wales",
+   "url": "https://mastodon.social/@Welshgrumpygit@toot.wales/117710469138472862",
+   "date": "2026-12-01T10:00:16.000Z",
+   "engagement": {
+    "favourites": 30,
+    "boosts": 10,
+    "replies": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 87,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
+  },
+  {
+   "id": "bluesky-3n3a6ivzrec2e",
+   "platform": "Bluesky",
+   "creator": "@tymorrowland.bsky.social",
+   "title": "i accidentally took this while trying to set up my camera and thought yall would still like it lmao",
+   "summary": "i accidentally took this while trying to set up my camera and thought yall would still like it lmao",
+   "url": "https://bsky.app/profile/tymorrowland.bsky.social/post/3n3a6ivzrec2e",
+   "date": "2026-11-26T17:17:20.667Z",
+   "engagement": {
+    "likes": 430,
+    "reposts": 44,
+    "replies": 16,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Funny/Memes",
+   "score": 86,
+   "remake": "Remake the joke as a TPM carousel with our own photos or official product images, one punchline per slide."
+  },
+  {
+   "id": "bluesky-3n3b7sriyzk2g",
+   "platform": "Bluesky",
+   "creator": "@jonathanfoodie.bsky.social",
+   "title": "At an 500 ISO at Golden Hour, i should have been shooting faster than 1/1000, but i think i like the wing tip blur and sense of motion. You?",
+   "summary": "At an 500 ISO at Golden Hour, i should have been shooting faster than 1/1000, but i think i like the wing tip blur and sense of motion. You?\n\nAnother #Harrier\n#birdsinflight #birding #birdphotography #pnw #birdwatching #birdsofprey #photography #eastcoastkin ##wildlife #nature #wildlifephotography",
+   "url": "https://bsky.app/profile/jonathanfoodie.bsky.social/post/3n3b7sriyzk2g",
+   "date": "2026-11-27T03:13:24.950Z",
+   "engagement": {
+    "likes": 321,
+    "reposts": 25,
+    "replies": 14,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Settings/How-to",
+   "score": 79,
+   "remake": "Turn it into a step by step TPM settings carousel with our own example photos and the exact settings on each slide."
+  },
+  {
+   "id": "bluesky-3n3fdgavll22e",
+   "platform": "Bluesky",
+   "creator": "@chuck4242.bsky.social",
+   "title": "New lens day! Just got a copy of Canon's RF 45mm f1.2 and of course had to test it out on my dog Ivy. Very similar look to what I get fro...",
+   "summary": "New lens day! Just got a copy of Canon's RF 45mm f1.2 and of course had to test it out on my dog Ivy. Very similar look to what I get from my 200mm f/2. \n\n#Mammals #Animals #Dogs #Cute #Photography #Pets #Photos #Photo #ECK",
+   "url": "https://bsky.app/profile/chuck4242.bsky.social/post/3n3fdgavll22e",
+   "date": "2026-11-28T18:28:38.735Z",
+   "engagement": {
+    "likes": 243,
+    "reposts": 13,
+    "replies": 3,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 77,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
+   "id": "mastodon-mastodon.social-117686010106760132",
+   "platform": "Mastodon",
+   "creator": "@canyakker@mas.to",
+   "title": "Another one waiting patiently for a handout (not from me - long lens photo): a Red Fox.",
+   "summary": "Another one waiting patiently for a handout (not from me - long lens photo): a Red Fox.\n # wildlife # fox # wildlifephotography",
+   "url": "https://mastodon.social/@canyakker@mas.to/117686010106760132",
+   "date": "2026-11-27T02:20:01.000Z",
+   "engagement": {
+    "favourites": 113,
+    "boosts": 49,
+    "replies": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 76,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
+   "id": "bluesky-3n3lia4tfss2v",
+   "platform": "Bluesky",
+   "creator": "@kafkaesque2024.bsky.social",
+   "title": "I had the best day! 💃🎉 Went downtown w/ my new TTArtisan ultra-wide 10mmf/2 lens (& my fav. Sigma lens 👇); took crazy fun photos inside &...",
+   "summary": "I had the best day! 💃🎉 Went downtown w/ my new TTArtisan ultra-wide 10mmf/2 lens (& my fav. Sigma lens 👇); took crazy fun photos inside & outside skyscrapers; got Michelin-starred W. African cuisine (that I've been dying to try) at a food court (!); & got yelled at by power-hungry skyscraper cops! 😂",
+   "url": "https://bsky.app/profile/kafkaesque2024.bsky.social/post/3n3lia4tfss2v",
+   "date": "2026-12-01T05:10:40.339Z",
+   "engagement": {
+    "likes": 36,
+    "reposts": 2,
+    "replies": 8,
+    "quotes": 0
+   },
+   "images": 3,
+   "video": false,
+   "carousel": true,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 76,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
+   "id": "bluesky-3n3dtjf7fy22a",
+   "platform": "Bluesky",
+   "creator": "@contemprainn.bsky.social",
+   "title": "What fabulous Wildlife Photography 😍",
+   "summary": "What fabulous Wildlife Photography 😍",
+   "url": "https://bsky.app/profile/contemprainn.bsky.social/post/3n3dtjf7fy22a",
+   "date": "2026-11-28T04:11:24.377Z",
+   "engagement": {
+    "likes": 2040,
+    "reposts": 391,
+    "replies": 49,
+    "quotes": 20
+   },
+   "images": 0,
+   "video": true,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 75,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3iefdru7k2c",
+   "platform": "Bluesky",
+   "creator": "@leciamichelle.bsky.social",
+   "title": "An eastern bluebird zipping over a field. Taken last summer.",
+   "summary": "An eastern bluebird zipping over a field. Taken last summer.\n\n#birds\n#photography\n#birdsofbluesky",
+   "url": "https://bsky.app/profile/leciamichelle.bsky.social/post/3n3iefdru7k2c",
+   "date": "2026-11-29T23:24:01.222Z",
+   "engagement": {
+    "likes": 1369,
+    "reposts": 157,
+    "replies": 26,
+    "quotes": 6
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 75,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "mastodon-mastodon.social-117706470537803767",
+   "platform": "Mastodon",
+   "creator": "@robotwig@socel.net",
+   "title": "\"That one... when she looks at you, you can see she's working things out.\"",
+   "summary": "\"That one... when she looks at you, you can see she's working things out.\"\n All shot using real figures, lighting and miniatures \n # dinosaurs # jurassicpark # velociraptor # raptors # photography # nature # naturephotography # movies # scifi # miniatures # creativephotography # visualart # toyphoto",
+   "url": "https://mastodon.social/@robotwig@socel.net/117706470537803767",
+   "date": "2026-11-30T17:03:22.000Z",
+   "engagement": {
+    "favourites": 58,
+    "boosts": 25,
+    "replies": 2
+   },
+   "images": 2,
+   "video": false,
+   "carousel": true,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 75,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3cu6njlts2u",
+   "platform": "Bluesky",
+   "creator": "@catsofyore.bsky.social",
+   "title": "That tail! Photo from my collection, no date/info.",
+   "summary": "That tail! Photo from my collection, no date/info.",
+   "url": "https://bsky.app/profile/catsofyore.bsky.social/post/3n3cu6njlts2u",
+   "date": "2026-11-27T18:50:37.984Z",
+   "engagement": {
+    "likes": 2196,
+    "reposts": 132,
+    "replies": 36,
+    "quotes": 3
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 74,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3ai3olsik25",
+   "platform": "Bluesky",
+   "creator": "@leciamichelle.bsky.social",
+   "title": "A male indigo bunting. Taken this summer.",
+   "summary": "A male indigo bunting. Taken this summer.\n\n#birds\n#photography\n#birdsofbluesky",
+   "url": "https://bsky.app/profile/leciamichelle.bsky.social/post/3n3ai3olsik25",
+   "date": "2026-11-26T20:08:54.064Z",
+   "engagement": {
+    "likes": 1797,
+    "reposts": 208,
+    "replies": 19,
+    "quotes": 5
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 74,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3fetfzyuc2c",
+   "platform": "Bluesky",
+   "creator": "@catsofyore.bsky.social",
+   "title": "Define CINEMA with a photo.",
+   "summary": "Define CINEMA with a photo.",
+   "url": "https://bsky.app/profile/catsofyore.bsky.social/post/3n3fetfzyuc2c",
+   "date": "2026-11-28T18:53:54.132Z",
+   "engagement": {
+    "likes": 888,
+    "reposts": 64,
+    "replies": 42,
+    "quotes": 22
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 74,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3jdyboxtc23",
+   "platform": "Bluesky",
+   "creator": "@dragondroptools.bsky.social",
+   "title": "Birthday photoshoot (36) c/o the lens filler I got for my broken camera, the camera remote app, and this beam of light",
+   "summary": "Birthday photoshoot (36) c/o the lens filler I got for my broken camera, the camera remote app, and this beam of light",
+   "url": "https://bsky.app/profile/dragondroptools.bsky.social/post/3n3jdyboxtc23",
+   "date": "2026-11-30T08:49:22.569Z",
+   "engagement": {
+    "likes": 68,
+    "reposts": 0,
+    "replies": 22,
+    "quotes": 0
+   },
+   "images": 2,
+   "video": false,
+   "carousel": true,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 74,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
+   "id": "bluesky-3n3lqelq3fs2f",
+   "platform": "Bluesky",
+   "creator": "@s4r4h-l.bsky.social",
+   "title": "Helen says #BirdOfTheDay theme for today is #IridescentFeathers - any bird showing iridescent plumage📷 🪶 💚",
+   "summary": "Helen says #BirdOfTheDay theme for today is #IridescentFeathers - any bird showing iridescent plumage📷 🪶 💚 \n\nAlt theme: #CamouflagedBirds - any bird blending into its surroundings! \n\n-Here's are beautiful peacocks, Mr on the left, Mrs on the right from Thorpe Perrow\n\n#Birds #Photography #ECK",
+   "url": "https://bsky.app/profile/s4r4h-l.bsky.social/post/3n3lqelq3fs2f",
+   "date": "2026-12-01T07:36:20.103Z",
+   "engagement": {
+    "likes": 67,
+    "reposts": 8,
+    "replies": 2,
+    "quotes": 0
+   },
+   "images": 2,
+   "video": false,
+   "carousel": true,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 74,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3jnxoygbk2u",
+   "platform": "Bluesky",
+   "creator": "@msriffle.bsky.social",
+   "title": "A twofer. For #BlueskyMonday and #MountainMonday. It was a peaceful walk along the shore of Bow Lake on a crisp cool morning in October....",
+   "summary": "A twofer. For #BlueskyMonday and #MountainMonday. It was a peaceful walk along the shore of Bow Lake on a crisp cool morning in October. The scenery along the Icefields Parkway in the Canadian Rockies is amazing. #photography #landscape #ECK #moutains #Alberta #Canada #Banff #BanffNationalPark",
+   "url": "https://bsky.app/profile/msriffle.bsky.social/post/3n3jnxoygbk2u",
+   "date": "2026-11-30T11:48:00.374Z",
+   "engagement": {
+    "likes": 429,
+    "reposts": 48,
+    "replies": 25,
+    "quotes": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 72,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3ku64wcwc2h",
+   "platform": "Bluesky",
+   "creator": "@linda2.bsky.social",
+   "title": "For all the cat and non-cat lovers, a sleeping cat. This cat jumped on my husband's tummy as he lounged in a garden in Greece.",
+   "summary": "For all the cat and non-cat lovers, a sleeping cat. This cat jumped on my husband's tummy as he lounged in a garden in Greece. \n\n#ClassicMono #caturday #animal #catportrait #photography",
+   "url": "https://bsky.app/profile/linda2.bsky.social/post/3n3ku64wcwc2h",
+   "date": "2026-11-30T23:11:38.493Z",
+   "engagement": {
+    "likes": 383,
+    "reposts": 20,
+    "replies": 7,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 72,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n35ch4sres2d",
+   "platform": "Bluesky",
+   "creator": "@chuck4242.bsky.social",
+   "title": "Now that the leaves have fallen, the Pileated Woodpeckers are much easier to spot, and luckily their noisy vocalizations tip you off to t...",
+   "summary": "Now that the leaves have fallen, the Pileated Woodpeckers are much easier to spot, and luckily their noisy vocalizations tip you off to their location!\n\n#Birds #Birding #Wildlife #Nature #Photography #Animals #Photos #Photo #ECK #BirdOfTheDay #Red",
+   "url": "https://bsky.app/profile/chuck4242.bsky.social/post/3n35ch4sres2d",
+   "date": "2026-11-25T13:49:56.366Z",
+   "engagement": {
+    "likes": 284,
+    "reposts": 30,
+    "replies": 3,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Settings/How-to",
+   "score": 72,
+   "remake": "Turn it into a step by step TPM settings carousel with our own example photos and the exact settings on each slide."
+  },
+  {
+   "id": "bluesky-3n3m6ye6tj22t",
+   "platform": "Bluesky",
+   "creator": "@joegarrity.bsky.social",
+   "title": "Intense ultraviolet radiation and strong stellar winds from young massive stars carve out cavities and sculpt dense dust columns, shaping...",
+   "summary": "Intense ultraviolet radiation and strong stellar winds from young massive stars carve out cavities and sculpt dense dust columns, shaping NGC 7822 and its complex of nebulosity.\n\n#astrophotography #astronomy #naturephotography #nature #longexposure #nebula #eastcoastkin #eck #photography",
+   "url": "https://bsky.app/profile/joegarrity.bsky.social/post/3n3m6ye6tj22t",
+   "date": "2026-12-01T11:57:55.692Z",
+   "engagement": {
+    "likes": 230,
+    "reposts": 29,
+    "replies": 8,
+    "quotes": 1
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 72,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "mastodon-mastodon.social-117710403637553229",
+   "platform": "Mastodon",
+   "creator": "@ABellingrodt@pfalz.social",
+   "title": "'Farbe: Orange'",
+   "summary": "'Farbe: Orange' \n # FotoVorschlag # photography # landscape # sunset # clouds # nature # millstättersee # light # water # alpen",
+   "url": "https://mastodon.social/@ABellingrodt@pfalz.social/117710403637553229",
+   "date": "2026-12-01T09:43:34.000Z",
+   "engagement": {
+    "favourites": 177,
+    "boosts": 40,
+    "replies": 3
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 71,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3ju3ndib22e",
+   "platform": "Bluesky",
+   "creator": "@joegarrity.bsky.social",
+   "title": "Okay, word of the day: what's the term for a large herd of sea lions floating in the open ocean? If you said raft, you'd be right. 💯",
+   "summary": "Okay, word of the day: what's the term for a large herd of sea lions floating in the open ocean? If you said raft, you'd be right. 💯\n\n#naturephotography #nature #wildlifephotography #wildlife #marinelifephotography #marinelife #sealion #ocean #california #eastcoastkin #eck #photography",
+   "url": "https://bsky.app/profile/joegarrity.bsky.social/post/3n3ju3ndib22e",
+   "date": "2026-11-30T13:37:35.308Z",
+   "engagement": {
+    "likes": 416,
+    "reposts": 30,
+    "replies": 11,
+    "quotes": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Inspiration",
+   "score": 70,
+   "remake": "Make a TPM \"how it was shot\" carousel with a mentor's own photo of the same kind of scene and the settings used."
+  },
+  {
+   "id": "bluesky-3n3jlkf7pp22p",
+   "platform": "Bluesky",
+   "creator": "@jmc223.bsky.social",
+   "title": "Not a rare bird but an unusual visitor in the garden - Jay - Birmingham UK - 24-11-26 #birds #ukbirding #uknature #ukwildlife #nature #or...",
+   "summary": "Not a rare bird but an unusual visitor in the garden - Jay - Birmingham UK - 24-11-26 #birds #ukbirding #uknature #ukwildlife #nature #ornithology #photography #birdphotography #canon #naturephotography #photograpersofbluesky",
+   "url": "https://bsky.app/profile/jmc223.bsky.social/post/3n3jlkf7pp22p",
+   "date": "2026-11-30T11:04:46.426Z",
+   "engagement": {
+    "likes": 101,
+    "reposts": 4,
+    "replies": 3,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 69,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
+   "id": "bluesky-3n37nig532c2p",
+   "platform": "Bluesky",
+   "creator": "@catseyelens.bsky.social",
+   "title": "“When you go into a forest, anything can happen.”",
+   "summary": "“When you go into a forest, anything can happen.”\n- David Farr\n\n#ColorADay #YellowThu #fungi #FungiFest #FungiFriends #forest #ShroomScrolling\n#photography\n#PhotographersOfBlueSky #PhotographersUnited #ECK #EastCoastKin",
+   "url": "https://bsky.app/profile/catseyelens.bsky.social/post/3n37nig532c2p",
+   "date": "2026-11-26T12:12:50.389Z",
+   "engagement": {
+    "likes": 212,
+    "reposts": 16,
+    "replies": 7,
+    "quotes": 1
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Funny/Memes",
+   "score": 67,
+   "remake": "Remake the joke as a TPM carousel with our own photos or official product images, one punchline per slide."
+  },
+  {
+   "id": "lemmy-lemmy.world-55003669",
+   "platform": "Lemmy",
+   "creator": "@dual_sport_dork@lemmy.world",
+   "title": "A Hopper",
+   "summary": "A Hopper\nI have no idea what this guy was doing spang in the middle of my driveway, but there he was anyway. Or possibly she. I'll be darned if I know.\n\n![](https://lemmy.world/pictrs/image/fc1fd4c0-11e1-4d7d-8782-9c007320a0e0.jpeg)\n\nThis is with my 24mm prime because it's what I had on the camera a",
+   "url": "https://lemmy.world/post/55003669",
+   "date": "2026-11-29T18:10:40.004885Z",
+   "engagement": {
+    "score": 67,
+    "comments": 2
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 66,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
+  },
+  {
+   "id": "bluesky-3n3j2yigavs2z",
+   "platform": "Bluesky",
+   "creator": "@how2bepic.audhd.gay",
+   "title": "I had my camera on for this and accidentally caused this to happen, thank you.",
+   "summary": "I had my camera on for this and accidentally caused this to happen, thank you.",
+   "url": "https://bsky.app/profile/how2bepic.audhd.gay/post/3n3j2yigavs2z",
+   "date": "2026-11-30T06:08:25.948Z",
+   "engagement": {
+    "likes": 145,
+    "reposts": 1,
+    "replies": 0,
+    "quotes": 0
+   },
+   "images": 0,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Funny/Memes",
+   "score": 64,
+   "remake": "Remake the joke as a TPM carousel with our own photos or official product images, one punchline per slide."
+  },
+  {
+   "id": "bluesky-3n3kiojoqac2f",
+   "platform": "Bluesky",
+   "creator": "@askem8weddingfilms.bsky.social",
+   "title": "Now that wedding season has paused time to test a few “new to me” cameras for next year’s lineup of shooting. #super8weddingvideographer",
+   "summary": "Now that wedding season has paused time to test a few “new to me” cameras for next year’s lineup of shooting. #super8weddingvideographer\n#super8wedding\n#greenvillescwedding\n#greenvillescweddingvideographer\n#super8film @wittnercinetec.bsky.social",
+   "url": "https://bsky.app/profile/askem8weddingfilms.bsky.social/post/3n3kiojoqac2f",
+   "date": "2026-11-30T19:46:03.847Z",
+   "engagement": {
+    "likes": 35,
+    "reposts": 6,
+    "replies": 1,
+    "quotes": 0
+   },
+   "images": 2,
+   "video": false,
+   "carousel": true,
+   "list_post": false,
+   "category": "Business of Photography",
+   "score": 63,
+   "remake": "Make a TPM tips carousel for photographers who want paid work, one tip per slide, from our mentors' experience."
+  },
+  {
+   "id": "bluesky-3n3jzdnp4qk27",
+   "platform": "Bluesky",
+   "creator": "@ellabrockway.bsky.social",
+   "title": "To put it simply: She stopped Believing but did start Seeing through a new Lens that was Hers",
+   "summary": "To put it simply: She stopped Believing but did start Seeing through a new Lens that was Hers",
+   "url": "https://bsky.app/profile/ellabrockway.bsky.social/post/3n3jzdnp4qk27",
+   "date": "2026-11-30T15:11:32.834Z",
+   "engagement": {
+    "likes": 65,
+    "reposts": 4,
+    "replies": 2,
+    "quotes": 1
+   },
+   "images": 0,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 54,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  },
+  {
+   "id": "bluesky-3n37yz3rbhk2i",
+   "platform": "Bluesky",
+   "creator": "@badartbeatnik.bsky.social",
+   "title": "I think it’s time to start shooting more film again. It keeps calling to me!😃",
+   "summary": "I think it’s time to start shooting more film again. It keeps calling to me!😃\n\nSent my first roll of expired experimental film to a lab yesterday and bought more film, 35 and 120. \n\nThis should be interesting.🤔🥴\n\n#photography #film #filmsnotdead #experimental",
+   "url": "https://bsky.app/profile/badartbeatnik.bsky.social/post/3n37yz3rbhk2i",
+   "date": "2026-11-26T15:39:01.097Z",
+   "engagement": {
+    "likes": 114,
+    "reposts": 8,
+    "replies": 9,
+    "quotes": 1
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 52,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
+  },
+  {
+   "id": "bluesky-3n3eymuhcik2l",
+   "platform": "Bluesky",
+   "creator": "@catherineryanhyde.bsky.social",
+   "title": "Right around the time you're probably tired of looking at images of M15, I feel like I finally got this one right. Or as close to right a...",
+   "summary": "Right around the time you're probably tired of looking at images of M15, I feel like I finally got this one right. Or as close to right as I'm going to get at this stage of my hobby. #astronomy #astrophotography",
+   "url": "https://bsky.app/profile/catherineryanhyde.bsky.social/post/3n3eymuhcik2l",
+   "date": "2026-11-28T15:15:29.472Z",
+   "engagement": {
+    "likes": 69,
+    "reposts": 9,
+    "replies": 6,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 48,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
+  },
+  {
+   "id": "bluesky-3n3hqsxxk6s2u",
+   "platform": "Bluesky",
+   "creator": "@robdibbler.bsky.social",
+   "title": "14 years ago with Amber, I was rather obsessed with shooting through windows to add reflections to portraits #photography #portrait #redl...",
+   "summary": "14 years ago with Amber, I was rather obsessed with shooting through windows to add reflections to portraits #photography #portrait #redlips #blonde Amber still had braces at this point so she never opened her mouth/smiled in shots",
+   "url": "https://bsky.app/profile/robdibbler.bsky.social/post/3n3hqsxxk6s2u",
+   "date": "2026-11-29T17:33:43.757Z",
+   "engagement": {
+    "likes": 61,
+    "reposts": 2,
+    "replies": 2,
+    "quotes": 1
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Photographer Experiences",
+   "score": 48,
+   "remake": "Ask a TPM mentor or student for their own version of this story and tell it in a few slides with their photos."
+  },
+  {
+   "id": "bluesky-3n3eruofh6tf6",
+   "platform": "Bluesky",
+   "creator": "@crystal-photo.bsky.social",
+   "title": "Waxing Gibbous Moon 99% 11/25 #nightsky #blueskyphotography #astrophotography #photographersofbluesky #ECK #lunar #skywatching #bwfri #mo...",
+   "summary": "Waxing Gibbous Moon 99% 11/25 #nightsky #blueskyphotography #astrophotography #photographersofbluesky #ECK #lunar #skywatching #bwfri #moonphotos #lookup #astro #moonphases #moonpictures #moonlovers #blueskymoon #moonscape Canon EOS Rebel T7 300mm f/11 ISO 100 1/125s",
+   "url": "https://bsky.app/profile/crystal-photo.bsky.social/post/3n3eruofh6tf6",
+   "date": "2026-11-28T13:14:35.364Z",
+   "engagement": {
+    "likes": 81,
+    "reposts": 4,
+    "replies": 2,
+    "quotes": 0
+   },
+   "images": 1,
+   "video": false,
+   "carousel": false,
+   "list_post": false,
+   "category": "Settings/How-to",
+   "score": 47,
+   "remake": "Turn it into a step by step TPM settings carousel with our own example photos and the exact settings on each slide."
+  },
+  {
+   "id": "bluesky-3n3k4b62brs2k",
+   "platform": "Bluesky",
+   "creator": "@pvachier.bsky.social",
+   "title": "Bird of the Day 🪶 Great Egret 🪶 Famosa Slough, San Diego, CA, USA #birds #photography #wildlife #wildlifephotography #bajacalifornia #bir...",
+   "summary": "Bird of the Day 🪶 Great Egret 🪶 Famosa Slough, San Diego, CA, USA #birds #photography #wildlife #wildlifephotography #bajacalifornia #birdoftheday #nikon",
+   "url": "https://bsky.app/profile/pvachier.bsky.social/post/3n3k4b62brs2k",
+   "date": "2026-11-30T16:03:50.524Z",
+   "engagement": {
+    "likes": 26,
+    "reposts": 4,
+    "replies": 1,
+    "quotes": 0
+   },
+   "images": 3,
+   "video": false,
+   "carousel": true,
+   "list_post": false,
+   "category": "Gear & Cameras",
+   "score": 46,
+   "remake": "Make a TPM gear carousel with official product images and the facts from the brand's own page."
+  }
+ ]
+}

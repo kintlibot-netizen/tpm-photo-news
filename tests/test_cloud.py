@@ -276,10 +276,11 @@ def test_the_project_files_that_will_be_public_are_safe(monkeypatch):
 
 def test_gitignore_keeps_secrets_and_pc_files_out_of_the_public_repo():
     lines = {line.strip() for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()}
-    # data/ stays out of the repo; since the Inspiration boards (round 13) it is written data/* with that one folder
-    # let back in, and nothing else.
+    # data/ stays out of the repo; it is written data/* with only the Inspiration boards (round 13) and the Trending
+    # ideas (round 19, text and links only) let back in, and nothing else.
     assert "data/" in lines or ("data/*" in lines
-                                and [x for x in lines if x.startswith("!data/")] == ["!data/inspiration/"])
+                                and sorted(x for x in lines if x.startswith("!data/"))
+                                == ["!data/inspiration/", "!data/trending/"])
     for needed in (".env", ".venv/", "output/", "dashboard/", "*.log", "backups/", "docs/history/",
                    "claude-*.md", "*-pytest*.txt", "*-dryrun*.txt", "*-export*.txt", "*-msg*.txt", "run-*.ps1",
                    "scripts/run-*.ps1"):

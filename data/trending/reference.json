@@ -1,0 +1,18 @@
+{
+  "note": "TPM's own top performers, kept as reference examples for what works. Numbers exactly as Kint's screenshot shows them.",
+  "items": [
+    {
+      "id": "tpm-facebook-calories",
+      "platform": "Facebook",
+      "creator": "The Photo Mentorship",
+      "title": "When you want to treat yourself, just remember:",
+      "summary": "A carousel pairing a food and its calories (for example 420 calories) with a camera or lens at 0 CALORIES: Canon EOS R6 Mark II, Fujifilm X100VI, Sony a7 V, Canon RF 24-70mm.",
+      "url": "https://www.facebook.com/photomentorship/posts/pfbid0ApRodo29u96JQ6ajRpe6YeJG9i6YD85GJ9g5vbJMd3Pw5fB8Qfywp1BQkUxegRswl",
+      "date": "",
+      "category": "Funny/Memes",
+      "engagement": {"reactions": "1.2K", "comments": "102", "shares": "478"},
+      "carousel": true,
+      "remake": "Make a sequel with the same pattern: one everyday treat with its calories, then a camera or lens at 0 CALORIES, using official product images only."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "note": "Kint's status for each trending idea: New (the default), Planned, Remade or Skipped. Key: the idea's id, shown at the bottom of its card on the Trending page. Edit by hand, or ask Grok or Claude Code.",
+  "status": {}
+}

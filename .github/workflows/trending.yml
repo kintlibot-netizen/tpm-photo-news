@@ -1,0 +1,62 @@
+# TPM Trending ideas: once a day, find popular public photography posts TPM can remake (src/trending.py).
+#
+# Reads only public sources (Bluesky search, Mastodon, Lemmy, photo site feeds): no login, no API key, no secret,
+# no Claude, no Slack message. It writes data/trending/latest.json and commits it as github-actions[bot] when it
+# changed. The next watcher run (watch.yml) puts it on the dashboard's "Trending ideas" page.
+# Pause it: Actions tab, this workflow, "..." menu, "Disable workflow". Run it now: "Run workflow".
+name: TPM trending ideas
+
+on:
+  schedule:
+    # Every day at 6:41 AM Manila time (22:41 UTC). A second time 6 hours later in case GitHub skips the first.
+    - cron: "41 22 * * *"
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tpm-trending-ideas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  trending:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the requirements (no browser needed)
+        run: python -m pip install feedparser==6.0.11 requests==2.32.3 PyYAML==6.0.2
+
+      - name: Find the trending ideas
+        run: python src/trending.py collect
+
+      - name: Check that nothing secret or personal would be committed
+        run: python scripts/check_public_safe.py
+
+      - name: Commit the ideas, only when they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trending/latest.json
+          if git diff --cached --quiet; then
+            echo "Ideas unchanged, nothing to commit."
+          else
+            git commit -m "Update trending ideas [skip ci]"
+            pushed=0
+            for attempt in 1 2 3 4 5 6; do
+              if git pull --rebase && git push; then pushed=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 15))
+            done
+            [ "$pushed" = 1 ] || { echo "The ideas could not be pushed."; exit 1; }
+          fi
