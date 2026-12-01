@@ -1,5 +1,5 @@
 {
- "note": "Hand-picked public Facebook and X CAROUSEL posts (2 or more images; single image posts are not allowed since Dec 2, 2026) for TPM remake ideas. Numbers are exactly as the source showed them on the day in source_label; date_text is the source's own wording (blank when not shown). To add one, copy an item, give it a new id, and run: python src/trending.py check. Ideas only: TPM remakes use our own photos, never theirs. X posts: likes are stored as reactions, reposts as shares, replies as comments, plus quotes.",
+ "note": "Hand-picked public Facebook, X and Instagram CAROUSEL posts (2 or more images; single image posts are not allowed since Dec 2, 2026) for TPM remake ideas. Numbers are exactly as the source showed them on the day in source_label; date_text is the source's own wording (blank when not shown). To add one, copy an item, give it a new id, and run: python src/trending.py check. Ideas only: TPM remakes use our own photos, never theirs. X posts: likes are stored as reactions, reposts as shares, replies as comments, plus quotes. Instagram: likes as reactions, reposts as shares; images_approx true means the slide count was counted from the dots (slide count approx.).",
  "items": [
   {
    "id": "facebook-1153360553777522",
@@ -138,6 +138,206 @@
    "remake": "TPM Sharper Photos in 2 Moves carousel: David shows the same scene before and after zooming in and lowering exposure, one step per slide with a screenshot of the real camera control, ending with his full settings card.",
    "carousel": true,
    "images": 2
+  },
+  {
+   "id": "instagram-DZu9rSbggnH",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@gr.scha",
+   "title": "7 things to focus on to be more creative in photography",
+   "summary": "Creative tips carousel: chase the light, layer the foreground, shoot through mirrors, use leading lines, one idea per slide.",
+   "url": "https://www.instagram.com/p/DZu9rSbggnH/",
+   "date_text": "Jun 19, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "49K",
+    "comments": "263",
+    "shares": "1.3K"
+   },
+   "remake": "TPM 7 Ways to Shoot More Creatively carousel: one idea per slide (light, foreground layers, reflections, leading lines), each shown with one of David's own photos and one line on how he got it, last slide asks which one people will try this week.",
+   "carousel": true,
+   "images": 7,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DfwZ53jkWyz",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@photos_tricks117 x @bleachfilm",
+   "title": "Photography tips (Would you try this?)",
+   "summary": "Photo tips carousel ending with a 'Would you try this?' prompt to drive comments. Concept from caption; check the account's AI label before using as reference.",
+   "url": "https://www.instagram.com/p/DfwZ53jkWyz/",
+   "date_text": "about 2 weeks (as of Dec 2, 2026)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "21.3K",
+    "comments": "234",
+    "shares": "1.8K"
+   },
+   "remake": "TPM Would You Try This? carousel: 5 simple shooting tricks David really uses, each with his own before and after photo, closing on 'Would you try this? Tell us which one' to pull comments.",
+   "carousel": true,
+   "images": 11,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DU8kvJ8ldqT",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@aftershootco",
+   "title": "Ultimate Shutter Speed Guide",
+   "summary": "A shutter speed cheat sheet by range, from fast action to long exposure, with a pro tip on each slide.",
+   "url": "https://www.instagram.com/p/DU8kvJ8ldqT/",
+   "date_text": "Feb 20, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "19K",
+    "comments": "26",
+    "shares": "871"
+   },
+   "remake": "TPM Shutter Speed Cheat Sheet carousel: one slide per range (1/4000, 1/500, 1/60, 1 second, 30 seconds), each with one of David's photos shot at that speed and when to use it, last slide a save this summary card.",
+   "carousel": true,
+   "images": 7,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DYpKSdmDCH9",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@melanietoebbe",
+   "title": "Three foundation shots for storytelling",
+   "summary": "A storytelling carousel built on three shots: wide, medium and detail.",
+   "url": "https://www.instagram.com/p/DYpKSdmDCH9/",
+   "date_text": "about 27 weeks (as of Dec 2, 2026)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "19K",
+    "comments": "300",
+    "shares": "319"
+   },
+   "remake": "TPM Tell a Story in 3 Shots carousel: one of David's real shoots shown as the wide, the medium and the detail shot, with one line each on what that frame adds, ending with the full set side by side.",
+   "carousel": true,
+   "images": 10,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DeKE5tan9OX",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@artsy_nitish",
+   "title": "9 Types of Shutter Drags",
+   "summary": "Panning, zoom burst, rear curtain sync and more, each slide with settings, how to shoot it and a pro tip, plus a cheat sheet at the end.",
+   "url": "https://www.instagram.com/p/DeKE5tan9OX/",
+   "date_text": "Oct 6, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "18.8K",
+    "comments": "214",
+    "shares": "990"
+   },
+   "remake": "TPM Shutter Drag Techniques carousel: one slide per technique David can show with his own frames (panning, zoom burst, rear curtain sync), with his exact settings and one pro tip each, closing with a one slide cheat sheet.",
+   "carousel": true,
+   "images": 13,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DbW88ENkQ7W",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@anuvrat__",
+   "title": "Personal photography rules",
+   "summary": "A short carousel of one photographer's personal rules for shooting.",
+   "url": "https://www.instagram.com/p/DbW88ENkQ7W/",
+   "date_text": "about 17 weeks (as of Dec 2, 2026)",
+   "category": "Photographer Experiences",
+   "engagement": {
+    "reactions": "18.5K",
+    "comments": "134",
+    "shares": "2.4K"
+   },
+   "remake": "TPM David's Photography Rules carousel: David's own 5 rules he shoots by, one per slide with the photo that taught him that rule, last slide asks people to share their own rule in the comments.",
+   "carousel": true,
+   "images": 6,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DgNF4lLEcuW",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@bleachfilm x @photos_tricks117",
+   "title": "Useful Composition Photography Cheat Sheet",
+   "summary": "A long composition cheat sheet carousel with a wildlife theme. Concept from caption; check the account's AI label before using as reference.",
+   "url": "https://www.instagram.com/p/DgNF4lLEcuW/",
+   "date_text": "about 5 days (as of Dec 2, 2026)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "15.1K",
+    "comments": "224",
+    "shares": "345"
+   },
+   "remake": "TPM Composition Cheat Sheet carousel: rule of thirds, framing, leading lines, symmetry and negative space, one slide each with one of David's own photos and a simple overlay showing the rule, ending with a save this slide.",
+   "carousel": true,
+   "images": 20,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DYhAGpXk_aN",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@photos_tricks117",
+   "title": "Top 10 Mobile Photography Tips",
+   "summary": "A 10 tip phone photography carousel from a very large account (5.1M followers). Concept from caption; check the account's AI label before using as reference.",
+   "url": "https://www.instagram.com/p/DYhAGpXk_aN/",
+   "date_text": "May 19, 2026",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "8.2K",
+    "comments": "55",
+    "shares": "328"
+   },
+   "remake": "TPM Phone Photography Tips carousel: David's top phone tips (clean the lens, tap to set exposure, use the grid, shoot at golden hour), one per slide with his own phone photos, checked against Apple and Samsung support pages.",
+   "carousel": true,
+   "images": 11,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DUWERLpkrha",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@diyphotographynet",
+   "title": "Composition tips: layers, framing, leading lines, perspective",
+   "summary": "Composition carousel: layers for depth, framing couples, leading lines and changing perspective.",
+   "url": "https://www.instagram.com/p/DUWERLpkrha/",
+   "date_text": "about 42 weeks (as of Dec 2, 2026)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "5.9K",
+    "comments": "342",
+    "shares": "317"
+   },
+   "remake": "TPM Add Depth to Your Photos carousel: foreground, middle and background layers, natural frames, leading lines and a low or high angle, each slide one of David's own photos with the layers called out.",
+   "carousel": true,
+   "images": 9,
+   "images_approx": true
+  },
+  {
+   "id": "instagram-DOTRQyGEroL",
+   "platform": "Instagram",
+   "source_label": "Instagram, checked Dec 2, 2026",
+   "creator": "@andyyongfilms",
+   "title": "Your photos aren't boring, you're just not composing them right",
+   "summary": "A composition carousel with a strong hook that reframes boring photos as a composition problem.",
+   "url": "https://www.instagram.com/p/DOTRQyGEroL/",
+   "date_text": "about 64 weeks (as of Dec 2, 2026)",
+   "category": "Settings/How-to",
+   "engagement": {
+    "reactions": "5.3K",
+    "comments": "44",
+    "shares": "79"
+   },
+   "remake": "TPM Your Photos Aren't Boring carousel: hook slide, then pairs of David's own photos (before he recomposed, after), one composition fix per pair, ending with 'which fix will you try first?'",
+   "carousel": true,
+   "images": 13,
+   "images_approx": true
   }
  ]
 }

@@ -39,6 +39,10 @@ Only carousels: `images` must be the real slide count and 2 or more, or the post
 A Facebook `photo/?fbid=...&set=a.<album>` link is often one photo from an album, so add it only when the post
 is seen to have several photos. X image counts come from the X API (`attachments.media_keys`).
 
+Instagram posts (added Dec 2 2026) use the same keys: likes in `reactions`, reposts in `shares`, comments in
+`comments`. Their slide count is counted from the dots, so they have `images_approx: true` and the card says
+"slide count approx.".
+
 After adding one, run `python src/trending.py check` (it lists any problem, such as a missing field, a repeated id,
 an unknown category, an unreadable number or a dash). The page sorts by shares (`K` and `M` are read as thousands
 and millions for sorting only; the card shows the number as Facebook wrote it). Never copy or link a post's image.
@@ -62,7 +66,7 @@ and millions for sorting only; the card shows the number as Facebook wrote it). 
 | Lemmy photography communities (lemmy.world, top of the week) | Yes | Public, no key; score and comments. Small but real. |
 | PetaPixel, Fstoppers, DIY Photography, Bored Panda feeds | Yes | Their own roundups of viral, funny, list and how-to posts. These sites show no engagement numbers, so none are shown. |
 | Facebook | No (in the job; hand-picked posts only) | No public search or trending API. The Graph API only reads pages you manage, and needs an app and a token. Scraping behind a login is not allowed. |
-| Instagram | No | Hashtag search needs a Business account, a Meta app with review, and a token. No public endpoint. |
+| Instagram | No (in the job; hand-picked carousels only) | Hashtag search needs a Business account, a Meta app with review, and a token. No public endpoint. |
 | Threads | No | The Threads API keyword search needs a Meta app, review and a token. No public endpoint. |
 | X | No (in the daily job) | The X API needs a paid plan and a bearer token (a new secret). Grok can search X by hand when Kint asks, but a GitHub Action cannot use Grok's X tools. A test search on Dec 1 2026 found mostly low engagement and off-topic posts. |
 | Reddit | No | `reddit.com/.../top.json` answers 403 to scripts without OAuth; the official API needs a registered app and a secret. |

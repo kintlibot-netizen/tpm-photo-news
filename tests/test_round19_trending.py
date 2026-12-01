@@ -217,7 +217,7 @@ def test_only_verified_carousels_are_kept(config):
     # Dec 2 2026, Kint: "carousel posts only. not individual image". Unverified album photos were removed.
     items = trending.load_curated()
     assert trending.check_curated(items, config) == []
-    assert {i["id"]: (i["images"], i["engagement"]) for i in items} == CAROUSELS
+    assert {i["id"]: (i["images"], i["engagement"]) for i in items if i["platform"] != "Instagram"} == CAROUSELS
     assert all(i["carousel"] is True and i["url"].startswith("https://") for i in items)
     text = CURATED_PATH.read_text(encoding="utf-8")
     for gone in ("CamGeek", "Matty McTech", "Photography Memes", "Aftershoot", "Peter Gatt", "David Molnar",
@@ -277,3 +277,29 @@ def test_a_bad_curated_item_is_reported(config):
     problems = " | ".join(trending.check_curated(bad, config))
     for words in ("used twice", "https://", "unknown category", '"many"', "remake is missing"):
         assert words in problems
+
+
+INSTAGRAM = {  # shortcode: (likes, comments, reposts, approx slides)
+    "DZu9rSbggnH": ("49K", "263", "1.3K", 7), "DfwZ53jkWyz": ("21.3K", "234", "1.8K", 11),
+    "DU8kvJ8ldqT": ("19K", "26", "871", 7), "DYpKSdmDCH9": ("19K", "300", "319", 10),
+    "DeKE5tan9OX": ("18.8K", "214", "990", 13), "DbW88ENkQ7W": ("18.5K", "134", "2.4K", 6),
+    "DgNF4lLEcuW": ("15.1K", "224", "345", 20), "DYhAGpXk_aN": ("8.2K", "55", "328", 11),
+    "DUWERLpkrha": ("5.9K", "342", "317", 9), "DOTRQyGEroL": ("5.3K", "44", "79", 13),
+}
+
+
+def test_instagram_carousels_keep_exact_numbers_and_approx_slides():
+    ig = {i["url"].split("/p/")[1].strip("/"): i for i in trending.load_curated() if i["platform"] == "Instagram"}
+    assert set(ig) == set(INSTAGRAM)
+    for code, (likes, comments, reposts, slides) in INSTAGRAM.items():
+        item = ig[code]
+        assert item["engagement"] == {"reactions": likes, "comments": comments, "shares": reposts}
+        assert item["images"] == slides and item["images_approx"] is True and item["id"] == f"instagram-{code}"
+    for code in ("DfwZ53jkWyz", "DgNF4lLEcuW", "DYhAGpXk_aN"):
+        assert "check the account's AI label" in ig[code]["summary"]
+    assert "DX6iUZLk1eV" not in CURATED_PATH.read_text(encoding="utf-8")
+    html = trending.panel()
+    assert "49K likes \u00b7 263 comments \u00b7 1.3K reposts (Instagram, checked Dec 2, 2026)" in html
+    assert "Carousel: about 20 images (slide count approx.)" in html
+    assert html.index("tpm-facebook-calories") < html.index("x-2127016320965509577") < html.index(
+        "instagram-DbW88ENkQ7W") < html.index("instagram-DfwZ53jkWyz") < html.index("instagram-DZu9rSbggnH")

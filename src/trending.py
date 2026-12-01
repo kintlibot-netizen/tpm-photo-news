@@ -458,12 +458,13 @@ def show_date(value) -> str:
     return moment.astimezone(MANILA).strftime("%b %d, %Y") if moment else ""
 
 
-# X posts are stored with Facebook's keys so one sort works for both; the card shows X's own words.
+# X and Instagram posts are stored with Facebook's keys so one sort works for all; the card shows each site's words.
 X_WORDS = {"reactions": "likes", "shares": "reposts", "comments": "replies"}
+PLATFORM_WORDS = {"X": X_WORDS, "Instagram": {"reactions": "likes", "shares": "reposts"}}
 
 
 def engagement_text(engagement: dict, platform: str = "") -> str:
-    words = X_WORDS if platform == "X" else {}
+    words = PLATFORM_WORDS.get(platform, {})
     parts = [f"{v} {words.get(k, k)}" for k, v in (engagement or {}).items() if v not in (None, "")]
     return " \u00b7 ".join(parts) if parts else "Engagement not shown by the source"
 
@@ -488,6 +489,8 @@ def card(item: dict, status: str, reference: bool = False) -> str:
         tags.append(f'<span class="tag {cls}">{esc(status)}</span>')
     if item.get("carousel"):
         shown = f': {esc(item["images"])} images' if item.get("images") else ""
+        if item.get("images") and item.get("images_approx"):
+            shown = f': about {esc(item["images"])} images (slide count approx.)'
         tags.append(f'<span class="tag">Carousel{shown}</span>')
     elif item.get("list_post"):
         tags.append('<span class="tag">List post</span>')

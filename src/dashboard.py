@@ -964,7 +964,7 @@ RULES = [
 
 # The Trending ideas page (src/trending.py, config/trending.yaml, docs/trending.md), in plain words.
 TRENDING_HOW = [
-    "The ideas are hand-picked viral photography carousel posts on Facebook and X (cheat sheets, settings recipes, "
+    "The ideas are hand-picked viral photography carousel posts on Facebook, X and Instagram (cheat sheets, settings recipes, "
     "relatable memes), added by Grok to data/trending/curated.json. Carousel posts only: 2 or more slides, never a "
     "single image post.",
     "Each idea keeps its real link, creator, date and numbers exactly as Facebook showed them on the day written on "
