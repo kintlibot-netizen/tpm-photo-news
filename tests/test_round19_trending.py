@@ -287,6 +287,11 @@ INSTAGRAM = {  # shortcode: (likes, comments, reposts, approx slides)
     "DUWERLpkrha": ("5.9K", "342", "317", 9), "DOTRQyGEroL": ("5.3K", "44", "79", 13),
     "DYVNJ3-jDeH": ("33.1K", "201", "1K", 12), "DX97dFXCrw4": ("8.5K", "47", "422", 4),
     "DgGudB6HbuJ": ("5K", "94", "782", 7),
+    "DUtDr1hE9Zw": ("16.1K", "122", "2K", 8), "Dcx4pBlDqkz": ("29K", "876", "4.5K", 14),
+    "DebvgzFDlKC": ("21.2K", "444", "3.7K", 20), "DeIg3z0kSV-": ("18.1K", "135", "1.9K", 6),
+    "DdP6vEiEZ1k": ("9.6K", "44", "1.5K", 6), "DTQoX6OiNqt": ("12.9K", "162", "279", 10),
+    "DfR7d1hioKo": ("8.6K", "25", "310", 8), "DWg-Ky9DoIJ": ("6.6K", "92", "249", 6),
+    "DbVMHltE6PF": ("6.3K", "52", "325", 6),
 }
 
 
@@ -297,9 +302,10 @@ def test_instagram_carousels_keep_exact_numbers_and_approx_slides():
         item = ig[code]
         assert item["engagement"] == {"reactions": likes, "comments": comments, "shares": reposts}
         assert item["images"] == slides and item["images_approx"] is True and item["id"] == f"instagram-{code}"
-    for code in ("DfwZ53jkWyz", "DgNF4lLEcuW", "DYhAGpXk_aN"):
+    for code in ("DfwZ53jkWyz", "DgNF4lLEcuW", "DYhAGpXk_aN", "Dcx4pBlDqkz", "DebvgzFDlKC"):
         assert "check the account's AI label" in ig[code]["summary"]
     assert "DX6iUZLk1eV" not in CURATED_PATH.read_text(encoding="utf-8")
+    assert "Df2auDgjUPV" not in CURATED_PATH.read_text(encoding="utf-8")  # likes hidden, not confirmed
     html = trending.panel()
     assert "49K likes \u00b7 263 comments \u00b7 1.3K reposts (Instagram, checked Dec 2, 2026)" in html
     assert "Carousel: about 20 images (slide count approx.)" in html
