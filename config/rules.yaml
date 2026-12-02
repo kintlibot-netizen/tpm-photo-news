@@ -426,3 +426,18 @@ official_override_stories:
     official_urls:
       - https://www.nikon.com/company/news/2026/1029_01/
       - https://www.nikonusa.com/press-room/NIKKOR-Z-120-300mm
+  # 95: Sony Camera Verify, filed from a news site, announced by Sony on 2026-12-02 (approved by Kint 2026-12-03).
+  95:
+    approved_by: Kint
+    approved_on: "2026-12-03"
+    title: "Sony launches Camera Verify for photographers"
+    official_urls:
+      - https://authenticity.sony.net/camera/i/en-us/index.html
+  # 96: FUJINON XF50-140mmF2.8 R LM OIS WR II, announced by Fujifilm on 2026-12-02 (approved by Kint 2026-12-03).
+  96:
+    approved_by: Kint
+    approved_on: "2026-12-03"
+    title: "Fujifilm launches the FUJINON XF50-140mmF2.8 R LM OIS WR II"
+    official_urls:
+      - https://www.fujifilm.com/jp/en/news/hq/14249
+      - https://www.fujifilm-x.com/global/news/introducing-fujinon-xf50-140mmf2-8-r-lm-ois-wr-ii/

@@ -24,11 +24,18 @@ def rumor_story(story_id):
                            title="The new Nikon lens is expected to ship tomorrow", brand="Nikon")
 
 
-def test_only_story_21_is_on_the_override_list_with_the_official_nikon_pages():
+def test_only_kints_approved_stories_are_on_the_override_list_with_their_official_pages():
+    # 21 approved 2026-11-27; 95 (Sony Camera Verify) and 96 (XF50-140mm II) approved by Kint 2026-12-03.
     table = rules()["official_override_stories"]
-    assert list(table) == [21]
+    assert list(table) == [21, 95, 96]
     assert table[21]["official_urls"] == [NIKON_GLOBAL, NIKON_USA]
-    assert carousel.official_override(21, rules())["approved_by"] == "Kint"
+    assert table[95]["official_urls"] == ["https://authenticity.sony.net/camera/i/en-us/index.html"]
+    assert table[96]["official_urls"] == [
+        "https://www.fujifilm.com/jp/en/news/hq/14249",
+        "https://www.fujifilm-x.com/global/news/introducing-fujinon-xf50-140mmf2-8-r-lm-ois-wr-ii/",
+    ]
+    for story in (21, 95, 96):
+        assert carousel.official_override(story, rules())["approved_by"] == "Kint"
     for other in (20, 22, 67, "21x", None):
         assert carousel.official_override(other, rules()) is None
 

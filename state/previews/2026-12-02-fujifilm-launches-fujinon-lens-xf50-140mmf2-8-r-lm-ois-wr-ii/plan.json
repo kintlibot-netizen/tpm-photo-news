@@ -1,0 +1,131 @@
+{
+  "product": {
+    "text": "XF50-140MMF2.8 R LM OIS WR II",
+    "quote": "FUJINON Lens XF50-140mmF2.8 R LM OIS WR II"
+  },
+  "cover": {
+    "label": "NEW FROM FUJIFILM",
+    "headline": {
+      "text": "XF50-140MMF2.8 R LM OIS WR II",
+      "quote": "FUJINON Lens XF50-140mmF2.8 R LM OIS WR II"
+    },
+    "subline": {
+      "text": "ABOUT 38% LIGHTER AND 40MM SHORTER",
+      "quote": "the new lens is approximately 40mm shorter and 38% lighter"
+    },
+    "subline_alt": {
+      "text": "A NEW RED BADGE TELEPHOTO ZOOM",
+      "quote": "is part of the “RED BADGE” series"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "LIGHTER",
+      "headline": {
+        "text": "ABOUT 615G",
+        "quote": "Weighing approximately 615g"
+      },
+      "accent": {
+        "text": "NO TRIPOD COLLAR NEEDED",
+        "quote": "eliminates the need for a tripod collar"
+      },
+      "body": {
+        "text": "The lighter build allows comfortable handheld shooting.",
+        "quote": "enabling comfortable handheld shooting"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "OPTICS",
+      "headline": {
+        "text": "18 ELEMENTS IN 13 GROUPS",
+        "quote": "18 elements in 13 groups"
+      },
+      "accent": {
+        "text": "4 ASPHERICAL, 2 SUPER ED, 2 ED",
+        "quote": "including four aspherical lens elements, two Super ED lens elements, and two ED lens elements"
+      },
+      "body": {
+        "text": "F2.8 across the entire zoom range, from 50mm to 140mm.",
+        "quote": "It offers a maximum aperture of F2.8 across the entire zoom range"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "CLOSE-UP",
+      "headline": {
+        "text": "0.5M MINIMUM FOCUS",
+        "quote": "the minimum focusing distance has been reduced from 1m to 0.5m"
+      },
+      "accent": {
+        "text": "FIRST FUJIFILM ZOOM WITH FLOATING FOCUS",
+        "quote": "the first Fujifilm zoom lens to feature a floating focus system"
+      },
+      "body": {
+        "text": "Maximum magnification rises to 0.29x at the telephoto end.",
+        "quote": "maximum magnification at the telephoto end has been increased to 0.29x"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "VIDEO",
+      "headline": {
+        "text": "APERTURE CLICK SWITCH",
+        "quote": "features an “Aperture Click Switch”"
+      },
+      "accent": {
+        "text": "SMOOTH, SEAMLESS APERTURE CONTROL",
+        "quote": "enabling smooth, seamless aperture control similar to that of a cinema lens"
+      },
+      "body": {
+        "text": "Set it to OFF to remove click sounds and vibrations.",
+        "quote": "When set to OFF, click sounds and vibrations are eliminated"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I love seeing a lighter pro zoom.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The new XF50-140mm II is about 38% lighter than its predecessor.",
+          "quote": "the new lens is approximately 40mm shorter and 38% lighter"
+        },
+        {
+          "text": "It is the first Fujifilm zoom with a floating focus system.",
+          "quote": "the first Fujifilm zoom lens to feature a floating focus system"
+        }
+      ],
+      "closing": {
+        "text": "Would you carry this one all day?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Fujifilm just refreshed a favourite telephoto zoom.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The XF50-140mm II keeps F2.8 across the whole zoom range.",
+          "quote": "maximum aperture of F2.8 throughout the zoom range"
+        },
+        {
+          "text": "Minimum focus drops from 1m to 0.5m for bigger close-ups.",
+          "quote": "reduced from 1m to 0.5m"
+        }
+      ],
+      "closing": {
+        "text": "We want to know what you would shoot with it first.",
+        "quote": ""
+      }
+    }
+  }
+}

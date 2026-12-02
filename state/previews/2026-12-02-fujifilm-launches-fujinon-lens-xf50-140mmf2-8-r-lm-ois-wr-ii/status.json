@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "history": [
+    {
+      "event": "built",
+      "at": "2026-12-02T16:50:18+00:00"
+    }
+  ],
+  "build": {
+    "slides": 6,
+    "confirmed": 23,
+    "removed_count": 0,
+    "removed": [],
+    "missing": [],
+    "placed": [
+      "01.webp",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png"
+    ],
+    "design_summary": "Design check: 0 fail, 1 warn.",
+    "design_fail": 0,
+    "design_warn": 1,
+    "captions_words": {
+      "david": 36,
+      "tpm": 38
+    },
+    "official_url": "https://www.fujifilm.com/jp/en/news/hq/14249",
+    "title": "Fujifilm launches the FUJINON XF50-140mmF2.8 R LM OIS WR II",
+    "fact_check_passed": true,
+    "lint_passed": true,
+    "sample": false,
+    "cover_collage": true,
+    "closing": true,
+    "timings": {
+      "official page": 2.7,
+      "official images (checked plan images)": 17.6,
+      "render slides (one browser for all)": 8.1,
+      "design check": 0.0,
+      "total": 28.8
+    }
+  },
+  "built_at": "2026-12-02T16:50:18+00:00",
+  "posts": [],
+  "made_by": "Grok Bot",
+  "made_without_claude": true,
+  "preview": true
+}

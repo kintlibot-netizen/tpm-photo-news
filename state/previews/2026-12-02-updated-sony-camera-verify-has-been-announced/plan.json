@@ -1,0 +1,169 @@
+{
+  "product": {
+    "text": "CAMERA VERIFY",
+    "quote": "issue and share the results as a Camera Verify report"
+  },
+  "cover": {
+    "label": "NEW FROM SONY",
+    "headline": {
+      "text": "CAMERA VERIFY",
+      "quote": "issue and share the results as a Camera Verify report"
+    },
+    "subline": {
+      "text": "SHOW YOUR WORK WAS CAPTURED WITH A CAMERA",
+      "quote": "Show that your work was captured with a camera"
+    },
+    "subline_alt": {
+      "text": "NOW FOR PHOTOGRAPHERS AND CREATORS",
+      "quote": "expanding our Camera Authenticity Solution to professional and individual photographers"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "CAPTURE VERIFICATION",
+      "headline": {
+        "text": "CAPTURED WITH A CAMERA",
+        "quote": "That the image was captured with a camera"
+      },
+      "accent": {
+        "text": "A C2PA DIGITAL SIGNATURE AT CAPTURE",
+        "quote": "generates and applies a proprietary C2PA-compliant digital signature"
+      },
+      "body": {
+        "text": "The camera signs the photo at the moment of capture.",
+        "quote": "At the moment of capture, the camera generates and applies"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "3D VERIFICATION",
+      "headline": {
+        "text": "A REAL 3D SUBJECT",
+        "quote": "verify that the camera captured a real, three-dimensional subject"
+      },
+      "accent": {
+        "text": "NOT A PHOTO OF A SCREEN OR PRINT",
+        "quote": "not created by re-photographing an image displayed on a screen or printed material"
+      },
+      "body": {
+        "text": "It uses 3D depth information recorded at the time of capture.",
+        "quote": "information recorded by supported Sony cameras at the time of capture, including 3D depth information"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "EDITED PHOTOS",
+      "headline": {
+        "text": "EDITS ARE SHOWN",
+        "quote": "this information will be shown in the report"
+      },
+      "accent": {
+        "text": "EDITED PHOTOS ARE SUPPORTED",
+        "quote": "Camera Verify also supports edited photos"
+      },
+      "body": {
+        "text": "Edits that add or remove objects are shown in the report.",
+        "quote": "edits have been made that remove or add objects"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "NEW + HOW TO",
+      "headline": {
+        "text": "SHARE THE REPORT URL",
+        "quote": "Share the URL for your Camera Verify report"
+      },
+      "accent": {
+        "text": "SOCIAL MEDIA, PORTFOLIO OR CLIENTS",
+        "quote": "on social media, in your portfolio or when delivering work to clients"
+      },
+      "body": {
+        "text": "1. Install the Digital Signature Upgrade Licence. 2. Upload your image and issue a report. 3. Share the report URL.",
+        "quote": "Upload your image and issue a Camera Verify report"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "$24.99",
+          "quote": "Digital Signature Upgrade Licence $24.99 / per year"
+        },
+        "caption": {
+          "text": "SIGNATURE LICENCE PER YEAR",
+          "quote": "Digital Signature Upgrade Licence $24.99 / per year"
+        }
+      },
+      {
+        "value": {
+          "text": "$7.99",
+          "quote": "$7.99 / per month"
+        },
+        "caption": {
+          "text": "BASIC PLAN PER MONTH",
+          "quote": "Basic For those who regularly generate Camera Verify reports $7.99 / per month"
+        }
+      }
+    ],
+    "availability": {
+      "text": "FREE PLAN: 1 REPORT CREDIT A MONTH",
+      "quote": "1 credit *1 per month for issuing Camera Verify reports"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "The Free plan adds 30 bonus credits in the first month.",
+        "quote": "Includes 30 credits *1 for issuing Camera Verify reports as a first-month bonus"
+      },
+      "question": {
+        "text": "Would you pay to prove your photos are real?",
+        "quote": ""
+      }
+    }
+  },
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I think this matters for every photographer.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Camera Verify reports show your image was captured with a camera.",
+          "quote": "That the image was captured with a camera"
+        },
+        {
+          "text": "It works with JPEG and RAW stills from supported Sony cameras.",
+          "quote": "JPEG/RAW (.ARW) formats supported"
+        }
+      ],
+      "closing": {
+        "text": "Would you add a report link to your posts?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "This is a big step for trust in photography.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Sony now offers its Camera Authenticity Solution to individual photographers.",
+          "quote": "expanding our Camera Authenticity Solution to professional and individual photographers"
+        },
+        {
+          "text": "A report can show a real, three dimensional subject was captured.",
+          "quote": "That a real, three-dimensional subject was captured"
+        }
+      ],
+      "closing": {
+        "text": "We want to know if you would use it.",
+        "quote": ""
+      }
+    }
+  }
+}
