@@ -55,9 +55,13 @@ image_pages:
 official_domains:
   # Matching includes subdomains (usa.canon.com is covered by canon.com).
   Canon: [canon.com, global.canon]
-  Nikon: [nikon.com, nikonusa.com]
+  # nikon.com news releases serve their figures from Nikon's own Adobe Scene7 host nikon.scene7.com (only that host,
+  # not all of scene7.com). An image is only accepted when it also appears on the nikon.com page named in the plan.
+  Nikon: [nikon.com, nikonusa.com, nikon.scene7.com]
   Sony: [sony.com, sony.net, alphauniverse.com]
-  Fujifilm: [fujifilm.com, fujifilm-x.com]
+  # fujifilm-x.com serves its page images from its own CDN host fujifilm-x.b-cdn.net (only that host, not all of
+  # b-cdn.net). An image is only accepted when it also appears on the fujifilm-x.com page named in the plan.
+  Fujifilm: [fujifilm.com, fujifilm-x.com, fujifilm-x.b-cdn.net]
   Panasonic: [panasonic.com, lumix.com]
   OM System: [omsystem.com, om-digital.com]
   Leica: [leica-camera.com]

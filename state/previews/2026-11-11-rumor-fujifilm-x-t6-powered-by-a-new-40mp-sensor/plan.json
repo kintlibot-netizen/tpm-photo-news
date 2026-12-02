@@ -1,0 +1,151 @@
+{
+  "product": {
+    "text": "FUJIFILM X-T6",
+    "quote": "Mirrorless Digital Camera “FUJIFILM X-T6”"
+  },
+  "cover": {
+    "label": "NEW FROM FUJIFILM",
+    "headline": {
+      "text": "FUJIFILM X-T6",
+      "quote": "Mirrorless Digital Camera “FUJIFILM X-T6”"
+    },
+    "subline": {
+      "text": "THE FIRST SIXTH GENERATION X SERIES",
+      "quote": "The X-T6 is the first model in the sixth generation of the X Series"
+    },
+    "subline_alt": {
+      "text": "40.2MP SENSOR, 8K/30P VIDEO",
+      "quote": "8K/30P 4:2:2 10-bit recording"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "NEW SENSOR",
+      "headline": {
+        "text": "X-TRANS CMOS 6 HR",
+        "quote": "newly developed 40.2-megapixel back-illuminated"
+      },
+      "accent": {
+        "text": "PHASE DETECTION AF ONE STOP DARKER",
+        "quote": "phase-detection AF to operate in conditions one stop darker than previously possible"
+      },
+      "body": {
+        "text": "White AF pixels see red and blue light, not only green.",
+        "quote": "sensitive to red and blue light in addition to green light"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "NEW PROCESSOR",
+      "headline": {
+        "text": "X-PROCESSOR 6",
+        "quote": "image-processing engine that enables a wide range of new functions"
+      },
+      "accent": {
+        "text": "OVER 100 TIMES THE DEEP LEARNING POWER",
+        "quote": "has been improved by more than 100 times"
+      },
+      "body": {
+        "text": "Subject detection runs at a high frequency to track fast subjects.",
+        "quote": "enables subject detection to be processed at a high frequency"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "NEW FILM SIMULATION",
+      "headline": {
+        "text": "FORTE CHROME",
+        "quote": "is the 21st Film Simulation mode"
+      },
+      "accent": {
+        "text": "THE 21ST FILM SIMULATION",
+        "quote": "is the 21st Film Simulation mode"
+      },
+      "body": {
+        "text": "Ultra high saturation, based on FUJICHROME fortia SP film.",
+        "quote": "developed based on the design concept of “FUJICHROME fortia SP” color reversal film"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "REDESIGNED DIALS",
+      "headline": {
+        "text": "A LOCKING DRIVE DIAL",
+        "quote": "A new locking mechanism has been added to the drive dial"
+      },
+      "accent": {
+        "text": "CH SITS AT THE END OF THE DIAL",
+        "quote": "is positioned at the end of the dial"
+      },
+      "body": {
+        "text": "The lower dials are now recessed into the top plate.",
+        "quote": "By recessing the lower dials into the top plate"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "STABILIZATION + BATTERY",
+      "headline": {
+        "text": "8.0 STOPS OF IBIS",
+        "quote": "offering up to 8.0 stops at the center"
+      },
+      "accent": {
+        "text": "7.5 STOPS AT THE EDGES",
+        "quote": "7.5 stops at the periphery"
+      },
+      "body": {
+        "text": "Up to 770 frames can be captured on a single charge.",
+        "quote": "enabling up to 770 frames *13 to be captured on a single charge"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I have waited for this one. The X-T6 is here.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "It has a new 40.2MP X-Trans CMOS 6 HR sensor and X-Processor 6.",
+          "quote": "newly developed 40.2-megapixel back-illuminated"
+        },
+        {
+          "text": "FORTE CHROME is the 21st Film Simulation, with impressive rendering of landscapes and nature.",
+          "quote": "It delivers impressive rendering of landscapes and nature scenes"
+        }
+      ],
+      "closing": {
+        "text": "Are you upgrading from your X-T5?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Fujifilm just started a new generation.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The X-T6 is the first camera of the sixth generation X Series.",
+          "quote": "first model in the sixth generation of the X Series"
+        },
+        {
+          "text": "New DISTANCE MAPPING reads subject, foreground and background distances in real time.",
+          "quote": "recognizes in real time the distance relationships between the subject and the foreground and background"
+        }
+      ],
+      "closing": {
+        "text": "We want to know which new feature you would use first.",
+        "quote": ""
+      }
+    }
+  }
+}

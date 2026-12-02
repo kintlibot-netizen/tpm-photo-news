@@ -1,0 +1,115 @@
+{
+  "product": {
+    "text": "NIKON ZR",
+    "quote": "firmware version 2.00 for the Nikon ZR"
+  },
+  "cover": {
+    "label": "NIKON ZR UPDATE",
+    "headline": {
+      "text": "FIRMWARE VERSION 2.00",
+      "quote": "Firmware Version 2.00 for the Nikon ZR"
+    },
+    "subline": {
+      "text": "RED COLOR SCIENCE IN COMPACT H.265",
+      "quote": "enabling shooting that incorporates RED color science"
+    },
+    "subline_alt": {
+      "text": "THE FIRST MAJOR UPDATE SINCE LAUNCH",
+      "quote": "is the first major update for the Nikon ZR since its launch"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "NEW TONE MODE",
+      "headline": {
+        "text": "LOG3G10 IN H.265",
+        "quote": "has been added to the tone mode options for recording in the H.265 format"
+      },
+      "accent": {
+        "text": "SUPPORT FOR RED COLOR SCIENCE",
+        "quote": "Support for RED color science with compact H.265 recording"
+      },
+      "body": {
+        "text": "High ISO NR can now be set to one of four levels.",
+        "quote": "the level of [High ISO NR] can be selected from four settings"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "WIDER COLOR GAMUT",
+      "headline": {
+        "text": "REDWIDEGAMUTRGB",
+        "quote": "enabling shooting in the REDWideGamutRGB"
+      },
+      "accent": {
+        "text": "HIGH COLOR GRADING LATITUDE",
+        "quote": "high color-grading latitude made possible by RED color science"
+      },
+      "body": {
+        "text": "Compact H.265 footage gets smooth tonal gradation and a very wide gamut.",
+        "quote": "with its smooth tonal gradation and exceptionally wide color gamut"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "OPERABILITY",
+      "headline": {
+        "text": "MORE ON THE DIALS",
+        "quote": "can now be assigned to the command dials"
+      },
+      "accent": {
+        "text": "ISO, EXPOSURE, WB AND WBK",
+        "quote": "ISO sensitivity, exposure settings, white balance (WB), and white balance color temperature (WBK)"
+      },
+      "body": {
+        "text": "Put 3D LUT/View Assist on an Fn button to switch in one press.",
+        "quote": "assigning [3D LUT/View Assist] to an Fn button allows user to switch between these settings with a single operation"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I love this ZR update.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Firmware 2.00 adds Log3G10 to compact H.265 recording.",
+          "quote": "Log3G10 gamma when recording in the compact H.265 video file format"
+        },
+        {
+          "text": "You can now put ISO and white balance on the command dials.",
+          "quote": "can now be assigned to the command dials"
+        }
+      ],
+      "closing": {
+        "text": "Have you updated your ZR yet?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Big news for Nikon ZR shooters.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Version 2.00 is the first major update since the ZR launched.",
+          "quote": "is the first major update for the Nikon ZR since its launch"
+        },
+        {
+          "text": "A 3D LUT can now be applied to HDMI output.",
+          "quote": "Support for applying a 3D LUT to HDMI video output"
+        }
+      ],
+      "closing": {
+        "text": "We want to hear how you will use it.",
+        "quote": ""
+      }
+    }
+  }
+}
