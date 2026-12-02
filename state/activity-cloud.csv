@@ -388,3 +388,4 @@ time,type,outcome,details,who
 2026-12-02T19:03:19+08:00,check,ok,"Live check: 276 articles read, 175 in the time window, 5 passed the free rules, 1 alerts sent, 17 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-02T19:03:20+08:00,carousel,waiting for a carousel,"Story 9, RUMOR: Fujifilm X-T6 Powered by a New 40MP Sensor!: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
 2026-12-02T20:03:40+08:00,check,ok,"Live check: 276 articles read, 176 in the time window, 5 passed the free rules, 0 alerts sent, 17 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-02T20:58:09+08:00,check,ok,"Live check: 276 articles read, 179 in the time window, 6 passed the free rules, 0 alerts sent, 17 rumors waiting for a 2nd source, 0 feeds failed",
