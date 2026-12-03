@@ -1,0 +1,169 @@
+{
+  "product": {
+    "text": "NIKON Z70",
+    "quote": "the new Nikon Z70"
+  },
+  "cover": {
+    "label": "NEW FROM NIKON",
+    "headline": {
+      "text": "NIKON Z70",
+      "quote": "the new Nikon Z70"
+    },
+    "subline": {
+      "text": "A 41 MEGAPIXEL APS-C CAMERA",
+      "quote": "41-megapixel CMOS sensor"
+    },
+    "subline_alt": {
+      "text": "EXPEED 7 AND 8K/60P VIDEO",
+      "quote": "powered by the EXPEED 7 image-processing engine"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "NEW SENSOR",
+      "headline": {
+        "text": "41 MEGAPIXELS",
+        "quote": "41-megapixel CMOS sensor"
+      },
+      "accent": {
+        "text": "BACK ILLUMINATED CMOS, EXPEED 7",
+        "quote": "newly developed back-illuminated (BSI) 41-megapixel CMOS sensor"
+      },
+      "body": {
+        "text": "It is powered by the EXPEED 7 image processing engine.",
+        "quote": "powered by the EXPEED 7 image-processing engine"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "HIGH SPEED",
+      "headline": {
+        "text": "UP TO 120 FPS",
+        "quote": "high-speed continuous shooting at approximately 120 fps"
+      },
+      "accent": {
+        "text": "LIMITED TO A 2.4X CROP",
+        "quote": "limited to 2.4× cropped recording"
+      },
+      "body": {
+        "text": "That cropped recording is approximately 6.9 megapixels.",
+        "quote": "approximately 6.9 megapixels"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "NEW CONTROL",
+      "headline": {
+        "text": "ROTARY SELECTOR",
+        "quote": "feature a rotary multi-selector"
+      },
+      "accent": {
+        "text": "A FIRST IN THE NIKON Z SERIES",
+        "quote": "The Z70 is the first model in the Nikon Z series to feature a rotary multi-selector"
+      },
+      "body": {
+        "text": "The new scroll wheel enables fast and easy image review.",
+        "quote": "This new scroll wheel enables fast and easy image review"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "VIDEO",
+      "headline": {
+        "text": "8K/60P N-RAW VIDEO",
+        "quote": "12-bit 8K/60p N-RAW video internally"
+      },
+      "accent": {
+        "text": "RECORDED INSIDE THE CAMERA",
+        "quote": "record up to 12-bit 8K/60p N-RAW video internally"
+      },
+      "body": {
+        "text": "It also supports oversampled 4K/60p.",
+        "quote": "Supports oversampled 4K/60p"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "$2,199.95",
+          "quote": "suggested retail price (SRP) of $2199.95* for the body only"
+        },
+        "caption": {
+          "text": "BODY ONLY, SRP",
+          "quote": "for the body only"
+        }
+      },
+      {
+        "value": {
+          "text": "$2,629.95",
+          "quote": "$2629.95* bundled with the NIKKOR Z DX 18-140mm f/3.5-6.3 lens"
+        },
+        "caption": {
+          "text": "WITH THE 18-140MM LENS",
+          "quote": "bundled with the NIKKOR Z DX 18-140mm f/3.5-6.3 lens"
+        }
+      }
+    ],
+    "availability": {
+      "text": "AVAILABLE IN MID DECEMBER 2026",
+      "quote": "available in mid-December 2026"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "The 16-50mm f/2.8 kit is listed at a $2,799.95 SRP.",
+        "quote": "$2799.95* bundled with the NIKKOR Z DX 16-50mm f/2.8 lens"
+      },
+      "question": {
+        "text": "Will this be your next APS-C body?",
+        "quote": ""
+      }
+    }
+  },
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I have been waiting for this APS-C Nikon.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "It has a new 41 megapixel APS-C sensor.",
+          "quote": "41-megapixel CMOS sensor"
+        },
+        {
+          "text": "The 120 fps mode is limited to a 2.4x crop at about 6.9 megapixels.",
+          "quote": "limited to 2.4× cropped recording at approximately 6.9 megapixels"
+        }
+      ],
+      "closing": {
+        "text": "Would you make the jump to the Z70?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Nikon just announced a new APS-C body.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The Z70 can record 12 bit 8K/60p N-RAW video internally.",
+          "quote": "12-bit 8K/60p N-RAW video internally"
+        },
+        {
+          "text": "A rotary multi selector is new to the Nikon Z series.",
+          "quote": "The Z70 is the first model in the Nikon Z series to feature a rotary multi-selector"
+        }
+      ],
+      "closing": {
+        "text": "We want to know if this is the APS-C body you have been waiting for.",
+        "quote": ""
+      }
+    }
+  }
+}
