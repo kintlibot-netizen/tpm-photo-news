@@ -415,3 +415,6 @@ time,type,outcome,details,who
 2026-12-03T23:03:43+08:00,carousel,waiting for a carousel,"Story 88, Two new Leica Q3 43 Monochrom cameras rumored for next week: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
 2026-12-03T23:03:43+08:00,check,ok,"Live check: 276 articles read, 198 in the time window, 22 passed the free rules, 1 alerts sent, 23 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-03T23:57:49+08:00,check,ok,"Live check: 276 articles read, 200 in the time window, 22 passed the free rules, 0 alerts sent, 23 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-04T00:06:23+08:00,alert,sent,OFFICIAL: Nikon launches new wireless remote – but it WON'T WORK with your camera,
+2026-12-04T00:06:23+08:00,carousel,waiting for a carousel,"Story 103, Nikon launches new wireless remote – but it WON'T WORK with your camera: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
+2026-12-04T00:06:23+08:00,check,ok,"Live check: 276 articles read, 201 in the time window, 24 passed the free rules, 1 alerts sent, 23 rumors waiting for a 2nd source, 0 feeds failed",
