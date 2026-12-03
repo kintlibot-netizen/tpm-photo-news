@@ -402,3 +402,6 @@ time,type,outcome,details,who
 2026-12-03T06:03:50+08:00,check,ok,"Live check: 276 articles read, 197 in the time window, 14 passed the free rules, 0 alerts sent, 21 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-03T07:03:29+08:00,check,ok,"Live check: 276 articles read, 196 in the time window, 14 passed the free rules, 0 alerts sent, 21 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-03T08:04:04+08:00,check,ok,"Live check: 276 articles read, 199 in the time window, 15 passed the free rules, 0 alerts sent, 22 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-03T12:52:29+08:00,alert,sent,OFFICIAL: Nikon Z70 rumoured specs point to a 41MP ‘mirrorless D500’ with 8K 60p video,
+2026-12-03T12:52:29+08:00,carousel,waiting for a carousel,"Story 33, Nikon Z70 rumoured specs point to a 41MP ‘mirrorless D500’ with 8K 60p video: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
+2026-12-03T12:52:29+08:00,check,ok,"Live check: 276 articles read, 203 in the time window, 19 passed the free rules, 1 alerts sent, 24 rumors waiting for a 2nd source, 0 feeds failed",
