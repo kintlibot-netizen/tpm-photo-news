@@ -1,7 +1,7 @@
 # Fact-check: Nikon releases the Z70
 
 Official source: https://www.nikonusa.com/press-room/z70-da-dx-8-16mm
-Checked on: 2026-12-03
+Checked on: 2026-12-04
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -13,7 +13,7 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 4 | slide1 headline | 41 MEGAPIXELS | CONFIRMED | 41-megapixel CMOS sensor |
 | 5 | slide1 accent | BACK ILLUMINATED CMOS, EXPEED 7 | CONFIRMED | newly developed back-illuminated (BSI) 41-megapixel CMOS sensor |
 | 6 | slide1 body | It is powered by the EXPEED 7 image processing engine. | CONFIRMED | powered by the EXPEED 7 image-processing engine |
-| 7 | slide2 headline | UP TO 120 FPS | CONFIRMED | high-speed continuous shooting at approximately 120 fps |
+| 7 | slide2 headline | 120 FPS, 2.4X CROP | CONFIRMED | high-speed continuous shooting at approximately 120 fps is limited to 2.4× cropped recording |
 | 8 | slide2 accent | LIMITED TO A 2.4X CROP | CONFIRMED | limited to 2.4× cropped recording |
 | 9 | slide2 body | That cropped recording is approximately 6.9 megapixels. | CONFIRMED | approximately 6.9 megapixels |
 | 10 | slide3 headline | ROTARY SELECTOR | CONFIRMED | feature a rotary multi-selector |
