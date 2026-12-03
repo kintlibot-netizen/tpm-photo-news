@@ -422,3 +422,6 @@ time,type,outcome,details,who
 2026-12-04T02:04:01+08:00,check,ok,"Live check: 276 articles read, 195 in the time window, 24 passed the free rules, 0 alerts sent, 23 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-04T03:03:32+08:00,check,ok,"Live check: 276 articles read, 200 in the time window, 23 passed the free rules, 0 alerts sent, 23 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-04T04:03:41+08:00,check,ok,"Live check: 276 articles read, 198 in the time window, 24 passed the free rules, 0 alerts sent, 24 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-04T05:03:39+08:00,alert,sent,"OFFICIAL: Leica M EV1 Prime Kits price, specifications and availability announced",
+2026-12-04T05:03:39+08:00,carousel,waiting for a carousel,"Story 105, Leica M EV1 Prime Kits price, specifications and availability announced: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
+2026-12-04T05:03:39+08:00,check,ok,"Live check: 276 articles read, 199 in the time window, 25 passed the free rules, 1 alerts sent, 24 rumors waiting for a 2nd source, 0 feeds failed",
