@@ -405,3 +405,5 @@ time,type,outcome,details,who
 2026-12-03T12:52:29+08:00,alert,sent,OFFICIAL: Nikon Z70 rumoured specs point to a 41MP ‘mirrorless D500’ with 8K 60p video,
 2026-12-03T12:52:29+08:00,carousel,waiting for a carousel,"Story 33, Nikon Z70 rumoured specs point to a 41MP ‘mirrorless D500’ with 8K 60p video: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
 2026-12-03T12:52:29+08:00,check,ok,"Live check: 276 articles read, 203 in the time window, 19 passed the free rules, 1 alerts sent, 24 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-03T16:23:01+08:00,alert,sent,RUMOR: Nikon also announced a new WR-R12 wireless remote controller,
+2026-12-03T16:23:01+08:00,check,ok,"Live check: 276 articles read, 204 in the time window, 20 passed the free rules, 1 alerts sent, 23 rumors waiting for a 2nd source, 0 feeds failed",
