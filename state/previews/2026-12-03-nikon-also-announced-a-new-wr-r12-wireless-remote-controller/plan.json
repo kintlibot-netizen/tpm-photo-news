@@ -1,0 +1,143 @@
+{
+  "product": {
+    "text": "WR-R12 WIRELESS REMOTE CONTROLLER",
+    "quote": "WR-R12 Wireless Remote Controller"
+  },
+  "cover": {
+    "label": "NEW FROM NIKON",
+    "headline": {
+      "text": "WR-R12",
+      "quote": "WR-R12 Wireless Remote Controller"
+    },
+    "subline": {
+      "text": "SYNCHRONIZED SHUTTER RELEASE",
+      "quote": "enabling synchronized shutter release for the camera to which the WR-R12 is connected"
+    },
+    "subline_alt": {
+      "text": "TRIGGERS SB-5000 SPEEDLIGHTS",
+      "quote": "can be used to trigger firing of SB-5000 Speedlights"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "MULTI CAMERA",
+      "headline": {
+        "text": "SYNCHRONIZED RELEASE",
+        "quote": "enabling synchronized shutter release for the camera to which the WR-R12 is connected"
+      },
+      "accent": {
+        "text": "OTHER CAMERAS WITH WR-R11A OR WR-R11B",
+        "quote": "other cameras to which a WR-R11a or WR-R11b is connected"
+      },
+      "body": {
+        "text": "It connects to the digital accessory shoe.",
+        "quote": "connects to the digital accessory shoe"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "FLASH",
+      "headline": {
+        "text": "RADIO CONTROLLED FLASH",
+        "quote": "supports radio-controlled Advanced Wireless Lighting"
+      },
+      "accent": {
+        "text": "TRIGGERS SB-5000 SPEEDLIGHTS",
+        "quote": "can be used to trigger firing of SB-5000 Speedlights"
+      },
+      "body": {
+        "text": "It suits stage shows, sports and creative flash photography.",
+        "quote": "efficient shooting of stage performances and sporting events, as well as creative flash photography"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "POWER SWITCH",
+      "headline": {
+        "text": "BUILT IN POWER SWITCH",
+        "quote": "equipped with a power switch"
+      },
+      "accent": {
+        "text": "LESS DRAIN ON THE CAMERA BATTERY",
+        "quote": "minimizing drain on the camera’s battery"
+      },
+      "body": {
+        "text": "It allows operation while minimizing battery drain.",
+        "quote": "allows for operation while minimizing drain on the camera’s battery"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "$349.95",
+          "quote": "will have an SRP of $349.95*"
+        },
+        "caption": {
+          "text": "SRP",
+          "quote": "SRP (Suggested Retail Price)"
+        }
+      }
+    ],
+    "availability": {
+      "text": "SCHEDULED FOR MID DECEMBER 2026",
+      "quote": "scheduled for release mid-December 2026"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "Nikon lists the SRP only as a suggestion, dealers set actual prices.",
+        "quote": "listed only as a suggestion. Actual prices are set by dealers"
+      },
+      "question": {
+        "text": "Which shoot would you use it for?",
+        "quote": ""
+      }
+    }
+  },
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I like what this wireless remote can do.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "It can trigger firing of SB-5000 Speedlights.",
+          "quote": "can be used to trigger firing of SB-5000 Speedlights"
+        },
+        {
+          "text": "The SRP is $349.95 and release is scheduled for mid December 2026.",
+          "quote": "scheduled for release mid-December 2026 and will have an SRP of $349.95"
+        }
+      ],
+      "closing": {
+        "text": "Would you shoot multi camera events with it?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "We found a new wireless remote from Nikon.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "It connects to the digital accessory shoe.",
+          "quote": "connects to the digital accessory shoe"
+        },
+        {
+          "text": "A power switch helps minimize drain on the camera's battery.",
+          "quote": "equipped with a power switch that allows for operation while minimizing drain on the camera’s battery"
+        }
+      ],
+      "closing": {
+        "text": "Is flash or multi camera work your thing?",
+        "quote": ""
+      }
+    }
+  }
+}

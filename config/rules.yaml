@@ -449,3 +449,18 @@ official_override_stories:
     official_urls:
       - https://www.nikon.com/company/news/2026/1203_01/
       - https://www.nikonusa.com/press-room/z70-da-dx-8-16mm
+  # 100: Nikon WR-R12 wireless remote, filed from a rumor article, announced by Nikon on 2026-12-03 (approved by Kint 2026-12-05).
+  # Story 103 is the same remote from another article and is left as a duplicate.
+  100:
+    approved_by: Kint
+    approved_on: "2026-12-05"
+    title: "Nikon announces the WR-R12 wireless remote controller"
+    official_urls:
+      - https://www.nikonusa.com/press-room/z70-da-dx-8-16mm
+  # 101: NIKKOR Z DX 8-16mm f/2.8 VR, announced as in development by Nikon on 2026-12-03 (approved by Kint 2026-12-05).
+  101:
+    approved_by: Kint
+    approved_on: "2026-12-05"
+    title: "Nikon announces the development of the NIKKOR Z DX 8-16mm f/2.8 VR"
+    official_urls:
+      - https://www.nikonusa.com/press-room/z70-da-dx-8-16mm

@@ -1,0 +1,115 @@
+{
+  "product": {
+    "text": "NIKKOR Z DX 8-16MM F/2.8 VR",
+    "quote": "NIKKOR Z DX 8-16mm f/2.8 VR"
+  },
+  "cover": {
+    "label": "IN DEVELOPMENT AT NIKON",
+    "headline": {
+      "text": "NIKKOR Z DX 8-16MM F/2.8 VR",
+      "quote": "NIKKOR Z DX 8-16mm f/2.8 VR"
+    },
+    "subline": {
+      "text": "A FAST ULTRAWIDE ANGLE ZOOM LENS",
+      "quote": "a fast ultrawide-angle zoom lens"
+    },
+    "subline_alt": {
+      "text": "IN DEVELOPMENT FOR DX FORMAT",
+      "quote": "In Development: The NIKKOR Z DX 8-16mm f/2.8 VR Lens"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "FOCAL RANGE",
+      "headline": {
+        "text": "8-16MM FOCAL RANGE",
+        "quote": "covers a focal length range of 8-16mm"
+      },
+      "accent": {
+        "text": "LIKE A 12-24MM LENS IN FX FORMAT",
+        "quote": "Angle of view equivalent to that of a 12-24mm lens in FX/35mm [135] format"
+      },
+      "body": {
+        "text": "It is compatible with DX format mirrorless cameras.",
+        "quote": "compatible with APS-C size/DX-format mirrorless cameras"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "APERTURE",
+      "headline": {
+        "text": "F/2.8 APERTURE",
+        "quote": "a fast, constant maximum aperture of f/2.8"
+      },
+      "accent": {
+        "text": "A FAST CONSTANT MAXIMUM APERTURE",
+        "quote": "a fast, constant maximum aperture of f/2.8"
+      },
+      "body": {
+        "text": "It suits dynamic landscapes and dimly lit indoor portraits.",
+        "quote": "from capturing dynamic landscapes to dimly lit indoor portraits"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "ULTRAWIDE",
+      "headline": {
+        "text": "ULTRAWIDE AT 8MM",
+        "quote": "ultrawide-angle coverage at 8mm"
+      },
+      "accent": {
+        "text": "WITH EXCELLENT PORTABILITY",
+        "quote": "combines ultrawide-angle coverage at 8mm with excellent portability"
+      },
+      "body": {
+        "text": "It will expand the NIKKOR Z lens lineup for DX users.",
+        "quote": "will further expand the NIKKOR Z lens lineup for users of Nikon Z-series APS-C size/DX-format mirrorless cameras"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I want to see this ultrawide for DX.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Nikon is developing the NIKKOR Z DX 8-16mm f/2.8 VR.",
+          "quote": "announce the development of the NIKKOR Z DX 8-16mm f/2.8 VR"
+        },
+        {
+          "text": "It has a fast, constant maximum aperture of f/2.8.",
+          "quote": "a fast, constant maximum aperture of f/2.8"
+        }
+      ],
+      "closing": {
+        "text": "Would you shoot landscapes with an 8-16mm?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "We are watching Nikon's new DX ultrawide.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The 8-16mm angle of view is equivalent to a 12-24mm lens in FX format.",
+          "quote": "Angle of view equivalent to that of a 12-24mm lens in FX/35mm [135] format"
+        },
+        {
+          "text": "Nikon will announce further information at a later date.",
+          "quote": "Further information will be announced at a later date"
+        }
+      ],
+      "closing": {
+        "text": "What do you want to know about this lens first?",
+        "quote": ""
+      }
+    }
+  }
+}
