@@ -1,0 +1,153 @@
+{
+  "product": {
+    "text": "LEICA M EV1",
+    "quote": "The Leica M EV1 with integrated electronic viewfinder"
+  },
+  "cover": {
+    "label": "NEW FROM LEICA",
+    "headline": {
+      "text": "LEICA M EV1 KITS",
+      "quote": "Leica M EV1 Kits"
+    },
+    "subline": {
+      "text": "WITH A 35 MM OR 50 MM LENS",
+      "quote": "with either a 35 mm or 50 mm lens"
+    },
+    "subline_alt": {
+      "text": "NOW IN TWO KIT VARIANTS",
+      "quote": "now available in two kit variants"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "THE CAMERA",
+      "headline": {
+        "text": "LEICA M EV1",
+        "quote": "The Leica M EV1 with integrated electronic viewfinder"
+      },
+      "accent": {
+        "text": "INTEGRATED ELECTRONIC VIEWFINDER",
+        "quote": "integrated electronic viewfinder"
+      },
+      "body": {
+        "text": "It assists with precise manual focusing.",
+        "quote": "it assists with precise manual focusing"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "PRIME KIT 35",
+      "headline": {
+        "text": "SUMMICRON-M 35 F/2",
+        "quote": "Summicron-M 35 f/2 ASPH."
+      },
+      "accent": {
+        "text": "EVERYDAY USE, TRAVEL AND STREET",
+        "quote": "everyday use, travel and street photography"
+      },
+      "body": {
+        "text": "A versatile focal length for everyday use.",
+        "quote": "a versatile focal length for everyday use"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "PRIME KIT 50",
+      "headline": {
+        "text": "SUMMICRON-M 50 F/2",
+        "quote": "Summicron-M 50 f/2 complements the camera"
+      },
+      "accent": {
+        "text": "A CLASSIC PERSPECTIVE",
+        "quote": "Its classic perspective is ideal for portraits"
+      },
+      "body": {
+        "text": "Ideal for portraits and a focused view of the subject.",
+        "quote": "ideal for portraits and a focused view of the subject"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "9,450 EUROS",
+          "quote": "The M EV1 Prime Kit 35 costs 9,450 euros including VAT"
+        },
+        "caption": {
+          "text": "PRIME KIT 35, INCLUDING VAT",
+          "quote": "The M EV1 Prime Kit 35 costs 9,450 euros including VAT"
+        }
+      },
+      {
+        "value": {
+          "text": "8,950 EUROS",
+          "quote": "the M EV1 Prime Kit 50 costs 8,950 euros including VAT"
+        },
+        "caption": {
+          "text": "PRIME KIT 50, INCLUDING VAT",
+          "quote": "the M EV1 Prime Kit 50 costs 8,950 euros including VAT"
+        }
+      }
+    ],
+    "availability": {
+      "text": "NOW AVAILABLE WORLDWIDE",
+      "quote": "now available worldwide"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "Sold in Leica Stores, the Leica Online Store and by authorised dealers.",
+        "quote": "in Leica Stores, the Leica Online Store and from authorised dealers"
+      },
+      "question": {
+        "text": "Which kit would you start with?",
+        "quote": ""
+      }
+    }
+  },
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I have my eye on these two Leica kits.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The kits pair it with a Summicron-M 35 f/2 ASPH. or a Summicron-M 50 f/2.",
+          "quote": "The M EV1 Prime Kit 35 includes the Summicron-M 35 f/2 ASPH."
+        },
+        {
+          "text": "Prime Kit 35 costs 9,450 euros including VAT.",
+          "quote": "The M EV1 Prime Kit 35 costs 9,450 euros including VAT"
+        }
+      ],
+      "closing": {
+        "text": "Would you pick the 35 or the 50?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "We spotted two new Leica M EV1 kits.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Prime Kit 50 costs 8,950 euros including VAT.",
+          "quote": "the M EV1 Prime Kit 50 costs 8,950 euros including VAT"
+        },
+        {
+          "text": "Both kits are now available worldwide.",
+          "quote": "Both Leica M EV1 kits are now available worldwide"
+        }
+      ],
+      "closing": {
+        "text": "Which lens would you choose for your M EV1?",
+        "quote": ""
+      }
+    }
+  }
+}

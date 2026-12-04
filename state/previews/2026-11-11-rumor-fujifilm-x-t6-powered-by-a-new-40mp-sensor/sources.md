@@ -1,4 +1,4 @@
-# Sources: RUMOR: Fujifilm X-T6 Powered by a New 40MP Sensor!
+# Sources: Fujifilm launches the FUJIFILM X-T6
 
 Official source for every fact on the slides and captions: https://www.fujifilm.com/jp/en/news/hq/14248
 Official page text checked: 13508 characters.

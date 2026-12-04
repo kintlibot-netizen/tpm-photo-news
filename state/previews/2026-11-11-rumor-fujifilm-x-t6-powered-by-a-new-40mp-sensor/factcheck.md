@@ -1,4 +1,4 @@
-# Fact-check: RUMOR: Fujifilm X-T6 Powered by a New 40MP Sensor!
+# Fact-check: Fujifilm launches the FUJIFILM X-T6
 
 Official source: https://www.fujifilm.com/jp/en/news/hq/14248
 Checked on: 2026-12-02

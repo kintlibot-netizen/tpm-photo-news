@@ -1,4 +1,4 @@
-REVIEW: RUMOR: Fujifilm X-T6 Powered by a New 40MP Sensor!
+REVIEW: Fujifilm launches the FUJIFILM X-T6
 Folder: 2026-11-11-rumor-fujifilm-x-t6-powered-by-a-new-40mp-sensor
 
 What is here:
