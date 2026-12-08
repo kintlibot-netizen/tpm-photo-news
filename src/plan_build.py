@@ -56,7 +56,8 @@ import timing
 ROOT = Path(__file__).resolve().parent.parent
 PLAN_DIR = ROOT / "data" / "plans"  # local only (data/ is never committed)
 PREVIEW_ROOT = ROOT / "output" / "plan-previews"  # dry runs: never synced to state/, never on the dashboard
-BUILD_KEYS = ("story", "brand", "official_url", "images", "verdicts", "author", "notes", "instagram_hashtags", "title")
+BUILD_KEYS = ("story", "brand", "official_url", "images", "verdicts", "author", "notes", "instagram_hashtags", "title",
+              "closing_question")
 FEATURE_TITLE_MIN, FEATURE_TITLE_MAX = 12, 110  # a feature carousel's own title (see feature_title)
 HASHTAG = re.compile(r"[A-Za-z][A-Za-z0-9]{1,29}")
 HASHTAGS_MIN, HASHTAGS_MAX = 3, 8
@@ -195,6 +196,24 @@ def instagram_hashtags(value) -> list[str]:
     if not HASHTAGS_MIN <= len(tags) <= HASHTAGS_MAX:
         raise PlanInputError(f"instagram_hashtags: use {HASHTAGS_MIN} to {HASHTAGS_MAX} hashtags, not {len(tags)}")
     return tags
+
+
+CLOSING_QUESTION_MAX = 48
+
+
+def closing_question(value) -> str | None:
+    """The plan's own closing slide question (a build field), for a carousel about one product, for example
+    "Would you add this lens to your kit?". Shown in capitals. None keeps the standard wording. It must be a plain
+    question that states no product fact: one sentence ending in a question mark, with no digits, no dashes."""
+    if value is None:
+        return None
+    text = " ".join(str(value).split())
+    if not text.endswith("?") or text.count("?") != 1 or len(text) > CLOSING_QUESTION_MAX:
+        raise PlanInputError(f"closing_question: one question of at most {CLOSING_QUESTION_MAX} characters ending in "
+                             "a question mark")
+    if any(ch.isdigit() for ch in text) or any(ch in text for ch in "\u2014\u2013-/"):
+        raise PlanInputError("closing_question: no digits, dashes or slashes (it states no product fact)")
+    return text.upper()
 
 
 def add_instagram_hashtags(out_dir: Path, tags: list[str]) -> None:
@@ -474,6 +493,7 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
         raise PlanInputError(f"story {story.id} is built under Kint's official override: official_url must be one "
                              f"of {', '.join(override['official_urls'])}")
     hashtags = instagram_hashtags(meta.get("instagram_hashtags"))
+    closing_text = closing_question(meta.get("closing_question"))
     own_title = feature_title(meta)
     if own_title and not dry_run:
         raise carousel.Refused("A feature carousel (a plan with its own title) is a preview only for now: build it "
@@ -555,7 +575,8 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
                 plan_data, title=title, official_text=fact_text, verdicts=verdicts, out_dir=out_dir,
                 official_url=page.url, article_links=article_links, press_images=True, render=render,
                 checked_on=now.astimezone(dashboard.MANILA).strftime("%Y-%m-%d"), extra_notes=extra,
-                candidates_md=candidates_md, closing=bool(config.get("closing_slide", True)), clock=clock)
+                candidates_md=candidates_md, closing=bool(config.get("closing_slide", True)), clock=clock,
+                closing_question=closing_text)
     finally:
         official.disable_page_cache()
         images.IMAGE_CACHE_DIR = None

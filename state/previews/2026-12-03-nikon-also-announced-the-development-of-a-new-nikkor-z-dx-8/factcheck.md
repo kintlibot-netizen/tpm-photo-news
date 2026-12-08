@@ -1,7 +1,7 @@
 # Fact-check: Nikon announces the development of the NIKKOR Z DX 8-16mm f/2.8 VR
 
 Official source: https://www.nikonusa.com/press-room/z70-da-dx-8-16mm
-Checked on: 2026-12-05
+Checked on: 2026-12-09
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -34,6 +34,6 @@ Confirmed: 20. Removed (not confirmed): 0.
 
 | Level | Rule | Where | Finding |
 |---|---|---|---|
-| WARN | image size | slide 02 | the image covers 61% of the slide; aim for 65% or more |
-| WARN | image size | slide 03 | the image covers 61% of the slide; aim for 65% or more |
-| WARN | image size | slide 04 | the image covers 61% of the slide; aim for 65% or more |
+| WARN | image size | slide 02 | the image covers 63% of the slide; aim for 65% or more |
+| WARN | image size | slide 03 | the image covers 60% of the slide; aim for 65% or more |
+| WARN | image size | slide 04 | the image covers 62% of the slide; aim for 65% or more |

@@ -57,7 +57,10 @@ official_domains:
   Canon: [canon.com, global.canon]
   # nikon.com news releases serve their figures from Nikon's own Adobe Scene7 host nikon.scene7.com (only that host,
   # not all of scene7.com). An image is only accepted when it also appears on the nikon.com page named in the plan.
-  Nikon: [nikon.com, nikonusa.com, nikon.scene7.com]
+  # nikonusa.com press pages serve their photos from Nikon USA's own Contentstack asset space, which is the path
+  # images.contentstack.io/v3/assets/blt0e5ec1de4817c440/ (only that path, not the rest of contentstack.io, which
+  # hosts other companies). An image is only accepted when it also appears on the nikonusa.com page named in the plan.
+  Nikon: [nikon.com, nikonusa.com, nikon.scene7.com, images.contentstack.io/v3/assets/blt0e5ec1de4817c440/]
   Sony: [sony.com, sony.net, alphauniverse.com]
   # fujifilm-x.com serves its page images from its own CDN host fujifilm-x.b-cdn.net (only that host, not all of
   # b-cdn.net). An image is only accepted when it also appears on the fujifilm-x.com page named in the plan.

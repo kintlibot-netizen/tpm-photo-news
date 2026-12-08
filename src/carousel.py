@@ -572,7 +572,7 @@ def assemble(plan_data, *, title: str, official_text: str, verdicts: dict | None
              official_url: str, article_links: list[tuple[str, str]], press_images: bool,
              render: bool, checked_on: str, extra_notes: list[str] | None = None,
              candidates_md: str | None = None, is_sample: bool = False, closing: bool = False,
-             clock: timing.Clock | None = None) -> dict:
+             clock: timing.Clock | None = None, closing_question: str | None = None) -> dict:
     """Checks the facts, lints the text, writes the folder, renders the PNGs and runs the design check.
     closing=True adds the call to action slide at the end when there is room (carousel_plan.closing_view).
     clock (a timing.Clock) times the render and the design check and saves every step's time in status.json."""
@@ -581,7 +581,8 @@ def assemble(plan_data, *, title: str, official_text: str, verdicts: dict | None
     plan = carousel_plan.load_plan(plan_data)
     report = carousel_plan.verify(plan, official_text, verdicts)
     views = carousel_plan.build_views(plan)
-    closing_slide = carousel_plan.closing_view(views, design_check.slide_limit(views)) if closing else None
+    closing_slide = (carousel_plan.closing_view(views, design_check.slide_limit(views), closing_question)
+                     if closing else None)
     if closing_slide:
         views.append(closing_slide)
     captions = {who: carousel_plan.build_caption(plan, who) for who in ("david", "tpm")}

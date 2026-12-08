@@ -568,7 +568,7 @@ CLOSING_CTA = "SAVE THIS POST. SHARE YOUR TAKE."
 BRAND_LINE = "THE PHOTO MENTORSHIP"
 
 
-def closing_view(views: list[dict], max_slides: int) -> dict | None:
+def closing_view(views: list[dict], max_slides: int, question: str | None = None) -> dict | None:
     """The last slide: a clear call to action. It states no product fact at all (only the question, the confirmed
     feature names already on the slides as a recap, the save and comment prompt and the TPM name), so nothing on it can
     be wrong. Left out when the carousel already ends on the price slide (that slide has its own call to action), when
@@ -578,7 +578,9 @@ def closing_view(views: list[dict], max_slides: int) -> dict | None:
     features = [" ".join(v["headline"].split()) for v in views if v["type"] == "feature" and not v.get("step")]
     if not features:
         return None
-    question = "WHICH ONE WOULD YOU TRY FIRST?" if len(features) >= 2 else "WOULD YOU USE THIS?"
+    # A plan about a single product (its own "closing_question" build field) words the question itself; every other
+    # carousel keeps the standard wording.
+    question = question or ("WHICH ONE WOULD YOU TRY FIRST?" if len(features) >= 2 else "WOULD YOU USE THIS?")
     return {
         "type": "closing",
         "label": CLOSING_LABEL,

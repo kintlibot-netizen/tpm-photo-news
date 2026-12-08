@@ -228,8 +228,19 @@ def product_text(markup: str, terms: list[str], others: list[str] = ()) -> tuple
 
 
 def host_allowed(url: str, domains: list[str]) -> bool:
-    host = (urlsplit(url).hostname or "").lower()
-    return any(host == d or host.endswith("." + d) for d in domains)
+    """True when the URL is on one of the domains (subdomains count). An entry written "host/path" (for example a
+    shared CDN such as images.contentstack.io/v3/assets/<brand's stack id>/) matches only that exact host and only
+    URLs whose path starts with that path, so the brand's own files are allowed and nobody else's on the same host."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    for d in domains:
+        if "/" in d:
+            d_host, _, d_path = d.partition("/")
+            if host == d_host.lower() and parts.path.startswith("/" + d_path):
+                return True
+        elif host == d or host.endswith("." + d):
+            return True
+    return False
 
 
 def official_links(markup: str, base_url: str, domains: list[str]) -> list[str]:
