@@ -1,0 +1,131 @@
+{
+  "product": {
+    "text": "EXTENDER RF1.4X/RF2X",
+    "quote": "Extender RF1.4x/RF2x"
+  },
+  "cover": {
+    "label": "SERVICE NOTICE FROM CANON",
+    "headline": {
+      "text": "EXTENDER RF1.4X/RF2X",
+      "quote": "Extender RF1.4x/RF2x"
+    },
+    "subline": {
+      "text": "A POTENTIAL ISSUE HAS BEEN CONFIRMED",
+      "quote": "a potential issue has been confirmed for Extender RF1.4x/RF2x"
+    },
+    "subline_alt": {
+      "text": "CHECK THE LENS RELEASE LEVER",
+      "quote": "When pressing the lens release lever, it should move smoothly with no stiffness"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "THE NOTICE",
+      "headline": {
+        "text": "EXTENDER RF1.4X AND RF2X",
+        "quote": "Extender RF1.4x Extender RF2x"
+      },
+      "accent": {
+        "text": "BOTH ARE LISTED AS AFFECTED",
+        "quote": "Affected product"
+      },
+      "body": {
+        "text": "Canon says a potential issue has been confirmed.",
+        "quote": "a potential issue has been confirmed for Extender RF1.4x/RF2x"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "HOW TO CHECK",
+      "headline": {
+        "text": "CHECK THE LENS LOCK",
+        "quote": "When using an extender, please ensure to check the following"
+      },
+      "accent": {
+        "text": "BEFORE YOU USE AN EXTENDER",
+        "quote": "When using an extender, please ensure to check the following"
+      },
+      "body": {
+        "text": "1. Check the RF lens is securely attached and locked in place. 2. The lens release lever should move smoothly, with no stiffness.",
+        "quote": "The RF lens is securely attached to the extender and locked in place correctly"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "THE SYMPTOM",
+      "headline": {
+        "text": "STIFF RELEASE LEVER",
+        "quote": "If the lens release lever feels stiff and cannot operate smoothly"
+      },
+      "accent": {
+        "text": "THE LENS MAY NOT BE LOCKED CORRECTLY",
+        "quote": "the RF lens may not be locked in place correctly"
+      },
+      "body": {
+        "text": "Canon says the RF lens may come off if used in that condition.",
+        "quote": "If used in this condition, the RF lens may come off"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "WHAT TO DO",
+      "headline": {
+        "text": "REQUEST AN INSPECTION",
+        "quote": "please request for an inspection and repair at your nearest service centre"
+      },
+      "accent": {
+        "text": "AND REPAIR AT YOUR NEAREST SERVICE CENTRE",
+        "quote": "an inspection and repair at your nearest service centre"
+      },
+      "body": {
+        "text": "Do this if you notice anything unusual when operating the lens release lever.",
+        "quote": "If you notice anything unusual when operating the lens release lever"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I would check my extender lever today.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Canon has confirmed a potential issue for the Extender RF1.4x and RF2x.",
+          "quote": "a potential issue has been confirmed for Extender RF1.4x/RF2x"
+        },
+        {
+          "text": "The lens release lever should move smoothly with no stiffness.",
+          "quote": "When pressing the lens release lever, it should move smoothly with no stiffness"
+        }
+      ],
+      "closing": {
+        "text": "Have you checked yours yet?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "A notice is out for the RF extenders.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Canon asks users to check that the RF lens is locked in place correctly.",
+          "quote": "The RF lens is securely attached to the extender and locked in place correctly"
+        },
+        {
+          "text": "If anything feels unusual, Canon asks for an inspection and repair at a service centre.",
+          "quote": "please request for an inspection and repair at your nearest service centre"
+        }
+      ],
+      "closing": {
+        "text": "Tell us if you shoot with an extender.",
+        "quote": ""
+      }
+    }
+  }
+}

@@ -54,7 +54,12 @@ image_pages:
 # before the first real build; a wrong or missing domain means "no official page found".
 official_domains:
   # Matching includes subdomains (usa.canon.com is covered by canon.com).
-  Canon: [canon.com, global.canon]
+  # Story 59 (Extender RF1.4x/RF2x service notice): usa.canon.com refuses scripts (403), so the same notice is read
+  # on Canon South & Southeast Asia's own page (only that notice's folder, not the rest of asia.canon), and the two
+  # extenders' official press photos come from Canon Japan's July 2020 release (only that month's folder of
+  # canon.jp news releases; its photo-library files are on the same canon.jp host as the page that shows them).
+  Canon: [canon.com, global.canon, asia.canon/en/support/to-users-of-extender-rf14rf2/,
+          canon.jp/corporate/newsrelease/2020/2020-07/]
   # nikon.com news releases serve their figures from Nikon's own Adobe Scene7 host nikon.scene7.com (only that host,
   # not all of scene7.com). An image is only accepted when it also appears on the nikon.com page named in the plan.
   # nikonusa.com press pages serve their photos from Nikon USA's own Contentstack asset space, which is the path

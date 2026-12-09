@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAN_DIR = ROOT / "data" / "plans"  # local only (data/ is never committed)
 PREVIEW_ROOT = ROOT / "output" / "plan-previews"  # dry runs: never synced to state/, never on the dashboard
 BUILD_KEYS = ("story", "brand", "official_url", "images", "verdicts", "author", "notes", "instagram_hashtags", "title",
-              "closing_question", "price_source_url")
+              "closing_question", "price_source_url", "folder_date")
 FEATURE_TITLE_MIN, FEATURE_TITLE_MAX = 12, 110  # a feature carousel's own title (see feature_title)
 HASHTAG = re.compile(r"[A-Za-z][A-Za-z0-9]{1,29}")
 HASHTAGS_MIN, HASHTAGS_MAX = 3, 8
@@ -88,6 +88,23 @@ def split_input(data: dict) -> tuple[dict, dict]:
     plan = {k: copy.deepcopy(v) for k, v in data.items() if k not in BUILD_KEYS}
     meta = {k: copy.deepcopy(data[k]) for k in BUILD_KEYS if k in data}
     return plan, meta
+
+
+def folder_date(meta: dict) -> str | None:
+    """The plan's optional "folder_date" (YYYY-MM-DD): the date in the preview folder's name. The share page keeps the
+    newest folders first, so a story whose official announcement is later than the day its rumor was first seen gets
+    the announcement day. The rest of the folder name (the title slug) is not changed. None when the plan has none."""
+    value = meta.get("folder_date")
+    if value is None:
+        return None
+    text = str(value).strip()
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+    except ValueError:
+        raise PlanInputError(f"folder_date must be a date written YYYY-MM-DD, not {text!r}") from None
+    if len(text) != 10:
+        raise PlanInputError(f"folder_date must be a date written YYYY-MM-DD, not {text!r}")
+    return text
 
 
 def feature_title(meta: dict) -> str | None:
@@ -544,6 +561,8 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
         views = carousel_plan.build_views(plan)
 
         folder = carousel.item_folder(own_title or story.title, story.first_seen)
+        if folder_date(meta):
+            folder = folder.with_name(folder_date(meta) + folder.name[10:])
         out_dir = (Path(preview_root) if preview_root else PREVIEW_ROOT) / folder.name if dry_run else folder
         if not dry_run:
             current = carousel_status.read_status(out_dir)["status"] if out_dir.exists() else None

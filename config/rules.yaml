@@ -426,6 +426,16 @@ official_override_stories:
     official_urls:
       - https://www.nikon.com/company/news/2026/1029_01/
       - https://www.nikonusa.com/press-room/NIKKOR-Z-120-300mm
+  # 59: Canon service notice for the Extender RF1.4x and RF2x, filed from a news site that called it an urgent warning;
+  # Canon's own notice is the only source (approved by Kint 2026-12-09). usa.canon.com refuses scripts, so the same
+  # notice on Canon South & Southeast Asia's page (posted 17 Nov 2026) is also listed and is the page the facts are quoted from.
+  59:
+    approved_by: Kint
+    approved_on: "2026-12-09"
+    title: "Canon issues a service notice for the Extender RF1.4x and RF2x"
+    official_urls:
+      - https://www.usa.canon.com/support/canon-product-advisories/Service-Notice-Extender-RF1-4-x-Extender-RF2x-Check-the-Locking-Mechanism-when-Attaching-a-Lens
+      - https://asia.canon/en/support/to-users-of-extender-rf14rf2/notice
   # 95: Sony Camera Verify, filed from a news site, announced by Sony on 2026-12-02 (approved by Kint 2026-12-03).
   95:
     approved_by: Kint

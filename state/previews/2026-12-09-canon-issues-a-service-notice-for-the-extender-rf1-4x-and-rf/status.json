@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "history": [
+    {
+      "event": "built",
+      "at": "2026-12-09T16:05:48+00:00"
+    }
+  ],
+  "build": {
+    "slides": 6,
+    "confirmed": 23,
+    "removed_count": 0,
+    "removed": [],
+    "missing": [],
+    "placed": [
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png"
+    ],
+    "design_summary": "Design check: 0 fail, 1 warn.",
+    "design_fail": 0,
+    "design_warn": 1,
+    "captions_words": {
+      "david": 34,
+      "tpm": 45
+    },
+    "official_url": "https://asia.canon/en/support/to-users-of-extender-rf14rf2/notice",
+    "title": "Canon issues a service notice for the Extender RF1.4x and RF2x",
+    "fact_check_passed": true,
+    "lint_passed": true,
+    "sample": false,
+    "cover_collage": true,
+    "closing": true,
+    "timings": {
+      "official page": 0.1,
+      "official images (checked plan images)": 6.7,
+      "render slides (one browser for all)": 7.7,
+      "design check": 0.0,
+      "total": 14.8
+    }
+  },
+  "built_at": "2026-12-09T16:12:59+00:00",
+  "posts": [],
+  "made_by": "Grok Bot",
+  "made_without_claude": true,
+  "preview": true
+}

@@ -1,5 +1,5 @@
-REVIEW: Fujifilm launches the FUJIFILM X-T6
-Folder: 2026-11-11-rumor-fujifilm-x-t6-powered-by-a-new-40mp-sensor
+﻿REVIEW: Fujifilm launches the FUJIFILM X-T6
+Folder: 2026-12-02-rumor-fujifilm-x-t6-powered-by-a-new-40mp-sensor
 
 What is here:
   01.png, 02.png ... the slides (1080 x 1440)
