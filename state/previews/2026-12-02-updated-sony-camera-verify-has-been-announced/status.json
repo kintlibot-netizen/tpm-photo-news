@@ -13,7 +13,7 @@
     "removed": [],
     "missing": [],
     "placed": [
-      "01.png",
+      "01.webp",
       "02.png",
       "03.png",
       "04.png",
@@ -34,14 +34,14 @@
     "sample": false,
     "cover_collage": true,
     "timings": {
-      "official page": 0.1,
-      "official images (checked plan images)": 8.4,
-      "render slides (one browser for all)": 5.4,
+      "official page": 0.2,
+      "official images (checked plan images)": 9.5,
+      "render slides (one browser for all)": 7.1,
       "design check": 0.0,
-      "total": 14.1
+      "total": 17.1
     }
   },
-  "built_at": "2026-12-02T16:47:42+00:00",
+  "built_at": "2026-12-09T15:34:43+00:00",
   "posts": [],
   "made_by": "Grok Bot",
   "made_without_claude": true,

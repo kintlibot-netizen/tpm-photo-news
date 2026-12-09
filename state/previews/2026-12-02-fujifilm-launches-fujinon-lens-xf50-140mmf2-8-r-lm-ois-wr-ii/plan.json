@@ -85,7 +85,35 @@
     }
   ],
   "comparison": null,
-  "price": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "$1,799.95 USD",
+          "quote": "Retail Price of $1,799.95 USD"
+        },
+        "caption": {
+          "text": "XF50-140MM II, US MSRP",
+          "quote": "XF50-140mmF2.8 R LM OIS WR II lens"
+        }
+      }
+    ],
+    "availability": {
+      "text": "SCHEDULED FOR FEBRUARY 2027",
+      "quote": "scheduled to be available in February 2027"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "In Canada the lens is listed at $2,299.99 CAD.",
+        "quote": "$2,299.99 CAD"
+      },
+      "question": {
+        "text": "Is this your next telephoto zoom?",
+        "quote": ""
+      }
+    }
+  },
   "captions": {
     "david": {
       "hook": {

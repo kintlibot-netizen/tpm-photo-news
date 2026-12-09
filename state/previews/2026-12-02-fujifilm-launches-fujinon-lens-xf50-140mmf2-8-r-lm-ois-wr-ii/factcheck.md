@@ -1,7 +1,7 @@
 # Fact-check: Fujifilm launches the FUJINON XF50-140mmF2.8 R LM OIS WR II
 
 Official source: https://www.fujifilm.com/jp/en/news/hq/14249
-Checked on: 2026-12-03
+Checked on: 2026-12-09
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -22,16 +22,21 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 13 | slide4 headline | APERTURE CLICK SWITCH | CONFIRMED | features an “Aperture Click Switch” |
 | 14 | slide4 accent | SMOOTH, SEAMLESS APERTURE CONTROL | CONFIRMED | enabling smooth, seamless aperture control similar to that of a cinema lens |
 | 15 | slide4 body | Set it to OFF to remove click sounds and vibrations. | CONFIRMED | When set to OFF, click sounds and vibrations are eliminated |
-| 16 | captions david hook | I love seeing a lighter pro zoom. | NOT A FACT | - |
-| 17 | captions david fact1 | The new XF50-140mm II is about 38% lighter than its predecessor. | CONFIRMED | the new lens is approximately 40mm shorter and 38% lighter |
-| 18 | captions david fact2 | It is the first Fujifilm zoom with a floating focus system. | CONFIRMED | the first Fujifilm zoom lens to feature a floating focus system |
-| 19 | captions david closing | Would you carry this one all day? | NOT A FACT | - |
-| 20 | captions tpm hook | Fujifilm just refreshed a favourite telephoto zoom. | NOT A FACT | - |
-| 21 | captions tpm fact1 | The XF50-140mm II keeps F2.8 across the whole zoom range. | CONFIRMED | maximum aperture of F2.8 throughout the zoom range |
-| 22 | captions tpm fact2 | Minimum focus drops from 1m to 0.5m for bigger close-ups. | CONFIRMED | reduced from 1m to 0.5m |
-| 23 | captions tpm closing | We want to know what you would shoot with it first. | NOT A FACT | - |
+| 16 | price 1 value | $1,799.95 USD | CONFIRMED | Retail Price of $1,799.95 USD |
+| 17 | price 1 caption | XF50-140MM II, US MSRP | CONFIRMED | XF50-140mmF2.8 R LM OIS WR II lens |
+| 18 | price availability | SCHEDULED FOR FEBRUARY 2027 | CONFIRMED | scheduled to be available in February 2027 |
+| 19 | price quick_take sentence | In Canada the lens is listed at $2,299.99 CAD. | CONFIRMED | $2,299.99 CAD |
+| 20 | price question | Is this your next telephoto zoom? | NOT A FACT | - |
+| 21 | captions david hook | I love seeing a lighter pro zoom. | NOT A FACT | - |
+| 22 | captions david fact1 | The new XF50-140mm II is about 38% lighter than its predecessor. | CONFIRMED | the new lens is approximately 40mm shorter and 38% lighter |
+| 23 | captions david fact2 | It is the first Fujifilm zoom with a floating focus system. | CONFIRMED | the first Fujifilm zoom lens to feature a floating focus system |
+| 24 | captions david closing | Would you carry this one all day? | NOT A FACT | - |
+| 25 | captions tpm hook | Fujifilm just refreshed a favourite telephoto zoom. | NOT A FACT | - |
+| 26 | captions tpm fact1 | The XF50-140mm II keeps F2.8 across the whole zoom range. | CONFIRMED | maximum aperture of F2.8 throughout the zoom range |
+| 27 | captions tpm fact2 | Minimum focus drops from 1m to 0.5m for bigger close-ups. | CONFIRMED | reduced from 1m to 0.5m |
+| 28 | captions tpm closing | We want to know what you would shoot with it first. | NOT A FACT | - |
 
-Confirmed: 23. Removed (not confirmed): 0.
+Confirmed: 28. Removed (not confirmed): 0.
 
 ## Design check
 

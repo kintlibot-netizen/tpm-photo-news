@@ -69,6 +69,22 @@
     },
     {
       "template": "left_body",
+      "label": "STABILIZATION",
+      "headline": {
+        "text": "IN-BODY STABILIZATION",
+        "quote": "in-body image stabilization"
+      },
+      "accent": {
+        "text": "A FIRST FOR A NIKON APS-C MIRRORLESS",
+        "quote": "a first for a Nikon APS-C mirrorless camera"
+      },
+      "body": {
+        "text": "It uses Vibration Reduction (VR) built into the camera body.",
+        "quote": "Vibration Reduction (VR) in-body image stabilization"
+      }
+    },
+    {
+      "template": "left_body",
       "label": "VIDEO",
       "headline": {
         "text": "8K/60P N-RAW VIDEO",

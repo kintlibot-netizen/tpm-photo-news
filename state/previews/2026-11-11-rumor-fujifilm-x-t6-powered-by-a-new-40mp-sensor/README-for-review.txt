@@ -11,7 +11,7 @@ What is here:
   images\            the product images on the slides
 
 Slides: 7
-Facts confirmed: 26. Removed as not confirmed: 0.
+Facts confirmed: 33. Removed as not confirmed: 0.
 Missing images (placeholder shown): none
 Design check: Design check: passed, no findings.
 

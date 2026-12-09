@@ -7,8 +7,8 @@
     }
   ],
   "build": {
-    "slides": 6,
-    "confirmed": 30,
+    "slides": 7,
+    "confirmed": 33,
     "removed_count": 0,
     "removed": [],
     "missing": [],
@@ -18,7 +18,8 @@
       "03.png",
       "04.png",
       "05.png",
-      "06.png"
+      "06.png",
+      "07.png"
     ],
     "design_summary": "Design check: 0 fail, 4 warn.",
     "design_fail": 0,
@@ -34,14 +35,14 @@
     "sample": false,
     "cover_collage": true,
     "timings": {
-      "official page": 0.0,
-      "official images (checked plan images)": 3.5,
-      "render slides (one browser for all)": 2.4,
+      "official page": 3.5,
+      "official images (checked plan images)": 7.3,
+      "render slides (one browser for all)": 4.9,
       "design check": 0.0,
-      "total": 5.9
+      "total": 16.1
     }
   },
-  "built_at": "2026-12-03T16:00:08+00:00",
+  "built_at": "2026-12-09T15:33:56+00:00",
   "posts": [],
   "made_by": "Grok Bot",
   "made_without_claude": true,

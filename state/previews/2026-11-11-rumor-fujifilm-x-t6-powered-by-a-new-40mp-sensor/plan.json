@@ -105,7 +105,45 @@
     }
   ],
   "comparison": null,
-  "price": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "$2,099.95 USD",
+          "quote": "Retail Price of $2,099.95 USD"
+        },
+        "caption": {
+          "text": "X-T6 IN BLACK OR SILVER",
+          "quote": "will be available in black and silver"
+        }
+      },
+      {
+        "value": {
+          "text": "$2,499.95 USD",
+          "quote": "Retail Price of $2,499.95 USD"
+        },
+        "caption": {
+          "text": "KIT WITH THE XF16-50MM LENS",
+          "quote": "A kit consisting of X-T6 and the FUJINON XF16-50mmF2.8-4.8 R LM WR lens"
+        }
+      }
+    ],
+    "availability": {
+      "text": "EXPECTED LATE DECEMBER 2026",
+      "quote": "expected to be available late December 2026"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "In Canada the camera is listed at $2,729.99 CAD.",
+        "quote": "$2,729.99 CAD"
+      },
+      "question": {
+        "text": "Is the X-T6 your next camera?",
+        "quote": ""
+      }
+    }
+  },
   "captions": {
     "david": {
       "hook": {

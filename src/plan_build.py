@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAN_DIR = ROOT / "data" / "plans"  # local only (data/ is never committed)
 PREVIEW_ROOT = ROOT / "output" / "plan-previews"  # dry runs: never synced to state/, never on the dashboard
 BUILD_KEYS = ("story", "brand", "official_url", "images", "verdicts", "author", "notes", "instagram_hashtags", "title",
-              "closing_question")
+              "closing_question", "price_source_url")
 FEATURE_TITLE_MIN, FEATURE_TITLE_MAX = 12, 110  # a feature carousel's own title (see feature_title)
 HASHTAG = re.compile(r"[A-Za-z][A-Za-z0-9]{1,29}")
 HASHTAGS_MIN, HASHTAGS_MAX = 3, 8
@@ -426,25 +426,41 @@ def _slide_number(fact_id: str) -> int | None:
     return int(match.group(1)) if match else None
 
 
+def price_source(meta: dict, main_url: str, domains: list[str]) -> str | None:
+    """The official page the price slide quotes (price_source_url), when it is not official_url itself."""
+    url = meta.get("price_source_url")
+    if url in (None, "", main_url):
+        return None
+    if not isinstance(url, str) or not url.startswith("https://") or not official.host_allowed(url, domains):
+        raise PlanInputError(f"price_source_url {url!r} is not a page on the official domains ({', '.join(domains)})")
+    return url
+
+
 def strict_check(plan_data: dict, official_text: str, verdicts: dict,
-                 slide_texts: dict[int, str] | None = None) -> None:
+                 slide_texts: dict[int, str] | None = None, price_text: str | None = None) -> None:
     """Every claim must match the official page word for word, or the build stops with the list to fix.
     slide_texts ({slide number: page text}) holds the slides that carry their own source_url: each of their quotes
     must be on that page or on the official page (a feature slide that also carries its how-to steps quotes both),
     and every other quote (cover, other slides, captions) on the official page itself."""
     plan = carousel_plan.load_plan(plan_data)
-    report = carousel_plan.verify(plan, merged_text(official_text, slide_texts), verdicts)
-    if slide_texts:
+    all_text = merged_text(official_text, slide_texts)
+    if price_text:
+        all_text = "\n".join([all_text, price_text])
+    report = carousel_plan.verify(plan, all_text, verdicts)
+    if slide_texts or price_text:
         facts = {f["id"]: f for f in carousel_plan.iter_facts(plan)}
         for line in report:
             fact = facts.get(line["id"])
             if line["verdict"] != "CONFIRMED" or not fact or not fact.get("matched"):
                 continue
-            own = slide_texts.get(_slide_number(line["id"]))
-            if own is None:
-                own = official_text
-            elif carousel_plan.quote_found(fact["matched"], official_text):
-                continue  # a feature slide with its how-to steps: its feature facts quote the official page itself
+            if price_text and line["id"].startswith("price."):
+                own = price_text  # the price slide quotes the price source page
+            else:
+                own = (slide_texts or {}).get(_slide_number(line["id"]))
+                if own is None:
+                    own = official_text
+                elif carousel_plan.quote_found(fact["matched"], official_text):
+                    continue  # a feature slide with its how-to steps: its feature facts quote the official page itself
             if not carousel_plan.quote_found(fact["matched"], own):
                 line["verdict"] = "NOT CONFIRMED"  # the quote is real, but not on the page this slide names
     bad = [r for r in report if r["verdict"] == "NOT CONFIRMED"]
@@ -507,9 +523,13 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
         sources = slide_sources(plan_data, page.url, config["official_domains"].get(brand, []))
         source_texts = read_sources(sources.values())
         slide_texts = {number: source_texts[url] for number, url in sources.items()}
+        price_url = price_source(meta, page.url, config["official_domains"].get(brand, []))
+        price_text = read_sources([price_url])[price_url] if price_url else None
         if not allow_removed:
-            strict_check(plan_data, page.text, facts, slide_texts)
+            strict_check(plan_data, page.text, facts, slide_texts, price_text)
         fact_text = merged_text(page.text, slide_texts)
+        if price_text:
+            fact_text = "\n".join([fact_text, price_text])
         recheck = lambda new_plan, ids: {i: v for i, v in facts.items() if i in ids}  # noqa: E731
         names = carousel_plan.official_names(page.text, page.terms)
         plan_data, verdicts, notes = carousel.settle_cover(plan_data, fact_text, dict(facts), names, recheck)
@@ -553,6 +573,8 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
         for number, url in sources.items():
             head = plan_data["slides"][number - 1]["headline"]["text"]
             extra.append(f"slide source: feature slide {number} ({head}) is quoted word for word from {url}")
+        if price_url:
+            extra.append(f"price source: the price slide is quoted word for word from {price_url}")
         extra += notes + image_log
         if dry_run:
             extra.append("DRY RUN: not recorded, no Slack message, nothing pushed, not on the dashboard")
@@ -564,6 +586,8 @@ def build_story(key: str, plan_path: Path, verdicts_path: Path | None = None, *,
             title = override.get("title") or story.title
             extra.append(f"official override: story {story.id} approved by {override.get('approved_by', 'Kint')} "
                          f"(rules.yaml official_override_stories); facts only from {', '.join(override['official_urls'])}")
+        if price_url and price_url not in [link for _, link in article_links]:
+            article_links.append((f"{brand} official (price)", price_url))
         article_links += [(f"{brand} help (how-to steps)", url) for url in dict.fromkeys(sources.values())
                           if url not in [link for _, link in article_links]]
         if own_title:

@@ -1,7 +1,7 @@
 # Fact-check: Fujifilm launches the FUJIFILM X-T6
 
 Official source: https://www.fujifilm.com/jp/en/news/hq/14248
-Checked on: 2026-12-02
+Checked on: 2026-12-09
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -25,16 +25,23 @@ Every claim on the slides and in the captions is listed below. A claim marked NO
 | 16 | slide5 headline | 8.0 STOPS OF IBIS | CONFIRMED | offering up to 8.0 stops at the center |
 | 17 | slide5 accent | 7.5 STOPS AT THE EDGES | CONFIRMED | 7.5 stops at the periphery |
 | 18 | slide5 body | Up to 770 frames can be captured on a single charge. | CONFIRMED | enabling up to 770 frames *13 to be captured on a single charge |
-| 19 | captions david hook | I have waited for this one. The X-T6 is here. | NOT A FACT | - |
-| 20 | captions david fact1 | It has a new 40.2MP X-Trans CMOS 6 HR sensor and X-Processor 6. | CONFIRMED | newly developed 40.2-megapixel back-illuminated |
-| 21 | captions david fact2 | FORTE CHROME is the 21st Film Simulation, with impressive rendering of landscapes and nature. | CONFIRMED | It delivers impressive rendering of landscapes and nature scenes |
-| 22 | captions david closing | Are you upgrading from your X-T5? | NOT A FACT | - |
-| 23 | captions tpm hook | Fujifilm just started a new generation. | NOT A FACT | - |
-| 24 | captions tpm fact1 | The X-T6 is the first camera of the sixth generation X Series. | CONFIRMED | first model in the sixth generation of the X Series |
-| 25 | captions tpm fact2 | New DISTANCE MAPPING reads subject, foreground and background distances in real time. | CONFIRMED | recognizes in real time the distance relationships between the subject and the foreground and background |
-| 26 | captions tpm closing | We want to know which new feature you would use first. | NOT A FACT | - |
+| 19 | price 1 value | $2,099.95 USD | CONFIRMED | Retail Price of $2,099.95 USD |
+| 20 | price 1 caption | X-T6 IN BLACK OR SILVER | CONFIRMED | will be available in black and silver |
+| 21 | price 2 value | $2,499.95 USD | CONFIRMED | Retail Price of $2,499.95 USD |
+| 22 | price 2 caption | KIT WITH THE XF16-50MM LENS | CONFIRMED | A kit consisting of X-T6 and the FUJINON XF16-50mmF2.8-4.8 R LM WR lens |
+| 23 | price availability | EXPECTED LATE DECEMBER 2026 | CONFIRMED | expected to be available late December 2026 |
+| 24 | price quick_take sentence | In Canada the camera is listed at $2,729.99 CAD. | CONFIRMED | $2,729.99 CAD |
+| 25 | price question | Is the X-T6 your next camera? | NOT A FACT | - |
+| 26 | captions david hook | I have waited for this one. The X-T6 is here. | NOT A FACT | - |
+| 27 | captions david fact1 | It has a new 40.2MP X-Trans CMOS 6 HR sensor and X-Processor 6. | CONFIRMED | newly developed 40.2-megapixel back-illuminated |
+| 28 | captions david fact2 | FORTE CHROME is the 21st Film Simulation, with impressive rendering of landscapes and nature. | CONFIRMED | It delivers impressive rendering of landscapes and nature scenes |
+| 29 | captions david closing | Are you upgrading from your X-T5? | NOT A FACT | - |
+| 30 | captions tpm hook | Fujifilm just started a new generation. | NOT A FACT | - |
+| 31 | captions tpm fact1 | The X-T6 is the first camera of the sixth generation X Series. | CONFIRMED | first model in the sixth generation of the X Series |
+| 32 | captions tpm fact2 | New DISTANCE MAPPING reads subject, foreground and background distances in real time. | CONFIRMED | recognizes in real time the distance relationships between the subject and the foreground and background |
+| 33 | captions tpm closing | We want to know which new feature you would use first. | NOT A FACT | - |
 
-Confirmed: 26. Removed (not confirmed): 0.
+Confirmed: 33. Removed (not confirmed): 0.
 
 ## Design check
 

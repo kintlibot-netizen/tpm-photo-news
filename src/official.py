@@ -92,6 +92,7 @@ class _PageParser(HTMLParser):
         self.links: list[str] = []
         self.hero_image: str | None = None
         self._skip_depth = 0
+        self._wrapper_form = False  # a page-wide ASP.NET form (action="....aspx") is page text, not a signup form
         # Visible text split at headings: level 0 is the text before the first heading.
         self.sections: list[dict] = [{"level": 0, "heading": [], "parts": [], "videos": []}]
         self._in_heading = False
@@ -128,7 +129,10 @@ class _PageParser(HTMLParser):
             for value in values.values():
                 if is_video_url(value):
                     self._video(value)
-        if tag in self.SKIP:
+        if tag == "form" and not self._wrapper_form and not self._skip_depth \
+                and str(values.get("action") or "").lower().split("?")[0].endswith(".aspx"):
+            self._wrapper_form = True
+        elif tag in self.SKIP:
             self._skip_depth += 1
         if tag == "a" and values.get("href"):
             self.links.append(values["href"])
@@ -140,7 +144,9 @@ class _PageParser(HTMLParser):
             self._in_heading = False
         if tag in BLOCK_TAGS and not self._skip_depth:
             self._flush_block()
-        if tag in self.SKIP and self._skip_depth:
+        if tag == "form" and self._wrapper_form:
+            self._wrapper_form = False
+        elif tag in self.SKIP and self._skip_depth:
             self._skip_depth -= 1
 
     def handle_data(self, data):

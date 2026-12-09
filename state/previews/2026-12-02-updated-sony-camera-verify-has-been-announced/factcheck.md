@@ -1,7 +1,7 @@
 # Fact-check: Sony launches Camera Verify for photographers
 
 Official source: https://authenticity.sony.net/camera/i/en-us/index.html
-Checked on: 2026-12-03
+Checked on: 2026-12-09
 
 Every claim on the slides and in the captions is listed below. A claim marked NOT CONFIRMED was removed from the slides and captions.
 
@@ -45,6 +45,6 @@ Confirmed: 30. Removed (not confirmed): 0.
 | Level | Rule | Where | Finding |
 |---|---|---|---|
 | WARN | image size | slide 02 | the image covers 62% of the slide; aim for 65% or more |
-| WARN | image size | slide 03 | the image covers 60% of the slide; aim for 65% or more |
+| WARN | image size | slide 03 | the image covers 64% of the slide; aim for 65% or more |
 | WARN | image size | slide 04 | the image covers 61% of the slide; aim for 65% or more |
 | WARN | image size | slide 05 | the image covers 61% of the slide; aim for 65% or more |
