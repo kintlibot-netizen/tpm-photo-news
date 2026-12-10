@@ -1,0 +1,169 @@
+{
+  "product": {
+    "text": "LEICA Q3 43 MONOCHROM",
+    "quote": "Leica Q3 43 Monochrom"
+  },
+  "cover": {
+    "label": "NEW FROM LEICA",
+    "headline": {
+      "text": "LEICA Q3 43 MONOCHROM",
+      "quote": "Leica Q3 43 Monochrom"
+    },
+    "subline": {
+      "text": "A DEDICATED BLACK AND WHITE SENSOR",
+      "quote": "a dedicated black-and-white sensor"
+    },
+    "subline_alt": {
+      "text": "NO COLOUR OR LOW PASS FILTERS",
+      "quote": "completely dispenses with colour and low-pass filters"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "SENSOR",
+      "headline": {
+        "text": "60 MP FULL FRAME SENSOR",
+        "quote": "a 60-megapixel full-frame sensor"
+      },
+      "accent": {
+        "text": "NO COLOUR OR LOW PASS FILTERS",
+        "quote": "completely dispenses with colour and low-pass filters"
+      },
+      "body": {
+        "text": "Triple Resolution Technology offers 60, 36 or 18 MP.",
+        "quote": "Triple Resolution Technology (60/36/18 MP)"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "SPEED AND ISO",
+      "headline": {
+        "text": "ISO 100 TO ISO 200,000",
+        "quote": "The ISO range extends from ISO 100 to ISO 200,000"
+      },
+      "accent": {
+        "text": "15 FPS AT 12 BITS",
+        "quote": "a maximum continuous shooting speed of 15 frames per second at 12 bits"
+      },
+      "body": {
+        "text": "Autofocus detects people, faces and animals.",
+        "quote": "detects people, faces and animals"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "LENS",
+      "headline": {
+        "text": "APO SUMMICRON 43 F/2 ASPH.",
+        "quote": "APO-Summicron 43 f/2 ASPH."
+      },
+      "accent": {
+        "text": "FOUR ASPHERICAL LENS ELEMENTS",
+        "quote": "four aspherical lens elements"
+      },
+      "body": {
+        "text": "An integrated macro mode is activated via the lens ring.",
+        "quote": "An integrated macro mode, which can be activated directly via the lens ring"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "SPECIAL EDITION",
+      "headline": {
+        "text": "LIMITED TO 999 UNITS",
+        "quote": "limited to 999 units worldwide"
+      },
+      "accent": {
+        "text": "DANIEL ARSHAM EDITION",
+        "quote": "Daniel Arsham"
+      },
+      "body": {
+        "text": "Its concrete like surface is a light cement grey.",
+        "quote": "a unique, concrete-like surface in a light cement grey"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "€7,490",
+          "quote": "€7,490 including VAT"
+        },
+        "caption": {
+          "text": "Q3 43 MONOCHROM, VAT INCLUDED",
+          "quote": "The recommended retail price for the Q3 43 Monochrom is €7,490 including VAT"
+        }
+      },
+      {
+        "value": {
+          "text": "€8,750",
+          "quote": "€8,750 including VAT"
+        },
+        "caption": {
+          "text": "ARSHAM EDITION, VAT INCLUDED",
+          "quote": "Special Edition is €8,750 including VAT"
+        }
+      }
+    ],
+    "availability": {
+      "text": "AVAILABLE WORLDWIDE FROM 3 DECEMBER 2026",
+      "quote": "available worldwide from 3 December 2026"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "Both cameras are sold at Leica Stores and specialist retailers.",
+        "quote": "from all Leica Stores, the Leica Online Store and specialist retailers"
+      },
+      "question": {
+        "text": "Would you shoot only in black and white?",
+        "quote": ""
+      }
+    }
+  },
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I love a camera built for one purpose.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Its sensor completely dispenses with colour and low-pass filters.",
+          "quote": "completely dispenses with colour and low-pass filters"
+        },
+        {
+          "text": "The Daniel Arsham edition is limited to 999 units worldwide.",
+          "quote": "limited to 999 units worldwide"
+        }
+      ],
+      "closing": {
+        "text": "Would you shoot only in black and white?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Leica just launched a black and white Q.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The Q3 43 Monochrom has a 60-megapixel full-frame sensor.",
+          "quote": "a 60-megapixel full-frame sensor"
+        },
+        {
+          "text": "The ISO range extends from ISO 100 to ISO 200,000.",
+          "quote": "The ISO range extends from ISO 100 to ISO 200,000"
+        }
+      ],
+      "closing": {
+        "text": "Tell us what you would shoot with it first.",
+        "quote": ""
+      }
+    }
+  }
+}

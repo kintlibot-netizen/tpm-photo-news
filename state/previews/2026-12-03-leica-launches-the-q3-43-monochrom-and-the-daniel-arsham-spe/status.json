@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "history": [
+    {
+      "event": "built",
+      "at": "2026-12-10T13:30:55+00:00"
+    }
+  ],
+  "build": {
+    "slides": 6,
+    "confirmed": 30,
+    "removed_count": 0,
+    "removed": [],
+    "missing": [],
+    "placed": [
+      "01.webp",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.webp"
+    ],
+    "design_summary": "Design check: 0 fail, 2 warn.",
+    "design_fail": 0,
+    "design_warn": 2,
+    "captions_words": {
+      "david": 35,
+      "tpm": 36
+    },
+    "official_url": "https://leica-camera.com/en-US/press/leica-q3-43-monochrom-and-leica-q3-43-monochrom-daniel-arsham-special-edition",
+    "title": "Leica launches the Q3 43 Monochrom and the Daniel Arsham Special Edition",
+    "fact_check_passed": true,
+    "lint_passed": true,
+    "sample": false,
+    "cover_collage": true,
+    "timings": {
+      "official page": 0.8,
+      "official images (checked plan images)": 15.4,
+      "render slides (one browser for all)": 10.4,
+      "design check": 0.0,
+      "total": 27.2
+    }
+  },
+  "built_at": "2026-12-10T13:32:31+00:00",
+  "posts": [],
+  "made_by": "Grok Bot",
+  "made_without_claude": true,
+  "preview": true
+}
