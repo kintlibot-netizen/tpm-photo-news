@@ -10,10 +10,10 @@ What is here:
   candidates.md      the candidate images that were found
   images\            the product images on the slides
 
-Slides: 7
-Facts confirmed: 27. Removed as not confirmed: 0.
+Slides: 8
+Facts confirmed: 30. Removed as not confirmed: 0.
 Missing images (placeholder shown): none
-Design check: Design check: 0 fail, 4 warn.
+Design check: Design check: 0 fail, 5 warn.
 
 To approve:  .venv\Scripts\python.exe src\review.py --approve <this folder> --by "Name"
 To reject:   .venv\Scripts\python.exe src\review.py --reject <this folder> --reason "..."

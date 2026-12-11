@@ -142,6 +142,30 @@ def parse_callouts(value, crop: tuple | None, size: tuple[int, int], page_text: 
     return out
 
 
+BEFORE_AFTER_BALANCE = (0.4, 0.6)  # the split sits near the middle of the shown image, so both sides read clearly
+
+
+def parse_before_after(value, crop: tuple | None, size: tuple[int, int]) -> float | None:
+    """Round 24 (Kint: "show it like before and after"): {"split": x} names the x pixel (in the official image) of
+    the before and after line an official comparison image already shows, BEFORE on the left and AFTER on the right.
+    The slide template then draws a BEFORE and an AFTER badge on the two sides; the image file is unchanged. The split
+    must be inside the shown image and near its middle. Returns the split as a fraction of the shown width."""
+    if value is None:
+        return None
+    if not isinstance(value, dict) or set(value) != {"split"}:
+        raise CropError('before_after must be {"split": x}, the x pixel of the official before and after line')
+    split = value["split"]
+    if not isinstance(split, int) or isinstance(split, bool):
+        raise CropError("before_after split is a whole pixel of the official image")
+    area = crop or (0, 0, size[0], size[1])
+    fraction = (split - area[0]) / (area[2] - area[0])
+    low, high = BEFORE_AFTER_BALANCE
+    if not low <= fraction <= high:
+        raise CropError(f"before_after split {split} is at {fraction:.0%} of the shown image; crop so the line sits "
+                        f"between {low:.0%} and {high:.0%} (both sides must read clearly)")
+    return round(fraction, 4)
+
+
 def describe_crop(crop: tuple, size: tuple[int, int]) -> str:
     left, top, right, bottom = crop
     return (f"plain crop of the official image to x {left} to {right}, y {top} to {bottom} "

@@ -90,6 +90,9 @@ def slot_images(images_dir: Path, views: list[dict]) -> tuple[list[dict], list[s
         callouts = _callouts_for(ui.get(f"{number:02d}"), main)
         if callouts:
             slot["callouts"] = callouts
+        compare = _compare_for(ui.get(f"{number:02d}"), main)
+        if compare is not None:
+            slot["compare"] = compare
         slots.append(slot)
     # The cover collage uses the feature images (each one is its own feature's official image), in slide order.
     for slot, view in zip(slots, views):
@@ -120,6 +123,20 @@ def _callouts_for(entry: dict | None, image: Path | None) -> list[dict]:
     except OSError:
         return []
     return [c for c in entry["callouts"] if isinstance(c, dict) and c.get("label")]
+
+
+def _compare_for(entry: dict | None, image: Path | None) -> float | None:
+    """Where the official before and after line sits in this slide's image (0 to 1 of its width), only while that
+    exact file is there; the slide draws BEFORE and AFTER badges on its two sides."""
+    if not entry or image is None or not isinstance(entry.get("compare"), (int, float)):
+        return None
+    try:
+        if entry.get("bytes") is not None and image.stat().st_size != entry["bytes"]:
+            return None
+    except OSError:
+        return None
+    value = float(entry["compare"])
+    return value if 0.0 < value < 1.0 else None
 
 
 def image_aspect(image: Path) -> float | None:
@@ -943,6 +960,10 @@ background:radial-gradient(closest-side,rgba(64,165,255,.40),rgba(64,165,255,.12
 .hero img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block}
 .callout{position:absolute;border:4px solid #39d3f5;border-radius:8px;box-shadow:0 0 0 2px rgba(2,8,20,.85);
 pointer-events:none}
+.ba-badge{position:absolute;font-family:"Inter",Arial,sans-serif;font-weight:800;font-size:26px;line-height:1;
+padding:11px 20px;border-radius:999px;white-space:nowrap;letter-spacing:.16em;background:#04101f;color:#ffffff;
+border:2px solid #ffffff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ba-badge.after{background:#39d3f5;color:#04101f;border-color:#39d3f5}
 .callout-tag{position:absolute;background:#39d3f5;color:#04101f;font-family:"Inter",Arial,sans-serif;font-weight:800;
 font-size:26px;line-height:1;padding:8px 12px;border-radius:8px;white-space:nowrap;letter-spacing:.01em}
 .hero.screen{border-radius:20px;border:1px solid rgba(127,220,255,.38);
@@ -1066,6 +1087,23 @@ FILL_SCRIPT = """async () => {
       }
       Object.assign(tag.style, {left: tl + 'px', top: tt + 'px'});
     }
+    // Before and after (round 24): BEFORE on the left of the official line, AFTER on the right, inside the picture
+    // and clear of the slide's text margin.
+    const split = (window.COMPARE || {})[img.getAttribute('src')];
+    if (typeof split === 'number') {
+      const iw = nw * scale, ih = nh * scale, line = px + split * iw, margin = 72, inset = 28;
+      for (const [text, cls] of [['BEFORE', 'ba-badge'], ['AFTER', 'ba-badge after']]) {
+        const badge = document.createElement('div');
+        badge.className = cls;
+        badge.textContent = text;
+        slide.appendChild(badge);
+        const bw = badge.offsetWidth;
+        const left = text === 'BEFORE'
+          ? Math.min(Math.max(px + inset, margin), line - bw - inset)
+          : Math.max(Math.min(px + iw - inset - bw, 1080 - margin - bw), line + inset);
+        Object.assign(badge.style, {left: left + 'px', top: (py + inset) + 'px'});
+      }
+    }
     images.push({left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h, filled,
                  natural_width: nw, natural_height: nh, scale, veiled, callouts: marks.length});
   }
@@ -1172,6 +1210,9 @@ def slide_document(view: dict, slots: dict, font_dir: Path | None) -> str:
     if view.get("type") == "feature" and slots.get("main") is not None and slots.get("callouts"):
         data = json.dumps({image_uri(slots["main"]): slots["callouts"]}).replace("</", "<\\/")
         callouts = f"<script>window.CALLOUTS = {data};</script>"
+    if view.get("type") in ("cover", "feature") and slots.get("main") is not None and slots.get("compare") is not None:
+        data = json.dumps({image_uri(slots["main"]): slots["compare"]}).replace("</", "<\\/")
+        callouts += f"<script>window.COMPARE = {data};</script>"
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f"<style>{slide_css(font_dir)}</style>{callouts}</head><body><div class=\"slide\">{body}</div></body></html>"

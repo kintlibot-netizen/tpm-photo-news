@@ -35,7 +35,7 @@ def test_reworked_glow_preview_replaces_the_old_one_with_its_zip_and_no_dashes()
     assert [f.name[:10] for f in folders] == ["2026-12-12"]
     folder = folders[0]
     assert (folder / f"{folder.name}.zip").is_file()
-    assert sorted(p.name for p in folder.glob("0*.png")) == [f"0{n}.png" for n in range(1, 8)]
+    assert sorted(p.name for p in folder.glob("0*.png")) == [f"0{n}.png" for n in range(1, 9)]
     text = " ".join((folder / name).read_text(encoding="utf-8") for name in ("captions.txt", "factcheck.md", "sources.md"))
     assert "\u2013" not in text and "\u2014" not in text
     assert "helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/retouch-photos.html" in text

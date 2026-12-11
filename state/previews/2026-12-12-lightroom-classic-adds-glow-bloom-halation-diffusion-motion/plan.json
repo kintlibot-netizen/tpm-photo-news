@@ -57,7 +57,7 @@
       "template": "left_body",
       "label": "STEP 2",
       "headline": {
-        "text": "AMOUNT, THEN STYLE",
+        "text": "DRAG THE AMOUNT SLIDER",
         "quote": "drag the Amount slider"
       },
       "accent": {
@@ -65,14 +65,31 @@
         "quote": "In the Glow section"
       },
       "body": {
-        "text": "1. Drag the Amount slider for a soft, dreamy glow. 2. Pick a style from the Style dropdown menu.",
-        "quote": "In the Glow section, drag the Amount slider to add a soft, dreamy glow effect"
+        "text": "Drag the slider to add a soft, dreamy glow effect to your photos.",
+        "quote": "drag the Amount slider to add a soft, dreamy glow effect to your photos"
       },
       "specs": []
     },
     {
       "template": "left_body",
       "label": "STEP 3",
+      "headline": {
+        "text": "PICK A STYLE",
+        "quote": "Select any style of glow you want to add from the Style dropdown menu"
+      },
+      "accent": {
+        "text": "FROM THE STYLE DROPDOWN MENU",
+        "quote": "from the Style dropdown menu"
+      },
+      "body": {
+        "text": "Choose Diffusion, Bloom, Halation, Motion or Streak.",
+        "quote": "Select any style of glow you want to add from the Style dropdown menu"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "STEP 4",
       "headline": {
         "text": "RANGE, SPREAD, WARMTH",
         "quote": "Use the sliders to adjust the Glow effect based on the selected Style"
@@ -99,8 +116,8 @@
         "quote": "good for dreamy, atmospheric, film-like, or nostalgic edits"
       },
       "body": {
-        "text": "Halation wraps highlights in a warm red or orange glow, like film.",
-        "quote": "Wraps highlights in a warm red or orange glow, like film halation"
+        "text": "Apply a cinematic lighting effect to your photo with Glow.",
+        "quote": "Apply a cinematic lighting effect using the Glow effect"
       },
       "specs": []
     }
@@ -130,7 +147,7 @@
     },
     "tpm": {
       "hook": {
-        "text": "We found Glow easy to try in three steps.",
+        "text": "We found Glow easy to try in four steps.",
         "quote": ""
       },
       "facts": [

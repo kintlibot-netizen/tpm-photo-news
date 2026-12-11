@@ -282,6 +282,7 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
     chosen: list[tuple[str, str, dict, bytes, str]] = []
     used_on_features: dict[tuple, str] = {}
     crops: dict[str, tuple] = {}
+    compares: dict[str, float] = {}  # key: where the official before and after line sits (BEFORE and AFTER badges)
     for key, entry in (entries or {}).items():
         if not isinstance(entry, dict) or not entry.get("image_url") or not entry.get("page_url"):
             raise PlanInputError(f"image {key!r}: needs image_url and page_url")
@@ -330,6 +331,7 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
             crop = ui_panels.parse_crop(entry.get("crop"), size)
             callouts = ui_panels.parse_callouts(entry.get("callouts"), crop, size,
                                                 official.page_text(pages[page_url]) if entry.get("callouts") else "")
+            compare = ui_panels.parse_before_after(entry.get("before_after"), crop, size)
         except ui_panels.CropError as exc:
             raise PlanInputError(f"image {key!r}: {exc}") from exc
         reason = images.reject_reason({"src": image_url, "alt": alt or entry.get("alt", "")}, data, page_url, domains,
@@ -347,6 +349,8 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
             raise PlanInputError(f"image {key!r}: the image check did not pass ({why})")
         chosen.append((key, slot, entry, data, verdict.get("notes", "")))
         crops[key] = (crop, size, callouts)
+        if compare is not None:
+            compares[key] = compare
     log: list[str] = list(unreadable_notes)
     placed: dict[str, dict] = {}
     # A crop the plan asks for is exact (its callouts are measured on it), so a cropped image is not trimmed again.
@@ -369,9 +373,13 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
             result = next(trimmed)
             final, info = result if result is not None else (data, {})
             note = border_trim.describe(info) if info.get("trimmed") else "no strip to trim, used as published"
-        if crop or callouts:
+        if crop or callouts or key in compares:
             # "bytes" ties the entry to this exact file: a later build that puts another image there ignores it.
             ui[slot] = {"crop": list(crop) if crop else None, "callouts": callouts, "bytes": len(final)}
+            if key in compares:
+                ui[slot]["compare"] = compares[key]
+                note += ("; BEFORE and AFTER badges drawn by the slide template on the two sides of the official "
+                         "image's own before and after line, the image file itself is unchanged")
         if callouts:
             note += ("; callout boxes drawn by the slide template over the screenshot name its real controls ("
                      + ", ".join(c["label"] for c in callouts) + "), the image file itself is unchanged")
