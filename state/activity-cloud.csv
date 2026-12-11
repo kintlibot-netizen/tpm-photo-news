@@ -556,3 +556,4 @@ time,type,outcome,details,who
 2026-12-11T21:05:58+08:00,check,ok,"Live check: 276 articles read, 176 in the time window, 6 passed the free rules, 0 alerts sent, 34 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-11T22:11:00+08:00,alert,sent,RUMOR: Nikon Warns of Z70 Delivery Delays on the First Day of Preorders in Japan,
 2026-12-11T22:11:00+08:00,check,ok,"Live check: 276 articles read, 178 in the time window, 9 passed the free rules, 1 alerts sent, 35 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-11T22:59:31+08:00,check,ok,"Live check: 276 articles read, 182 in the time window, 10 passed the free rules, 0 alerts sent, 35 rumors waiting for a 2nd source, 0 feeds failed",
