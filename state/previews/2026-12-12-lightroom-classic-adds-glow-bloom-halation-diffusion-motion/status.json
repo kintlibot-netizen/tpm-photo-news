@@ -3,28 +3,29 @@
   "history": [
     {
       "event": "built",
-      "at": "2026-11-27T15:48:36+00:00"
+      "at": "2026-12-11T16:19:31+00:00"
     }
   ],
   "build": {
     "slides": 7,
-    "confirmed": 26,
+    "confirmed": 27,
     "removed_count": 0,
     "removed": [],
     "missing": [],
     "placed": [
+      "01.png",
       "02.png",
       "03.png",
       "04.png",
       "05.png",
       "06.png"
     ],
-    "design_summary": "Design check: passed, no findings.",
+    "design_summary": "Design check: 0 fail, 4 warn.",
     "design_fail": 0,
-    "design_warn": 0,
+    "design_warn": 4,
     "captions_words": {
       "david": 42,
-      "tpm": 35
+      "tpm": 45
     },
     "official_url": "https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/retouch-photos.html",
     "title": "Lightroom Classic adds Glow: Bloom, Halation, Diffusion, Motion and Streak",
@@ -34,14 +35,14 @@
     "cover_collage": true,
     "closing": true,
     "timings": {
-      "official page": 0.1,
-      "official images (checked plan images)": 1.0,
-      "render slides (one browser for all)": 2.4,
+      "official page": 0.4,
+      "official images (checked plan images)": 6.0,
+      "render slides (one browser for all)": 7.5,
       "design check": 0.0,
-      "total": 3.5
+      "total": 14.4
     }
   },
-  "built_at": "2026-11-30T17:52:23+00:00",
+  "built_at": "2026-12-11T16:21:37+00:00",
   "posts": [],
   "made_by": "Grok Bot",
   "made_without_claude": true,

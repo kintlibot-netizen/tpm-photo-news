@@ -44,11 +44,11 @@
         "quote": "expand Effects from the Edit panel"
       },
       "accent": {
-        "text": "DEVELOP MODULE, EDIT PANEL",
-        "quote": "select the Develop module, and then expand Effects from the Edit panel"
+        "text": "IN THE DEVELOP MODULE",
+        "quote": "select the Develop module"
       },
       "body": {
-        "text": "Select the Develop module, then expand Effects from the Edit panel.",
+        "text": "1. Open the photo. 2. Select the Develop module. 3. Expand Effects from the Edit panel.",
         "quote": "Open the photo and select the Develop module, and then expand Effects from the Edit panel"
       },
       "specs": []
@@ -61,11 +61,11 @@
         "quote": "drag the Amount slider"
       },
       "accent": {
-        "text": "PICK FROM THE STYLE MENU",
-        "quote": "Select any style of glow you want to add from the Style dropdown menu"
+        "text": "IN THE GLOW SECTION",
+        "quote": "In the Glow section"
       },
       "body": {
-        "text": "In the Glow section, drag Amount for a soft, dreamy glow.",
+        "text": "1. Drag the Amount slider for a soft, dreamy glow. 2. Pick a style from the Style dropdown menu.",
         "quote": "In the Glow section, drag the Amount slider to add a soft, dreamy glow effect"
       },
       "specs": []
@@ -78,12 +78,12 @@
         "quote": "Use the sliders to adjust the Glow effect based on the selected Style"
       },
       "accent": {
-        "text": "ADJUST TO THE STYLE",
+        "text": "ADJUST TO THE SELECTED STYLE",
         "quote": "adjust the Glow effect based on the selected Style"
       },
       "body": {
-        "text": "Direction and Softness are for Motion and Streak only.",
-        "quote": "Motion and Streak only) Set the angle of the light trail"
+        "text": "1. Range sets which tones glow. 2. Spread controls how far the glow reaches. 3. Warmth makes the glow cooler or warmer.",
+        "quote": "Set which tones glow"
       },
       "specs": []
     },
@@ -130,16 +130,20 @@
     },
     "tpm": {
       "hook": {
-        "text": "We think photographers will love this one.",
+        "text": "We found Glow easy to try in three steps.",
         "quote": ""
       },
       "facts": [
         {
-          "text": "Glow is good for dreamy, atmospheric, film-like or nostalgic edits.",
-          "quote": "good for dreamy, atmospheric, film-like, or nostalgic edits"
+          "text": "Open the photo, select the Develop module, and expand Effects.",
+          "quote": "Open the photo and select the Develop module, and then expand Effects from the Edit panel"
         },
         {
-          "text": "Pick Diffusion, Bloom, Halation, Motion or Streak from the Style menu.",
+          "text": "In the Glow section, drag the Amount slider, then pick a Style.",
+          "quote": "In the Glow section, drag the Amount slider"
+        },
+        {
+          "text": "Choose Diffusion, Bloom, Halation, Motion or Streak.",
           "quote": "Select any style of glow you want to add from the Style dropdown menu"
         }
       ],

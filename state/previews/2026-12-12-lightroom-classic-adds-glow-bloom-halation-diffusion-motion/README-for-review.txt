@@ -1,5 +1,5 @@
 REVIEW: Lightroom Classic adds Glow: Bloom, Halation, Diffusion, Motion and Streak
-Folder: 2026-11-11-lightroom-classic-adds-glow-bloom-halation-diffusion-motion
+Folder: 2026-12-12-lightroom-classic-adds-glow-bloom-halation-diffusion-motion
 
 What is here:
   01.png, 02.png ... the slides (1080 x 1440)
@@ -11,9 +11,9 @@ What is here:
   images\            the product images on the slides
 
 Slides: 7
-Facts confirmed: 26. Removed as not confirmed: 0.
+Facts confirmed: 27. Removed as not confirmed: 0.
 Missing images (placeholder shown): none
-Design check: Design check: passed, no findings.
+Design check: Design check: 0 fail, 4 warn.
 
 To approve:  .venv\Scripts\python.exe src\review.py --approve <this folder> --by "Name"
 To reject:   .venv\Scripts\python.exe src\review.py --reject <this folder> --reason "..."

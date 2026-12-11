@@ -97,9 +97,14 @@ def slot_images(images_dir: Path, views: list[dict]) -> tuple[list[dict], list[s
             slot["collage"] = [s["main"] for s, v in zip(slots, views)
                                if v["type"] == "feature" and s["main"] is not None]
     # The closing slide shows the same official feature images as a grid (else the cover's own official image).
+    # Round 24 (Kint: simpler pictures): the how-to STEP screenshots stay on their own slides; the grid shows the
+    # feature images only, and falls back to every feature image when the carousel has no other feature image.
     for slot, view in zip(slots, views):
         if view["type"] == "closing":
             features = [s["main"] for s, v in zip(slots, views) if v["type"] == "feature" and s["main"] is not None]
+            not_steps = [s["main"] for s, v in zip(slots, views)
+                         if v["type"] == "feature" and not v.get("step") and s["main"] is not None]
+            features = not_steps or features
             cover = [s["main"] for s, v in zip(slots, views) if v["type"] == "cover" and s["main"] is not None]
             slot["collage"] = features or cover
     return slots, missing
