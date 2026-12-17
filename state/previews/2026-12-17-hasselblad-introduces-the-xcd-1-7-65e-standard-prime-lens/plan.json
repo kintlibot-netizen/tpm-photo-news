@@ -1,0 +1,156 @@
+{
+  "product": {
+    "text": "XCD 1,7/65E",
+    "quote": "Hasselblad today announced the XCD 1,7/65E"
+  },
+  "cover": {
+    "label": "NEW FROM HASSELBLAD",
+    "headline": {
+      "text": "XCD 1,7/65E",
+      "quote": "Hasselblad today announced the XCD 1,7/65E"
+    },
+    "subline": {
+      "text": "HASSELBLAD'S LARGEST APERTURE AND FASTEST AF",
+      "quote": "largest aperture and fastest autofocus performance to date"
+    },
+    "subline_alt": {
+      "text": "A NEW FLAGSHIP STANDARD PRIME",
+      "quote": "its next-generation flagship standard prime lens"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "AUTOFOCUS",
+      "headline": {
+        "text": "THE FASTEST FOCUSING XCD LENS",
+        "quote": "the fastest-focusing lens in the XCD lineup"
+      },
+      "accent": {
+        "text": "FIRST HASSELBLAD LENS WITH A VCM",
+        "quote": "the first Hasselblad lens equipped with a Voice Coil Motor (VCM)"
+      },
+      "body": {
+        "text": "Paired with the X2D II 100C, it keeps pace with moving subjects.",
+        "quote": "keeps pace with moving subjects"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "OPTICS",
+      "headline": {
+        "text": "15 ELEMENTS IN 11 GROUPS",
+        "quote": "15 elements in 11 groups"
+      },
+      "accent": {
+        "text": "FOUR ASPHERICAL, TWO ED ELEMENTS",
+        "quote": "four aspherical and two extra-low-dispersion (ED) elements"
+      },
+      "body": {
+        "text": "Resolving the fine detail of a 100 megapixel sensor.",
+        "quote": "resolving the fine detail of a 100-megapixel sensor"
+      },
+      "specs": []
+    },
+    {
+      "template": "left_body",
+      "label": "LEAF SHUTTER",
+      "headline": {
+        "text": "1/4000S LEAF SHUTTER",
+        "quote": "a 1/4000s leaf shutter"
+      },
+      "accent": {
+        "text": "FLASH SYNC AT ALL SHUTTER SPEEDS",
+        "quote": "Flash synchronization at all shutter speeds"
+      },
+      "body": {
+        "text": "Shoot wide open at f/1.7 even in bright conditions.",
+        "quote": "shoot wide open at f/1.7 even in bright conditions"
+      },
+      "specs": []
+    }
+  ],
+  "comparison": null,
+  "price": {
+    "label": "PRICING",
+    "prices": [
+      {
+        "value": {
+          "text": "$5,199",
+          "quote": "The XCD 1,7/65E is priced at $5,199"
+        },
+        "caption": {
+          "text": "XCD 1,7/65E (US)",
+          "quote": "The XCD 1,7/65E is priced at $5,199"
+        }
+      },
+      {
+        "value": {
+          "text": "€4,800",
+          "quote": "$5,199 and €4 800"
+        },
+        "caption": {
+          "text": "XCD 1,7/65E (EUROPE)",
+          "quote": "$5,199 and €4 800"
+        }
+      }
+    ],
+    "availability": {
+      "text": "AT HASSELBLAD STORES, DEALERS AND ONLINE",
+      "quote": "Hasselblad Flagship Store, authorised dealer, or the Hasselblad online store"
+    },
+    "quick_take": {
+      "sentence": {
+        "text": "Firmware updates for three Hasselblad cameras support the lens.",
+        "quote": "All three updates support the XCD 1,7/65E"
+      },
+      "question": {
+        "text": "Would you shoot portraits or street with it?",
+        "quote": ""
+      }
+    }
+  },
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I love a fast standard prime.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Hasselblad says the XCD 1,7/65E is the fastest-focusing lens in the XCD lineup.",
+          "quote": "the fastest-focusing lens in the XCD lineup"
+        },
+        {
+          "text": "It has a 1/4000s leaf shutter.",
+          "quote": "a 1/4000s leaf shutter"
+        }
+      ],
+      "closing": {
+        "text": "Would you shoot portraits or street with it?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Hasselblad just launched a new flagship standard prime.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "The XCD 1,7/65E has a 50 mm full-frame equivalent focal length and a maximum aperture of f/1.7.",
+          "quote": "a 50 mm full-frame equivalent focal length and a maximum aperture of f/1.7"
+        },
+        {
+          "text": "It is priced at $5,199.",
+          "quote": "The XCD 1,7/65E is priced at $5,199"
+        }
+      ],
+      "closing": {
+        "text": "Tell us what you would shoot with it first.",
+        "quote": ""
+      }
+    }
+  }
+}

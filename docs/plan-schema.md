@@ -291,3 +291,15 @@ Give that slide the help page as `source_url`: its quotes must be on that page o
 `official_url` or a slide's `source_url` may be an official PDF on the brand's domains, such as Leica's firmware
 release notes. Its words are read with pdftotext (poppler) and checked word for word like a page. A PDF shows no
 images, so every image's `page_url` is the product page that shows it.
+
+### HD (Kint, round 25)
+
+- Slides are drawn at 2x (2160 x 2880) and scaled down once to 1080 x 1440 (RGB PNG), so photos, screenshots and text
+  edges are crisper at the same file size. 1080 x 1440 is Instagram's full 3:4 portrait size.
+- The official image is downloaded at its own full size and best quality (src/hd_source.py): Scene7 files at the
+  master's real width (lossless PNG up to 2400 px, never a server side upscale), Adobe blog media as the original
+  upload. Only the size query changes, so it is still the file found on the official page.
+- The design check fails a photo or product shot drawn past 1.5x its own pixels (flat edged cards too) and warns above
+  1.15x. A UI screenshot close up with callouts keeps the 2x limit so its control names stay readable.
+- Pages are read in their real encoding (a page without a charset header is read from its meta charset or as UTF-8),
+  so prices such as "€4 800" match word for word.

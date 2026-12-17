@@ -1246,7 +1246,12 @@ def render_pngs(documents: list[str], out_paths: list[Path], work_dir: Path,
         # File access lets the slide read its own local images' edge pixels (FILL_SCRIPT); nothing is fetched.
         browser = playwright.chromium.launch(args=["--allow-file-access-from-files"])
         try:
-            page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
+            # HD (Kint, Dec 18 2026: "make everything look HD"): each slide is drawn at SUPERSAMPLE times its size
+            # and then scaled down to exactly 1080 x 1440 in one high quality step, so photos, UI screenshots and
+            # text edges come out crisper than a 1x screenshot. The slide layout and every measurement stay in the
+            # same 1080 x 1440 CSS pixels. The file size stays the same as a 1x render (same pixel count).
+            page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=SUPERSAMPLE)
+            scaler = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
             for number, (document, out_path) in enumerate(zip(documents, out_paths), 1):
                 source = work_dir / f"slide-{number:02d}.html"
                 source.write_text(document, encoding="utf-8")
@@ -1257,10 +1262,32 @@ def render_pngs(documents: list[str], out_paths: list[Path], work_dir: Path,
                 problems += [f"slide {number:02d}: text does not fit its box: {p}" for p in result["problems"]]
                 if measure_log is not None:
                     measure_log.append({"boxes": result["boxes"], "images": images})
-                page.screenshot(path=str(out_path), clip={"x": 0, "y": 0, "width": WIDTH, "height": HEIGHT})
+                big = page.screenshot(clip={"x": 0, "y": 0, "width": WIDTH, "height": HEIGHT})
+                Path(out_path).write_bytes(downsample_png(scaler, big))
         finally:
             browser.close()
     return problems
+
+
+SUPERSAMPLE = 2  # slides are drawn at 2160 x 2880 and scaled down to 1080 x 1440 (HD, round 25)
+
+def downsample_png(page, png: bytes, width: int = WIDTH, height: int = HEIGHT) -> bytes:
+    """The supersampled screenshot scaled down to exactly width x height: Chromium draws it as one image at the slide
+    size with its high quality scaling filter, and that is saved as a plain RGB PNG (lossless, like every slide).
+    A screenshot already at that size is returned unchanged."""
+    size = image_dimensions(png)
+    if size == (width, height):
+        return png
+    import base64
+    page.set_content(
+        '<!doctype html><html><head><style>html,body{margin:0;padding:0;background:#000}'
+        f'img{{display:block;width:{width}px;height:{height}px;image-rendering:auto}}</style></head><body>'
+        f'<img id="hd" src="data:image/png;base64,{base64.b64encode(png).decode("ascii")}"></body></html>')
+    page.evaluate("() => document.getElementById('hd').decode().then(() => true)")
+    data = page.screenshot(clip={"x": 0, "y": 0, "width": width, "height": height})
+    if image_dimensions(data) != (width, height):
+        raise RenderError("the HD slide is not 1080 x 1440 after scaling")
+    return data
 
 
 def render_contact_sheet(pngs: list[Path], out_path: Path, work_dir: Path) -> None:

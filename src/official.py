@@ -551,8 +551,31 @@ def fetch_html_plain(url: str) -> str:
             raise ValueError(f"page is larger than {MAX_PAGE_BYTES} bytes: {url}")
     if bytes(data[:5]) == b"%PDF-":  # an official PDF (Leica firmware release notes): its words as a plain page
         return pdf_markup(bytes(data))
-    response.encoding = response.encoding or "utf-8"
-    return bytes(data).decode(response.encoding, errors="replace")
+    return decode_page(bytes(data), response.headers.get("Content-Type", ""))
+
+
+_META_CHARSET = re.compile(rb"""<meta[^>]+charset=["']?([A-Za-z0-9_.:-]+)""", re.I)
+
+
+def decode_page(data: bytes, content_type: str = "") -> str:
+    """The page's text in its real encoding. A charset in the Content-Type header wins; without one (Hasselblad's
+    pages say only "text/html", and requests then guessed ISO-8859-1, so "€4 800" became "â\x82¬4Â\xa0800" and price
+    quotes could not match), the page's own <meta charset> is used, else UTF-8 when the bytes are valid UTF-8, else
+    Latin-1."""
+    match = re.search(r"charset=[\"']?([A-Za-z0-9_.:-]+)", content_type or "", re.I)
+    names = [match.group(1)] if match else []
+    meta = _META_CHARSET.search(data[:4096])
+    if meta:
+        names.append(meta.group(1).decode("ascii", "ignore"))
+    for name in names:
+        try:
+            return data.decode(name, errors="replace")
+        except LookupError:
+            continue
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("latin-1")
 
 
 def pdf_markup(data: bytes) -> str:

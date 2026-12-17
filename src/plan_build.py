@@ -40,6 +40,7 @@ from urllib.parse import urlsplit
 
 import activity
 import border_trim
+import hd_source
 import ui_panels
 import carousel
 import carousel_plan
@@ -263,11 +264,14 @@ def require_feature_images(placed: dict, views: list[dict]) -> None:
 
 def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, domains: list[str],
                  fetch_page=None, fetch_image=None, trim=border_trim.trim_border,
-                 known_images: dict | None = None, crop_images=border_trim.crop_many) -> tuple[dict, list[str], str]:
+                 known_images: dict | None = None, crop_images=border_trim.crop_many,
+                 hd_fetch_text=None) -> tuple[dict, list[str], str]:
     """Checks and places every image the plan names. Returns ({slot: entry}, log lines for sources.md, candidates.md).
 
     Strict: an image that fails any rule stops the build with the reason, so a wrong photo is never shown."""
     fetch_page = fetch_page or official.fetch_html
+    if hd_fetch_text is None and fetch_image is None:
+        hd_fetch_text = hd_source.fetch_text  # a real build asks the image server for the full size file (HD)
     fetch_image = fetch_image or images.fetch_bytes
     if entries and not isinstance(entries, dict):
         raise PlanInputError("images must be a JSON object: {\"FEATURE NAME\": {\"image_url\", \"page_url\"}}")
@@ -322,6 +326,11 @@ def place_images(entries: dict, checks: dict, views: list[dict], out_dir: Path, 
         found, alt = image_on_page(image_url, pages[page_url], page_url)
         if not found:
             raise PlanInputError(f"image {key!r}: {image_url} does not appear on the official page {page_url}")
+        # HD (round 25): the same official file at its own full size and best quality (no server side upscale,
+        # no size capped JPEG). Only the size query changes, so it is still the file found on the official page.
+        image_url, hd_note = hd_source.best_url(image_url, fetch_text=hd_fetch_text)
+        if hd_note:
+            unreadable_notes.append(f"image {key}: {hd_note}")
         try:
             data = fetch_image(image_url)
         except Exception as exc:

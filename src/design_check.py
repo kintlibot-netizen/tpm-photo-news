@@ -175,7 +175,9 @@ def image_vs_text(number: int, entry: dict) -> list[dict]:
                      "the image must be bigger than the text")]
 
 
-MAX_UPSCALE = 2.0  # an image drawn more than twice its own pixel size is soft on a phone: not clear
+MAX_UPSCALE = 2.0  # a UI screenshot close up (with callouts) drawn more than twice its own pixel size: not clear
+PHOTO_MAX_UPSCALE = 1.5  # HD (round 25): a photo or product shot (no callouts) never drawn past 1.5x its pixels
+HD_WARN_UPSCALE = 1.15  # above this a WARN asks for a larger official image (crisp HD: about 1:1 pixels)
 FEATURE_IMAGE_MIN_SHARE = 0.60  # Kint: images much bigger; a feature slide's image covers most of the slide
 FEATURE_IMAGE_TARGET_SHARE = 0.65  # below this a WARN asks for a closer official crop
 
@@ -190,10 +192,17 @@ def image_clarity(number: int, view: dict, entry: dict) -> list[dict]:
             findings.append(_finding("FAIL", number, "clear image",
                                      "an image is blurred, faded, masked or darkened; show official images as they are"))
         scale = image.get("scale") or 0
-        if scale > MAX_UPSCALE and not image.get("filled"):
+        # HD (Kint, Dec 18 2026): a photo or product shot, flat edged card or not, has the strict cap; a UI
+        # screenshot close up with callouts may be zoomed to 2x so its control names can be read on a phone.
+        limit = MAX_UPSCALE if image.get("callouts") else PHOTO_MAX_UPSCALE
+        if scale > limit:
             findings.append(_finding("FAIL", number, "clear image",
-                                     f"an image is drawn at {scale:.1f}x its own pixels and looks soft; use a larger "
-                                     "official image or a larger crop"))
+                                     f"an image is drawn at {scale:.1f}x its own pixels and looks soft (HD limit "
+                                     f"{limit:.1f}x); use a larger official image or a larger crop"))
+        elif scale > HD_WARN_UPSCALE:
+            findings.append(_finding("WARN", number, "HD image",
+                                     f"an image is drawn at {scale:.2f}x its own pixels; a larger official image "
+                                     "would be crisper"))
         if image.get("abstract_panel"):
             findings.append(_finding("FAIL", number, "unlabeled panel",
                                      "the image shows an unlabeled mock settings panel; use a real, readable "
