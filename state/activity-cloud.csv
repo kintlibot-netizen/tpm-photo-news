@@ -751,3 +751,6 @@ time,type,outcome,details,who
 2026-12-21T19:33:35+08:00,check,ok,"Live check: 276 articles read, 135 in the time window, 6 passed the free rules, 0 alerts sent, 46 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-21T20:33:39+08:00,check,ok,"Live check: 276 articles read, 133 in the time window, 5 passed the free rules, 0 alerts sent, 46 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-21T21:34:20+08:00,check,ok,"Live check: 276 articles read, 131 in the time window, 3 passed the free rules, 0 alerts sent, 46 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-21T22:33:50+08:00,alert,sent,OFFICIAL: Adobe Camera Raw 19.1 Arrives With Analog Film Conversion and Simulated Lighting Masks,
+2026-12-21T22:33:50+08:00,carousel,waiting for a carousel,"Story 135, Adobe Camera Raw 19.1 Arrives With Analog Film Conversion and Simulated Lighting Masks: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
+2026-12-21T22:33:50+08:00,check,ok,"Live check: 276 articles read, 131 in the time window, 4 passed the free rules, 1 alerts sent, 46 rumors waiting for a 2nd source, 0 feeds failed",
