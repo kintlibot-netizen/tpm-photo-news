@@ -1,0 +1,131 @@
+{
+  "product": {
+    "text": "FUJIFILM DIGITAL CAMERAS",
+    "quote": "FUJIFILM digital cameras"
+  },
+  "cover": {
+    "label": "MODIFIED FIRMWARE NOTICE",
+    "headline": {
+      "text": "FUJIFILM DIGITAL CAMERAS",
+      "quote": "FUJIFILM digital cameras"
+    },
+    "subline": {
+      "text": "MAY CAUSE PERMANENT CAMERA DAMAGE",
+      "quote": "The camera may suffer permanent damage."
+    },
+    "subline_alt": {
+      "text": "USE ONLY GENUINE FUJIFILM SOFTWARE",
+      "quote": "use only the “Genuine Software” published on the FUJIFILM website"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "THE NOTICE",
+      "headline": {
+        "text": "UNVERIFIED MODIFIED FIRMWARE",
+        "quote": "modified versions of the built-in software (firmware)"
+      },
+      "accent": {
+        "text": "FUJIFILM HAS NOT VERIFIED IT",
+        "quote": "we have not verified, and will not verify, the content, operation, or safety"
+      },
+      "body": {
+        "text": "Modified firmware and tools designed to modify camera specifications are being distributed online.",
+        "quote": "tools designed to modify their specifications, are being made available and distributed."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "POSSIBLE ISSUES",
+      "headline": {
+        "text": "DATA LOSS OR PERMANENT DAMAGE",
+        "quote": "Captured images and movie data may be corrupted or lost."
+      },
+      "accent": {
+        "text": "CAMERAS MAY FAIL TO START UP",
+        "quote": "The camera may fail to operate properly or may fail to start up."
+      },
+      "body": {
+        "text": "Genuine Software may no longer install or update normally, and the camera may suffer permanent damage.",
+        "quote": "The “Genuine Software” provided by FUJIFILM may no longer be installed or updated normally."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "WARRANTY AND REPAIRS",
+      "headline": {
+        "text": "WARRANTY MAY BE VOIDED",
+        "quote": "The FUJIFILM limited warranty does not apply, and may be voided"
+      },
+      "accent": {
+        "text": "EVEN WITHIN THE WARRANTY PERIOD",
+        "quote": "such products may not be accepted for warranty repair, even within the warranty period."
+      },
+      "body": {
+        "text": "Fujifilm says altered products with unofficial software may not be accepted for warranty repair.",
+        "quote": "including by the installation of software other than the “Genuine Software”."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "REQUEST TO CUSTOMERS",
+      "headline": {
+        "text": "USE ONLY GENUINE SOFTWARE",
+        "quote": "Please be sure to use only the “Genuine Software” published on the FUJIFILM website"
+      },
+      "accent": {
+        "text": "REFRAIN FROM MODIFICATION TOOLS",
+        "quote": "We strongly advise that you refrain from using such software and tools."
+      },
+      "body": {
+        "text": "When updating firmware, use only the official software published on the Fujifilm website.",
+        "quote": "published on the FUJIFILM website when updating firmware."
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I only install official firmware on my cameras.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Installing modified firmware or specification tools can cause data loss, startup failure or permanent camera damage.",
+          "quote": "The camera may suffer permanent damage."
+        },
+        {
+          "text": "The Fujifilm limited warranty does not apply and may be voided if unofficial software is installed.",
+          "quote": "The FUJIFILM limited warranty does not apply, and may be voided"
+        }
+      ],
+      "closing": {
+        "text": "Do you only install official firmware?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Heads up for Fujifilm photographers.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Fujifilm warns that modified firmware and outside tools can corrupt captured images and movie data or permanently damage cameras.",
+          "quote": "Captured images and movie data may be corrupted or lost."
+        },
+        {
+          "text": "The company advises using only Genuine Software published on the Fujifilm website when updating firmware.",
+          "quote": "Please be sure to use only the “Genuine Software” published on the FUJIFILM website when updating firmware."
+        }
+      ],
+      "closing": {
+        "text": "We want to know: do you only install official firmware?",
+        "quote": ""
+      }
+    }
+  }
+}

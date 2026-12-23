@@ -560,6 +560,29 @@ IMAGE_HEADERS = {
 }
 
 
+def _fetch_bytes_curl(url: str) -> bytes | None:
+    """Fallback when requests gets HTTP 403 from a CDN (such as Akamai on helpx.adobe.com) that accepts HTTP/2 curl."""
+    import shutil, subprocess
+    curl = shutil.which("curl") or shutil.which("curl.exe")
+    if not curl:
+        return None
+    marker = b"\n__IMG_HTTP_STATUS:"
+    try:
+        proc = subprocess.run(
+            [curl, "-sL", "--max-time", "25", "--max-filesize", str(MAX_BYTES),
+             "-w", "\n__IMG_HTTP_STATUS:%{http_code}", url],
+            capture_output=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0 or marker not in proc.stdout:
+        return None
+    body, _, code = proc.stdout.rpartition(marker)
+    if code.strip() != b"200" or len(body) > MAX_BYTES:
+        return None
+    return body
+
+
 def fetch_bytes(url: str) -> bytes:
     """Downloads one image, up to MAX_BYTES. Only used for official pages' images."""
     cached = _cache_file(url)
@@ -568,12 +591,20 @@ def fetch_bytes(url: str) -> bytes:
         if time.time() - cached.stat().st_mtime < IMAGE_CACHE_DAYS * 86400:
             return cached.read_bytes()
     response = requests.get(url, headers=IMAGE_HEADERS, timeout=25, stream=True)
-    response.raise_for_status()
     data = bytearray()
-    for chunk in response.iter_content(65536):
-        data.extend(chunk)
-        if len(data) > MAX_BYTES:
-            raise ValueError("image is too large")
+    try:
+        response.raise_for_status()
+        for chunk in response.iter_content(65536):
+            data.extend(chunk)
+            if len(data) > MAX_BYTES:
+                raise ValueError("image is too large")
+    except requests.HTTPError:
+        if response.status_code != 403:
+            raise
+        via_curl = _fetch_bytes_curl(url)
+        if via_curl is None:
+            raise
+        data = bytearray(via_curl)
     if cached is not None:
         try:
             cached.parent.mkdir(parents=True, exist_ok=True)

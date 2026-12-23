@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "history": [
+    {
+      "event": "built",
+      "at": "2026-12-21T15:49:17+00:00"
+    }
+  ],
+  "build": {
+    "slides": 6,
+    "confirmed": 23,
+    "removed_count": 0,
+    "removed": [],
+    "missing": [],
+    "placed": [
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png"
+    ],
+    "design_summary": "Design check: 0 fail, 5 warn.",
+    "design_fail": 0,
+    "design_warn": 5,
+    "captions_words": {
+      "david": 46,
+      "tpm": 49
+    },
+    "official_url": "https://www.fujifilm-x.com/global/news/important-notice-regarding-software-modification-tools/",
+    "title": "Fujifilm warns against modified firmware and unofficial software tools",
+    "fact_check_passed": true,
+    "lint_passed": true,
+    "sample": false,
+    "cover_collage": true,
+    "closing": true,
+    "timings": {
+      "official page": 0.2,
+      "official images (checked plan images)": 9.4,
+      "render slides (one browser for all)": 19.9,
+      "design check": 0.0,
+      "total": 29.9
+    }
+  },
+  "built_at": "2026-12-21T16:00:22+00:00",
+  "posts": [],
+  "made_by": "Grok Bot",
+  "made_without_claude": true,
+  "preview": true
+}

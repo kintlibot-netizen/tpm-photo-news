@@ -1,0 +1,134 @@
+{
+  "product": {
+    "text": "VERSION 19.1",
+    "quote": "December 2026 (version 19.1)"
+  },
+  "cover": {
+    "label": "NEW IN ADOBE CAMERA RAW",
+    "headline": {
+      "text": "VERSION 19.1",
+      "quote": "December 2026 (version 19.1)"
+    },
+    "subline": {
+      "text": "ANALOG FILM, LIGHTING MASKS AND MORE",
+      "quote": "Convert negatives into editable positives with Analog Film"
+    },
+    "subline_alt": {
+      "text": "NEW TOOLS FOR FILM, LIGHT AND PORTRAITS",
+      "quote": "Enhance your photos with Lighting masks"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "ANALOG FILM",
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/tone-and-color/process-film-negatives.html",
+      "headline": {
+        "text": "TURN NEGATIVES INTO POSITIVES",
+        "quote": "convert photos of film negatives into positives"
+      },
+      "accent": {
+        "text": "AVAILABLE IN EARLY ACCESS",
+        "quote": "Analog Film is available as an Early Access feature in Adobe Camera Raw"
+      },
+      "body": {
+        "text": "Select your film negatives, choose Edit > Analog Film, then select Auto to process them.",
+        "quote": "Select Edit > Analog Film"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "LIGHTING MASKS",
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/masking-and-local-adjustments/create-lighting-masks.html",
+      "headline": {
+        "text": "SIMULATED LIGHTING MASKS",
+        "quote": "select areas based on a simulated light direction"
+      },
+      "accent": {
+        "text": "FOLLOWS YOUR PHOTO'S CONTOURS",
+        "quote": "taking the shapes and contours in the photo into account"
+      },
+      "body": {
+        "text": "Select Masking, choose Lighting, drag the light source control on the photo, then refine Spread and Ambient.",
+        "quote": "Drag the light-source control on the photo to set the direction of the simulated light."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "EYEGLASS REFLECTIONS",
+      "source_url": "https://helpx.adobe.com/camera-raw/desktop/ai-and-generative-features/remove-reflections-from-eyeglasses.html",
+      "headline": {
+        "text": "REDUCE EYEGLASS REFLECTIONS",
+        "quote": "reduce reflections on eyeglasses in Adobe Camera Raw"
+      },
+      "accent": {
+        "text": "ADJUST STRENGTH FROM 0 TO 100",
+        "quote": "from 0 for no reflection removal to 100 for the full effect"
+      },
+      "body": {
+        "text": "Open a photo, select Remove, expand Eyeglass Reflections, select Apply, then adjust the slider and select Done.",
+        "quote": "In the Distraction Removal panel, expand Eyeglass Reflections"
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "MORE IN 19.1",
+      "headline": {
+        "text": "HISTOGRAM TONES AND MORE",
+        "quote": "Adjust tones directly in the Histogram"
+      },
+      "accent": {
+        "text": "DRAG ALL SIX LIGHT CONTROLS",
+        "quote": "Adjust all six Light controls by dragging in the Histogram"
+      },
+      "body": {
+        "text": "Also new: Adaptive Settings in Early Access and up to five custom color labels.",
+        "quote": "add up to five custom color labels"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I am excited to test Camera Raw 19.1.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Analog Film converts film negatives into editable positives in Early Access.",
+          "quote": "Convert negatives into editable positives with Analog Film, available in Early Access."
+        },
+        {
+          "text": "Lighting masks create selections based on a simulated light direction and your photo's contours.",
+          "quote": "Create masks based on a simulated light direction and your photo’s contours."
+        }
+      ],
+      "closing": {
+        "text": "Which new Camera Raw tool will you try first?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "Adobe Camera Raw 19.1 is out now.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Analog Film converts negatives into editable positives, trims borders, straightens frames and corrects uneven illumination.",
+          "quote": "Automatically trim borders, straighten frames, and correct uneven illumination."
+        },
+        {
+          "text": "Eyeglass Reflections automatically detects eyeglasses and reduces reflections with a strength slider.",
+          "quote": "Automatically detect eyeglasses and reduce reflections with Eyeglass Reflections."
+        }
+      ],
+      "closing": {
+        "text": "Tell us which tool we should test first.",
+        "quote": ""
+      }
+    }
+  }
+}

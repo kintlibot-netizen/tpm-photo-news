@@ -541,9 +541,41 @@ def _fetch_html_uncached(url: str) -> str:
         raise PageUnreadable(f"{plain} for a plain request, and the Chromium browser failed too: {exc}") from exc
 
 
+def _fetch_html_curl(url: str) -> str | None:
+    """Fallback when requests gets HTTP 403 from a CDN (such as Akamai on helpx.adobe.com) that accepts HTTP/2 curl."""
+    import shutil, subprocess
+    curl = shutil.which("curl") or shutil.which("curl.exe")
+    if not curl:
+        return None
+    marker = b"\n__OFFICIAL_HTTP_STATUS:"
+    try:
+        proc = subprocess.run(
+            [curl, "-sL", "--max-time", "25", "--max-filesize", str(MAX_PAGE_BYTES),
+             "-w", "\n__OFFICIAL_HTTP_STATUS:%{http_code}", url],
+            capture_output=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0 or marker not in proc.stdout:
+        return None
+    body, _, code = proc.stdout.rpartition(marker)
+    if code.strip() != b"200" or len(body) > MAX_PAGE_BYTES:
+        return None
+    if bytes(body[:5]) == b"%PDF-":
+        return pdf_markup(body)
+    return decode_page(body, "")
+
+
 def fetch_html_plain(url: str) -> str:
     response = requests.get(url, headers=PAGE_HEADERS, timeout=25, stream=True)
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        if response.status_code == 403:
+            via_curl = _fetch_html_curl(url)
+            if via_curl is not None:
+                return via_curl
+        raise
     data = bytearray()
     for chunk in response.iter_content(65536):
         data.extend(chunk)
