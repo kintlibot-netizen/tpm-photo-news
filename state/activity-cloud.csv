@@ -797,3 +797,4 @@ time,type,outcome,details,who
 2026-12-23T12:28:31+08:00,check,ok,"Live check: 276 articles read, 153 in the time window, 5 passed the free rules, 0 alerts sent, 50 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-23T13:33:40+08:00,check,ok,"Live check: 276 articles read, 153 in the time window, 5 passed the free rules, 0 alerts sent, 50 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-23T15:57:00+08:00,check,ok,"Live check: 276 articles read, 154 in the time window, 4 passed the free rules, 0 alerts sent, 50 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-23T17:50:27+08:00,check,ok,"Live check: 276 articles read, 156 in the time window, 5 passed the free rules, 0 alerts sent, 51 rumors waiting for a 2nd source, 0 feeds failed",
