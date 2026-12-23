@@ -1,0 +1,148 @@
+{
+  "product": {
+    "text": "HOLIDAY LIGHTS",
+    "quote": "holiday lighting displays"
+  },
+  "cover": {
+    "label": "CHRISTMAS DAY",
+    "headline": {
+      "text": "HOLIDAY LIGHTS",
+      "quote": "holiday lighting displays"
+    },
+    "subline": {
+      "text": "CAMERA TIPS TO SAVE",
+      "quote": "a few simple tips will make it easy for you to get great photos of holiday lighting displays"
+    },
+    "subline_alt": {
+      "text": "SETTINGS FOR FESTIVE PHOTOS",
+      "quote": "photographing holiday lighting displays"
+    }
+  },
+  "slides": [
+    {
+      "template": "left_body",
+      "label": "TIP 1",
+      "headline": {
+        "text": "TURN THE FLASH OFF",
+        "quote": "Don’t use your flash when photographing displays made out of lights."
+      },
+      "accent": {
+        "text": "KEEP THE WARM GLOW",
+        "quote": "capture the soft, warm glow of the lights"
+      },
+      "body": {
+        "text": "Don’t use your flash when photographing displays made out of lights.",
+        "quote": "Don’t use your flash when photographing displays made out of lights."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "TIP 2",
+      "headline": {
+        "text": "SHOOT AT DUSK",
+        "quote": "shoot at dusk"
+      },
+      "accent": {
+        "text": "KEEP THE BACKGROUND VISIBLE",
+        "quote": "see the background too"
+      },
+      "body": {
+        "text": "The lights glow and look lit, and you can still see the background.",
+        "quote": "This will allow for the lights to glow and look lit but you’ll also be able to expose for the ambient light in the scene and see the background too."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "TIP 3",
+      "headline": {
+        "text": "MAKE STARBUSTS",
+        "quote": "Get that starburst look."
+      },
+      "accent": {
+        "text": "TRY F/16 OR F/22",
+        "quote": "a small aperture, such as f/16 or f/22"
+      },
+      "body": {
+        "text": "A small aperture turns small bright pinpoints of light into small starbursts.",
+        "quote": "Using a small aperture, such as f/16 or f/22 when photographing small bright pinpoints of light will cause those lights to look like small starbursts."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "TIP 4 + HOW TO",
+      "source_url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/photograph-the-classic-holiday-light-bokeh-effect",
+      "headline": {
+        "text": "CLASSIC HOLIDAY BOKEH",
+        "quote": "classic bokeh effect"
+      },
+      "accent": {
+        "text": "WIDE APERTURE, MANUAL FOCUS",
+        "quote": "manually focus the lens to control the amount of blur or bokeh"
+      },
+      "body": {
+        "text": "1. Use a wide aperture of f/4 or wider. 2. Manually focus the lens to control the amount of blur or bokeh.",
+        "quote": "You want to use a wide aperture of f/4 or wider."
+      }
+    },
+    {
+      "template": "left_body",
+      "label": "TIP 5 + HOW TO",
+      "headline": {
+        "text": "ZOOM DURING EXPOSURE",
+        "quote": "zooming in or out during the exposure"
+      },
+      "accent": {
+        "text": "1/15 SECOND OR SLOWER",
+        "quote": "select a shutter speed around 1/15 of a second or slower"
+      },
+      "body": {
+        "text": "1. Set manual or shutter priority. 2. Zoom in or out during the exposure.",
+        "quote": "Set the camera to either manual or shutter priority exposure so you can control the duration of the shutter speed"
+      }
+    }
+  ],
+  "comparison": null,
+  "price": null,
+  "captions": {
+    "david": {
+      "hook": {
+        "text": "I put together holiday light tips worth saving.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Turn the flash off so it does not wash out the colors of the bulbs.",
+          "quote": "If you use a flash, the light will wash out the colors of the bulbs."
+        },
+        {
+          "text": "A small aperture such as f/16 or f/22 turns pinpoints of light into starbursts.",
+          "quote": "Using a small aperture, such as f/16 or f/22 when photographing small bright pinpoints of light will cause those lights to look like small starbursts."
+        }
+      ],
+      "closing": {
+        "text": "Which Christmas light effect will you try first?",
+        "quote": ""
+      }
+    },
+    "tpm": {
+      "hook": {
+        "text": "We picked Christmas light settings worth saving.",
+        "quote": ""
+      },
+      "facts": [
+        {
+          "text": "Shoot at dusk so the lights glow and the background stays visible.",
+          "quote": "To ensure that your scene will have some of the background visible and exposed, shoot at dusk."
+        },
+        {
+          "text": "For classic holiday bokeh, use manual focus and turn the lens barrel until you like the look.",
+          "quote": "You’ll want to set the camera to manual focus and turn the lens barrel until you see the look you like."
+        }
+      ],
+      "closing": {
+        "text": "Which Christmas light effect will you try first?",
+        "quote": ""
+      }
+    }
+  }
+}

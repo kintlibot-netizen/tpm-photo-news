@@ -1,0 +1,28 @@
+# Sources: Christmas Day photo tips: camera settings for holiday lights
+
+Official source for every fact on the slides and captions: https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/top-tips-for-photographing-holiday-light-displays
+Official page text checked: 18854 characters.
+
+News reports the story came from (context only, not used for facts):
+- Digital Camera World: https://www.digitalcameraworld.com/cameras/remotes/nikon-launches-new-wireless-remote-but-it-wont-work-with-your-camera
+- Nikon help (how-to steps): https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/photograph-the-classic-holiday-light-bokeh-effect
+
+Official press images may be auto-placed (use_official_press_images): yes.
+
+Images:
+- 01.jpg: present, slide 1
+- 02.png: present, slide 2
+- 03.png: present, slide 3
+- 04.png: present, slide 4
+- 05.png: present, slide 5
+- 06.png: present, slide 6
+- made without Claude: the plan was written by Grok Bot from the official page and checked by code (quotes word for word, official images, lint, design check)
+- slide source: feature slide 4 (CLASSIC HOLIDAY BOKEH) is quoted word for word from https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/photograph-the-classic-holiday-light-bokeh-effect
+- slide 01 (cover): official image placed as 01.jpg (7925x5284). Image: https://www.nikon.co.uk/globalassets/digizuite/225586-en-zr_ppdd_christmas_gift_guide_assets_born_filmmaker-vDF2CCC0191E5.jpg. Official page: https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/christmas-gift-guide-for-photographers. no strip to trim, used as published. Image check (written by the plan author): passes every check. Nikon Christmas Gift Guide 2026, born filmmaker: Nikon ZR with NIKKOR Z 28-135mm f/4 PZ power zoom lens attached, side view on gold glitter, official Nikon product graphic, no people, no binoculars, n
+- slide 02 (TURN THE FLASH OFF): official image placed as 02.png (5779x5284). Image: https://www.nikon.co.uk/globalassets/digizuite/225587-en-z50ii_ppdd_christmas_gift_guide_assets_budding_beginner-vDA6CA0442E4C.jpg. Official page: https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/christmas-gift-guide-for-photographers. plain crop of the official image to x 1073 to 6852, y 0 to 5284 (7925x5284 became 5779x5284), nothing repainted, scaled or blurred. Image check (written by the plan author): passes every check. Nikon Christmas Gift Guide 2026, budding beginner: Nikon Z50II on gold glitter, official Nikon product graphic, no people. Full size official file 7925x5284, plain crop.
+- slide 03 (SHOOT AT DUSK): official image placed as 03.png (5779x5284). Image: https://www.nikon.co.uk/globalassets/digizuite/225588-en-z5iic_ppdd_christmas_gift_guide_assets_eternal_explorer_gold-and-silver-v2028C64537BC.jpg. Official page: https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/christmas-gift-guide-for-photographers. plain crop of the official image to x 1073 to 6852, y 0 to 5284 (7925x5284 became 5779x5284), nothing repainted, scaled or blurred. Image check (written by the plan author): passes every check. Nikon Christmas Gift Guide 2026, eternal explorer: Nikon Z5IIc on gold glitter, official Nikon product graphic, no people. Full size official file 7925x5284, plain crop.
+- slide 04 (MAKE STARBUSTS): official image placed as 04.png (5779x5284). Image: https://www.nikon.co.uk/globalassets/digizuite/225589-en-zf_ppdd_christmas_gift_guide_assets_retro_romantic_gold_silver-vCE1A0551C533.jpg. Official page: https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/christmas-gift-guide-for-photographers. plain crop of the official image to x 1073 to 6852, y 0 to 5284 (7925x5284 became 5779x5284), nothing repainted, scaled or blurred. Image check (written by the plan author): passes every check. Nikon Christmas Gift Guide 2026, retro romantic: Nikon Zf front view on gold glitter, official Nikon product graphic, no people. Full size official file 7925x5284, plain crop.
+- slide 05 (CLASSIC HOLIDAY BOKEH): official image placed as 05.png (5779x5284). Image: https://www.nikon.co.uk/globalassets/digizuite/225591-en-z8_24-120_ppdd_christmas_gift_guide_assets_turning_pro_gold-and-silver-v57877133BA29.jpg. Official page: https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/christmas-gift-guide-for-photographers. plain crop of the official image to x 1073 to 6852, y 0 to 5284 (7925x5284 became 5779x5284), nothing repainted, scaled or blurred. Image check (written by the plan author): passes every check. Nikon Christmas Gift Guide 2026, turning pro: Nikon Z8 with zoom lens on gold glitter, official Nikon product graphic, no people. Full size official file 7925x5284, plain crop.
+- slide 06 (ZOOM DURING EXPOSURE): official image placed as 06.png (5779x5284). Image: https://www.nikon.co.uk/globalassets/digizuite/225581-en-z6iii_24-120mm_ppdd_christmas_gift_guide_assets_outdoor_enthusiast-vFF133C5ABAD7.jpg. Official page: https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/christmas-gift-guide-for-photographers. plain crop of the official image to x 1073 to 6852, y 0 to 5284 (7925x5284 became 5779x5284), nothing repainted, scaled or blurred. Image check (written by the plan author): passes every check. Nikon Christmas Gift Guide 2026, outdoor enthusiast: Nikon Z6III with NIKKOR zoom lens attached on gold glitter, official Nikon product graphic, no people, no faded element. Full size official file 79
+- DRY RUN: not recorded, no Slack message, nothing pushed, not on the dashboard
+- feature carousel of story 103: its own title and preview folder, the story's main preview is kept
