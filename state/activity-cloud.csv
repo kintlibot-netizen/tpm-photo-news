@@ -868,3 +868,6 @@ time,type,outcome,details,who
 2026-12-26T20:52:31+08:00,check,ok,"Live check: 276 articles read, 136 in the time window, 3 passed the free rules, 0 alerts sent, 55 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-26T23:51:54+08:00,check,ok,"Live check: 276 articles read, 131 in the time window, 3 passed the free rules, 0 alerts sent, 55 rumors waiting for a 2nd source, 0 feeds failed",
 2026-12-26T23:56:54+08:00,check,ok,"Live check: 276 articles read, 131 in the time window, 3 passed the free rules, 0 alerts sent, 55 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-27T00:28:19+08:00,alert,sent,"OFFICIAL: Canon went wide, wider and widest in its early-2026 lens launches, while Nikon took the long view with the update of a modern-day telephoto classic",
+2026-12-27T00:28:19+08:00,check,ok,"Live check: 276 articles read, 131 in the time window, 4 passed the free rules, 1 alerts sent, 55 rumors waiting for a 2nd source, 0 feeds failed",
+2026-12-27T00:28:20+08:00,carousel,waiting for a carousel,"Story 146, Canon went wide, wider and widest in its early-2026 lens launches, while Nikon took the long view with the update of a modern-day telephoto classic: Waiting for a carousel. It is made by hand from the official page, then Kint reviews it.",
